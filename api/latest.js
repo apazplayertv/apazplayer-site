@@ -1,0 +1,122 @@
+// Résout dynamiquement les dernières versions Windows, Android et PS5 depuis GitHub Releases.
+export const config = { runtime: 'edge' };
+
+const REPO = 'apazplayertv/apazplayer';
+const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
+
+const FALLBACK = {
+  windows: {
+    version: '0.8.5',
+    setup: `${DOWNLOAD_PREFIX}windows-v0.8.5/ApazPlayer-Setup-0.8.5-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v0.8.5/ApazPlayer-Portable-0.8.5-Windows-x64.exe`,
+  },
+  android: {
+    version: '0.5.1',
+    apk: `${DOWNLOAD_PREFIX}android-v0.5.1/ApazPlayer-Android-TV-0.5.1.apk`,
+  },
+  ps5: {
+    version: '0.3.2',
+    zip: `${DOWNLOAD_PREFIX}ps5-v0.3.2/ApazPlayer-PS5-0.3.2-test.zip`,
+  },
+};
+
+function parseVersion(value) {
+  const m = String(value || '').match(/(\d+)\.(\d+)\.(\d+)/);
+  return m ? m.slice(1).map(Number) : null;
+}
+
+function isNewer(candidate, current) {
+  const a = parseVersion(candidate);
+  const b = parseVersion(current);
+  if (!a || !b) return false;
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] > b[i];
+  }
+  return false;
+}
+
+function safeAssetUrl(assets, predicate) {
+  if (!Array.isArray(assets)) return null;
+  const asset = assets.find(
+    (a) =>
+      a &&
+      typeof a.name === 'string' &&
+      typeof a.browser_download_url === 'string' &&
+      a.browser_download_url.startsWith(DOWNLOAD_PREFIX) &&
+      predicate(a.name)
+  );
+  return asset ? asset.browser_download_url : null;
+}
+
+export async function resolveLatest() {
+  const result = {
+    windows: { ...FALLBACK.windows },
+    android: { ...FALLBACK.android },
+    ps5: { ...FALLBACK.ps5 },
+  };
+  let bestWin = null;
+  let bestAnd = null;
+  let bestPs5 = null;
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
+      headers: {
+        'User-Agent': 'apazplayer-site',
+        Accept: 'application/vnd.github+json',
+      },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return result;
+    const releases = await res.json();
+    if (!Array.isArray(releases)) return result;
+
+    for (const rel of releases) {
+      if (!rel || rel.draft || rel.prerelease) continue;
+      const tag = String(rel.tag_name || '');
+      const assets = rel.assets;
+
+      let m = tag.match(/^windows-v(\d+\.\d+\.\d+)$/);
+      if (m && (!bestWin || isNewer(m[1], bestWin))) {
+        const setup = safeAssetUrl(assets, (n) => /^ApazPlayer-Setup-.*-Windows-x64\.exe$/i.test(n));
+        const portable = safeAssetUrl(assets, (n) => /^ApazPlayer-Portable-.*-Windows-x64\.exe$/i.test(n));
+        if (setup) {
+          bestWin = m[1];
+          result.windows = { version: m[1], setup, portable: portable || setup };
+        }
+        continue;
+      }
+
+      m = tag.match(/^android-v(\d+\.\d+\.\d+)$/);
+      if (m && (!bestAnd || isNewer(m[1], bestAnd))) {
+        const apk = safeAssetUrl(assets, (n) => /\.apk$/i.test(n));
+        if (apk) {
+          bestAnd = m[1];
+          result.android = { version: m[1], apk };
+        }
+        continue;
+      }
+
+      m = tag.match(/^ps5-v(\d+\.\d+\.\d+)$/);
+      if (m && (!bestPs5 || isNewer(m[1], bestPs5))) {
+        const zip = safeAssetUrl(assets, (n) => /^ApazPlayer-PS5-.*\.zip$/i.test(n) && !/sources/i.test(n));
+        if (zip) {
+          bestPs5 = m[1];
+          result.ps5 = { version: m[1], zip };
+        }
+      }
+    }
+  } catch {
+    // Fallback to known latest versions.
+  }
+  return result;
+}
+
+export default async function handler() {
+  const data = await resolveLatest();
+  return new Response(JSON.stringify(data), {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'public, s-maxage=300, stale-while-revalidate=3600',
+    },
+  });
+}
