@@ -41,8 +41,8 @@ body{transition:opacity .25s ease}
 }
 html[lang="ar"]{--font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
-body{background:var(--ink);color:var(--text);font-family:var(--font);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark;overflow-x:clip;max-width:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--font);line-height:1.5;overflow-x:clip;max-width:100%;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
@@ -262,6 +262,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 <body>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="apaz-constellation" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.88"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dede5"/><stop offset="1" stop-color="#4884ff"/></linearGradient></defs></svg>
 
@@ -271,6 +272,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     <a class="l" href="#fonctions" data-i18n="nav_features">Fonctions</a>
     <a class="l" href="#plateformes" data-i18n="nav_platforms">Plateformes</a>
     <a class="l" href="#demarrer" data-i18n="nav_start">Démarrer</a>
+    <a class="l" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="nav_portal">Activer</a>
     <button class="amb" id="ambBtn" type="button" data-i18n-aria="amb_label" aria-label="Ambiance sonore des oiseaux" aria-pressed="false" title="Ambiance sonore des oiseaux">
       <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
       <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -297,9 +299,10 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       <div class="cta">
         <a class="btn btn-primary" href="#telecharger"><span data-i18n="hero_cta1">Télécharger ApazPlayer</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+        <a class="btn btn-ghost" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="hero_cta_portal">Portail &amp; Activation</a>
         <a class="btn btn-ghost" href="#fonctions" data-i18n="hero_cta2">Découvrir</a>
       </div>
-      <div class="platforms-mini"><span data-i18n="chip1">Gratuit</span><span data-i18n="chip2">Aucun compte à créer</span><span data-i18n="chip3">Vos données restent sur votre appareil</span></div>
+      <div class="platforms-mini"><span data-i18n="chip1">14 jours d'essai gratuit</span><span data-i18n="chip2">Aucun compte à créer</span><span data-i18n="chip3">Vos données restent sur votre appareil</span></div>
 
       <div class="stage">
         <div class="device" id="device">
@@ -452,6 +455,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       <p data-i18n="foot_p"></p>
     </div>
     <nav>
+      <a href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="foot_portal">Portail Client</a>
+      <a href="https://panel.apazplayer.com/reseller" target="_blank" rel="noopener" data-i18n="foot_reseller">Revendeurs</a>
       <a href="https://github.com/apazplayertv/apazplayer/releases" data-i18n="foot_versions">Versions</a>
       <a href="https://github.com/apazplayertv/apazplayer" data-i18n="foot_github">GitHub</a>
       <a href="https://www.youtube.com/@apazplayer" target="_blank" rel="noopener">YouTube</a>
@@ -467,13 +472,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       meta_desc:"ApazPlayer, le lecteur multimédia au design épuré pour PS5, Android TV et Windows. Une seule interface, pensée pour la télécommande et la manette.",
       og_desc:"Le lecteur multimédia au design épuré pour PS5, Android TV et Windows.",
       lang_label:"Langue",
-      nav_features:"Fonctions",nav_platforms:"Plateformes",nav_start:"Démarrer",nav_download:"Télécharger",
+      nav_features:"Fonctions",nav_platforms:"Plateformes",nav_start:"Démarrer",nav_portal:"Activer",nav_download:"Télécharger",
       hero_logo_alt:"Logo ApazPlayer : un oiseau dont le cœur est une touche lecture",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Donnez des ",hero_h1b:"ailes",hero_h1c:" à vos envies.",
       hero_lead:"Un lecteur multimédia au design épuré, identique sur tous vos écrans et pensé pour la télécommande et la manette. Vos sources, votre catalogue, sans fioritures.",
-      hero_cta1:"Télécharger ApazPlayer",hero_cta2:"Découvrir",
-      chip1:"Gratuit",chip2:"Aucun compte à créer",chip3:"Vos données restent sur votre appareil",
+      hero_cta1:"Télécharger ApazPlayer",hero_cta_portal:"Portail & Activation",hero_cta2:"Découvrir",
+      chip1:"14 jours d'essai gratuit",chip2:"Aucun compte à créer",chip3:"Vos données restent sur votre appareil",
       bar1:"Accueil",bar2:"TV en direct",bar3:"Films",bar4:"Séries",bar5:"Ma liste",bar6:"Sources",
       banner_small:"Reprendre la lecture",banner_h:"Là où vous vous étiez arrêté",banner_play:"▶ Regarder",
       f_kicker:"Fonctions",f_h2a:"Tout ce qu'il faut. ",f_h2b:"Rien de plus.",
@@ -486,9 +491,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t6_h:"Dans votre langue",t6_p:"Français et anglais sur Windows ; français, anglais, espagnol, portugais et arabe (lecture de droite à gauche) sur PS5.",
       t7_h:"Télécommande, manette, clavier",t7_p:"Un focus bien visible et des raccourcis simples : audio, sous-titres, épisode suivant, plein écran.",
       p_kicker:"Plateformes",p_h2a:"Un seul lecteur, ",p_h2b:"tous vos écrans.",
-      win_tag:"Version stable",win_ver:"Version 0.8.5 · Windows 10 / 11 (x64)",win_li1:"Installateur (.exe)",win_li2:"Lecture native MPV",win_li3:"Raccourcis clavier complets",win_portable:"Version portable (.exe, sans installation)",
-      and_tag:"Version de test",and_name:"Android & TV",and_ver:"Version 0.5.1 · Android 8+ / Google TV",and_li1:"Optimisé pour Android TV",and_li2:"Fichier .apk",and_li3:"Fonctionne aussi sur mobile",
-      ps_tag:"Version stable",ps_ver:"Version 0.3.2 · Dossier PPSA88127",ps_li1:"Interface pensée pour la manette",ps_li2:"5 langues, dont l'arabe",ps_li3:"Archive .zip",
+      win_tag:"Version stable",win_ver:"Version 0.9.3 · Windows 10 / 11 (x64)",win_li1:"Installateur (.exe)",win_li2:"Lecture native MPV",win_li3:"Raccourcis clavier complets",win_portable:"Version portable (.exe, sans installation)",
+      and_tag:"Version stable",and_name:"Android & TV",and_ver:"Version 0.9.1 · Android 8+ / Google TV",and_li1:"Optimisé pour Android TV",and_li2:"Fichier .apk",and_li3:"Fonctionne aussi sur mobile",
+      ps_tag:"Version stable",ps_ver:"Version 0.9.1 · Dossier PPSA88127",ps_li1:"Interface pensée pour la manette",ps_li2:"5 langues, dont l'arabe",ps_li3:"Archive .zip",
       dl:"Télécharger",video_sound:"Regarder avec le son",amb_label:"Ambiance sonore des oiseaux",video_label:"Vidéo de présentation d'ApazPlayer",
       s_kicker:"Démarrer",s_h2a:"Prêt en ",s_h2b:"trois étapes.",
       s1_h:"Installez",s1_p:"Téléchargez la version de votre appareil et installez-la par-dessus la précédente pour conserver vos données.",
@@ -498,20 +503,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Vos sources, favoris et historique restent sur votre appareil. Identifiants et liens sont chiffrés localement. ApazPlayer est un lecteur : il ne fournit, n'héberge et ne vend aucun contenu.",
       fin_h2a:"Prenez votre ",fin_h2b:"envol.",fin_btn1:"Télécharger ApazPlayer",fin_btn2:"Voir sur GitHub",
       foot_p:"ApazPlayer est un lecteur multimédia. Il ne fournit, n'héberge ni ne vend aucun contenu : vous êtes responsable d'avoir le droit d'utiliser vos sources. Les versions ne sont pas signées par un store.",
-      foot_versions:"Versions",foot_github:"GitHub"
+      foot_portal:"Portail Client",foot_reseller:"Revendeurs",foot_versions:"Versions",foot_github:"GitHub"
     },
     en:{
       meta_title:"ApazPlayer — Give your ambitions wings",
       meta_desc:"ApazPlayer, the media player with a clean design for PS5, Android TV and Windows. One interface, designed for the remote and the controller.",
       og_desc:"The media player with a clean design for PS5, Android TV and Windows.",
       lang_label:"Language",
-      nav_features:"Features",nav_platforms:"Platforms",nav_start:"Get started",nav_download:"Download",
+      nav_features:"Features",nav_platforms:"Platforms",nav_start:"Get started",nav_portal:"Activate",nav_download:"Download",
       hero_logo_alt:"ApazPlayer logo: a bird with a play button at its heart",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Give your ambitions ",hero_h1b:"wings",hero_h1c:".",
       hero_lead:"A media player with a clean design, identical on all your screens and built for the remote and the controller. Your sources, your catalogue, nothing superfluous.",
-      hero_cta1:"Download ApazPlayer",hero_cta2:"Discover",
-      chip1:"Free",chip2:"No account needed",chip3:"Your data stays on your device",
+      hero_cta1:"Download ApazPlayer",hero_cta_portal:"Portal & Activation",hero_cta2:"Discover",
+      chip1:"14-day free trial",chip2:"No account needed",chip3:"Your data stays on your device",
       bar1:"Home",bar2:"Live TV",bar3:"Movies",bar4:"Series",bar5:"My list",bar6:"Sources",
       banner_small:"Resume watching",banner_h:"Pick up right where you left off",banner_play:"▶ Watch",
       f_kicker:"Features",f_h2a:"Everything you need. ",f_h2b:"Nothing more.",
@@ -524,9 +529,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t6_h:"In your language",t6_p:"French and English on Windows; French, English, Spanish, Portuguese and Arabic (right-to-left) on PS5.",
       t7_h:"Remote, controller, keyboard",t7_p:"A clearly visible focus and simple shortcuts: audio, subtitles, next episode, fullscreen.",
       p_kicker:"Platforms",p_h2a:"One player, ",p_h2b:"all your screens.",
-      win_tag:"Stable version",win_ver:"Version 0.8.5 · Windows 10 / 11 (x64)",win_li1:"Installer (.exe)",win_li2:"Native MPV playback",win_li3:"Full keyboard shortcuts",win_portable:"Portable version (.exe, no installation)",
-      and_tag:"Test version",and_name:"Android & TV",and_ver:"Version 0.5.1 · Android 8+ / Google TV",and_li1:"Optimised for Android TV",and_li2:".apk file",and_li3:"Also works on mobile",
-      ps_tag:"Stable version",ps_ver:"Version 0.3.2 · PPSA88127 folder",ps_li1:"Interface designed for the controller",ps_li2:"5 languages, including Arabic",ps_li3:".zip archive",
+      win_tag:"Stable version",win_ver:"Version 0.9.3 · Windows 10 / 11 (x64)",win_li1:"Installer (.exe)",win_li2:"Native MPV playback",win_li3:"Full keyboard shortcuts",win_portable:"Portable version (.exe, no installation)",
+      and_tag:"Stable version",and_name:"Android & TV",and_ver:"Version 0.9.1 · Android 8+ / Google TV",and_li1:"Optimised for Android TV",and_li2:".apk file",and_li3:"Also works on mobile",
+      ps_tag:"Stable version",ps_ver:"Version 0.9.1 · PPSA88127 folder",ps_li1:"Interface designed for the controller",ps_li2:"5 languages, including Arabic",ps_li3:".zip archive",
       dl:"Download",video_sound:"Watch with sound",amb_label:"Bird ambience sound",video_label:"ApazPlayer presentation video",
       s_kicker:"Get started",s_h2a:"Ready in ",s_h2b:"three steps.",
       s1_h:"Install",s1_p:"Download the version for your device and install it over the previous one to keep your data.",
@@ -536,20 +541,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Your sources, favourites and history stay on your device. Credentials and links are encrypted locally. ApazPlayer is a player: it provides, hosts and sells no content.",
       fin_h2a:"Take your ",fin_h2b:"flight.",fin_btn1:"Download ApazPlayer",fin_btn2:"View on GitHub",
       foot_p:"ApazPlayer is a media player. It provides, hosts and sells no content: you are responsible for having the right to use your sources. Versions are not signed by a store.",
-      foot_versions:"Releases",foot_github:"GitHub"
+      foot_portal:"Client Portal",foot_reseller:"Resellers",foot_versions:"Releases",foot_github:"GitHub"
     },
     es:{
       meta_title:"ApazPlayer — Dale alas a tus ganas",
       meta_desc:"ApazPlayer, el reproductor multimedia de diseño limpio para PS5, Android TV y Windows. Una sola interfaz, pensada para el mando a distancia y el mando de juego.",
       og_desc:"El reproductor multimedia de diseño limpio para PS5, Android TV y Windows.",
       lang_label:"Idioma",
-      nav_features:"Funciones",nav_platforms:"Plataformas",nav_start:"Empezar",nav_download:"Descargar",
+      nav_features:"Funciones",nav_platforms:"Plataformas",nav_start:"Empezar",nav_portal:"Activar",nav_download:"Descargar",
       hero_logo_alt:"Logo de ApazPlayer: un pájaro con un botón de reproducción en el corazón",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Dale ",hero_h1b:"alas",hero_h1c:" a tus ganas.",
       hero_lead:"Un reproductor multimedia de diseño limpio, idéntico en todas tus pantallas y pensado para el mando a distancia y el mando de juego. Tus fuentes, tu catálogo, sin adornos.",
-      hero_cta1:"Descargar ApazPlayer",hero_cta2:"Descubrir",
-      chip1:"Gratis",chip2:"Sin crear cuenta",chip3:"Tus datos se quedan en tu dispositivo",
+      hero_cta1:"Descargar ApazPlayer",hero_cta_portal:"Portal y Activación",hero_cta2:"Descubrir",
+      chip1:"14 días de prueba gratis",chip2:"Sin crear cuenta",chip3:"Tus datos se quedan en tu dispositivo",
       bar1:"Inicio",bar2:"TV en directo",bar3:"Películas",bar4:"Series",bar5:"Mi lista",bar6:"Fuentes",
       banner_small:"Seguir viendo",banner_h:"Retoma justo donde lo dejaste",banner_play:"▶ Ver",
       f_kicker:"Funciones",f_h2a:"Todo lo necesario. ",f_h2b:"Nada más.",
@@ -562,9 +567,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t6_h:"En tu idioma",t6_p:"Francés e inglés en Windows; francés, inglés, español, portugués y árabe (de derecha a izquierda) en PS5.",
       t7_h:"Mando, control, teclado",t7_p:"Un foco bien visible y atajos sencillos: audio, subtítulos, episodio siguiente, pantalla completa.",
       p_kicker:"Plataformas",p_h2a:"Un solo reproductor, ",p_h2b:"todas tus pantallas.",
-      win_tag:"Versión estable",win_ver:"Versión 0.8.5 · Windows 10 / 11 (x64)",win_li1:"Instalador (.exe)",win_li2:"Reproducción nativa MPV",win_li3:"Atajos de teclado completos",win_portable:"Versión portable (.exe, sin instalación)",
-      and_tag:"Versión de prueba",and_name:"Android y TV",and_ver:"Versión 0.5.1 · Android 8+ / Google TV",and_li1:"Optimizado para Android TV",and_li2:"Archivo .apk",and_li3:"También funciona en el móvil",
-      ps_tag:"Versión estable",ps_ver:"Versión 0.3.2 · Carpeta PPSA88127",ps_li1:"Interfaz pensada para el mando",ps_li2:"5 idiomas, incluido el árabe",ps_li3:"Archivo .zip",
+      win_tag:"Versión estable",win_ver:"Versión 0.9.3 · Windows 10 / 11 (x64)",win_li1:"Instalador (.exe)",win_li2:"Reproducción nativa MPV",win_li3:"Atajos de teclado completos",win_portable:"Versión portable (.exe, sin instalación)",
+      and_tag:"Versión estable",and_name:"Android y TV",and_ver:"Versión 0.9.1 · Android 8+ / Google TV",and_li1:"Optimizado para Android TV",and_li2:"Archivo .apk",and_li3:"También funciona en el móvil",
+      ps_tag:"Versión estable",ps_ver:"Versión 0.9.1 · Carpeta PPSA88127",ps_li1:"Interfaz pensada para el mando",ps_li2:"5 idiomas, incluido el árabe",ps_li3:"Archivo .zip",
       dl:"Descargar",video_sound:"Ver con sonido",amb_label:"Sonido ambiental de pájaros",video_label:"Vídeo de presentación de ApazPlayer",
       s_kicker:"Empezar",s_h2a:"Listo en ",s_h2b:"tres pasos.",
       s1_h:"Instala",s1_p:"Descarga la versión de tu dispositivo e instálala sobre la anterior para conservar tus datos.",
@@ -574,20 +579,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Tus fuentes, favoritos e historial se quedan en tu dispositivo. Credenciales y enlaces se cifran localmente. ApazPlayer es un reproductor: no proporciona, aloja ni vende contenido.",
       fin_h2a:"Emprende tu ",fin_h2b:"vuelo.",fin_btn1:"Descargar ApazPlayer",fin_btn2:"Ver en GitHub",
       foot_p:"ApazPlayer es un reproductor multimedia. No proporciona, no aloja ni vende contenido: eres responsable de tener derecho a usar tus fuentes. Las versiones no están firmadas por una tienda.",
-      foot_versions:"Versiones",foot_github:"GitHub"
+      foot_portal:"Portal Cliente",foot_reseller:"Revendedores",foot_versions:"Versiones",foot_github:"GitHub"
     },
     pt:{
       meta_title:"ApazPlayer — Dê asas às suas vontades",
       meta_desc:"ApazPlayer, o leitor multimídia de design limpo para PS5, Android TV e Windows. Uma só interface, pensada para o controle remoto e o controle de jogo.",
       og_desc:"O leitor multimídia de design limpo para PS5, Android TV e Windows.",
       lang_label:"Idioma",
-      nav_features:"Recursos",nav_platforms:"Plataformas",nav_start:"Começar",nav_download:"Baixar",
+      nav_features:"Recursos",nav_platforms:"Plataformas",nav_start:"Começar",nav_portal:"Ativar",nav_download:"Baixar",
       hero_logo_alt:"Logotipo do ApazPlayer: um pássaro com um botão de play no centro",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Dê ",hero_h1b:"asas",hero_h1c:" às suas vontades.",
       hero_lead:"Um leitor multimídia de design limpo, idêntico em todas as suas telas e pensado para o controle remoto e o controle de jogo. Suas fontes, seu catálogo, sem excessos.",
-      hero_cta1:"Baixar ApazPlayer",hero_cta2:"Descobrir",
-      chip1:"Grátis",chip2:"Sem criar conta",chip3:"Seus dados ficam no seu dispositivo",
+      hero_cta1:"Baixar ApazPlayer",hero_cta_portal:"Portal e Ativação",hero_cta2:"Descobrir",
+      chip1:"14 dias de teste grátis",chip2:"Sem criar conta",chip3:"Seus dados ficam no seu dispositivo",
       bar1:"Início",bar2:"TV ao vivo",bar3:"Filmes",bar4:"Séries",bar5:"Minha lista",bar6:"Fontes",
       banner_small:"Continuar assistindo",banner_h:"Retome exatamente de onde parou",banner_play:"▶ Assistir",
       f_kicker:"Recursos",f_h2a:"Tudo o que é preciso. ",f_h2b:"Nada além disso.",
@@ -600,9 +605,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t6_h:"No seu idioma",t6_p:"Francês e inglês no Windows; francês, inglês, espanhol, português e árabe (da direita para a esquerda) no PS5.",
       t7_h:"Controle remoto, controle de jogo, teclado",t7_p:"Foco bem visível e atalhos simples: áudio, legendas, próximo episódio, tela cheia.",
       p_kicker:"Plataformas",p_h2a:"Um só leitor, ",p_h2b:"todas as suas telas.",
-      win_tag:"Versão estável",win_ver:"Versão 0.8.5 · Windows 10 / 11 (x64)",win_li1:"Instalador (.exe)",win_li2:"Reprodução nativa MPV",win_li3:"Atalhos de teclado completos",win_portable:"Versão portátil (.exe, sem instalação)",
-      and_tag:"Versão de teste",and_name:"Android e TV",and_ver:"Versão 0.5.1 · Android 8+ / Google TV",and_li1:"Otimizado para Android TV",and_li2:"Arquivo .apk",and_li3:"Também funciona no celular",
-      ps_tag:"Versão estável",ps_ver:"Versão 0.3.2 · Pasta PPSA88127",ps_li1:"Interface pensada para o controle de jogo",ps_li2:"5 idiomas, incluindo árabe",ps_li3:"Arquivo .zip",
+      win_tag:"Versão estável",win_ver:"Versão 0.9.3 · Windows 10 / 11 (x64)",win_li1:"Instalador (.exe)",win_li2:"Reprodução nativa MPV",win_li3:"Atalhos de teclado completos",win_portable:"Versão portátil (.exe, sem instalação)",
+      and_tag:"Versão estável",and_name:"Android e TV",and_ver:"Versão 0.9.1 · Android 8+ / Google TV",and_li1:"Otimizado para Android TV",and_li2:"Arquivo .apk",and_li3:"Também funciona no celular",
+      ps_tag:"Versão estável",ps_ver:"Versão 0.9.1 · Pasta PPSA88127",ps_li1:"Interface pensada para o controle de jogo",ps_li2:"5 idiomas, incluindo árabe",ps_li3:"Arquivo .zip",
       dl:"Baixar",video_sound:"Assistir com som",amb_label:"Som ambiente de pássaros",video_label:"Vídeo de apresentação do ApazPlayer",
       s_kicker:"Começar",s_h2a:"Pronto em ",s_h2b:"três passos.",
       s1_h:"Instale",s1_p:"Baixe a versão do seu dispositivo e instale por cima da anterior para manter seus dados.",
@@ -612,20 +617,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Suas fontes, favoritos e histórico ficam no seu dispositivo. Credenciais e links são criptografados localmente. O ApazPlayer é um leitor: não fornece, não hospeda e não vende conteúdo.",
       fin_h2a:"Alce o seu ",fin_h2b:"voo.",fin_btn1:"Baixar ApazPlayer",fin_btn2:"Ver no GitHub",
       foot_p:"O ApazPlayer é um leitor multimídia. Não fornece, não hospeda nem vende conteúdo: você é responsável por ter o direito de usar suas fontes. As versões não são assinadas por uma loja.",
-      foot_versions:"Versões",foot_github:"GitHub"
+      foot_portal:"Portal do Cliente",foot_reseller:"Revendedores",foot_versions:"Versões",foot_github:"GitHub"
     },
     ar:{
       meta_title:"ApazPlayer — امنح طموحاتك أجنحة",
       meta_desc:"ApazPlayer مشغّل وسائط بتصميم أنيق لأجهزة PS5 وAndroid TV وWindows. واجهة واحدة مصممة للتحكم عن بُعد وذراع التحكم.",
       og_desc:"مشغّل وسائط بتصميم أنيق لأجهزة PS5 وAndroid TV وWindows.",
       lang_label:"اللغة",
-      nav_features:"المميزات",nav_platforms:"المنصات",nav_start:"ابدأ",nav_download:"تحميل",
+      nav_features:"المميزات",nav_platforms:"المنصات",nav_start:"ابدأ",nav_portal:"تفعيل",nav_download:"تحميل",
       hero_logo_alt:"شعار ApazPlayer: طائر يحمل زر تشغيل في قلبه",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"امنح طموحاتك ",hero_h1b:"أجنحة",hero_h1c:".",
       hero_lead:"مشغّل وسائط بتصميم أنيق، متطابق على جميع شاشاتك، ومصمم للتحكم عن بُعد وذراع الألعاب. مصادرك، ومكتبتك، دون تعقيد.",
-      hero_cta1:"تحميل ApazPlayer",hero_cta2:"اكتشف",
-      chip1:"مجاني",chip2:"بدون إنشاء حساب",chip3:"بياناتك تبقى على جهازك",
+      hero_cta1:"تحميل ApazPlayer",hero_cta_portal:"البوابة والتفعيل",hero_cta2:"اكتشف",
+      chip1:"تجربة مجانية 14 يوماً",chip2:"بدون إنشاء حساب",chip3:"بياناتك تبقى على جهازك",
       bar1:"الرئيسية",bar2:"البث المباشر",bar3:"الأفلام",bar4:"المسلسلات",bar5:"قائمتي",bar6:"المصادر",
       banner_small:"متابعة المشاهدة",banner_h:"تابع من حيث توقفت",banner_play:"▶ شاهد",
       f_kicker:"المميزات",f_h2a:"كل ما تحتاجه. ",f_h2b:"ولا شيء زائد.",
@@ -638,9 +643,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t6_h:"بلغتك",t6_p:"الفرنسية والإنجليزية على Windows؛ والفرنسية والإنجليزية والإسبانية والبرتغالية والعربية (من اليمين إلى اليسار) على PS5.",
       t7_h:"التحكم عن بُعد وذراع التحكم ولوحة المفاتيح",t7_p:"تركيز واضح واختصارات بسيطة: الصوت والترجمة والحلقة التالية وملء الشاشة.",
       p_kicker:"المنصات",p_h2a:"مشغّل واحد، ",p_h2b:"على جميع شاشاتك.",
-      win_tag:"إصدار مستقر",win_ver:"الإصدار 0.8.5 · Windows 10 / 11 (x64)",win_li1:"مثبّت (.exe)",win_li2:"تشغيل أصلي عبر MPV",win_li3:"اختصارات لوحة مفاتيح كاملة",win_portable:"النسخة المحمولة (.exe، بدون تثبيت)",
-      and_tag:"نسخة تجريبية",and_name:"Android وTV",and_ver:"الإصدار 0.5.1 · Android 8+ / Google TV",and_li1:"مُحسّن لـ Android TV",and_li2:"ملف .apk",and_li3:"يعمل أيضاً على الهاتف",
-      ps_tag:"إصدار مستقر",ps_ver:"الإصدار 0.3.2 · مجلد PPSA88127",ps_li1:"واجهة مصممة لذراع التحكم",ps_li2:"5 لغات، من بينها العربية",ps_li3:"أرشيف .zip",
+      win_tag:"إصدار مستقر",win_ver:"الإصدار 0.9.3 · Windows 10 / 11 (x64)",win_li1:"مثبّت (.exe)",win_li2:"تشغيل أصلي عبر MPV",win_li3:"اختصارات لوحة مفاتيح كاملة",win_portable:"النسخة المحمولة (.exe، بدون تثبيت)",
+      and_tag:"إصدار مستقر",and_name:"Android وTV",and_ver:"الإصدار 0.9.1 · Android 8+ / Google TV",and_li1:"مُحسّن لـ Android TV",and_li2:"ملف .apk",and_li3:"يعمل أيضاً على الهاتف",
+      ps_tag:"إصدار مستقر",ps_ver:"الإصدار 0.9.1 · مجلد PPSA88127",ps_li1:"واجهة مصممة لذراع التحكم",ps_li2:"5 لغات، من بينها العربية",ps_li3:"أرشيف .zip",
       dl:"تحميل",video_sound:"شاهد مع الصوت",amb_label:"أصوات الطيور الهادئة",video_label:"فيديو تقديمي لـ ApazPlayer",
       s_kicker:"ابدأ",s_h2a:"جاهز في ",s_h2b:"ثلاث خطوات.",
       s1_h:"ثبّت",s1_p:"حمّل النسخة المناسبة لجهازك وثبّتها فوق النسخة السابقة للحفاظ على بياناتك.",
@@ -650,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"تبقى مصادرك ومفضلاتك وسجلك على جهازك. تُشفَّر بيانات الدخول والروابط محلياً. ApazPlayer مشغّل فقط: لا يوفّر محتوى ولا يستضيفه ولا يبيعه.",
       fin_h2a:"حلّق ",fin_h2b:"بعيداً.",fin_btn1:"تحميل ApazPlayer",fin_btn2:"عرض على GitHub",
       foot_p:"ApazPlayer مشغّل وسائط. لا يوفّر أي محتوى ولا يستضيفه ولا يبيعه: أنت مسؤول عن امتلاك حق استخدام مصادرك. الإصدارات غير موقّعة من متجر.",
-      foot_versions:"الإصدارات",foot_github:"GitHub"
+      foot_portal:"بوابة العميل",foot_reseller:"الموزعون",foot_versions:"الإصدارات",foot_github:"GitHub"
     }
   };
 
@@ -916,4 +921,126 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 })();
 </script>
 </body>
+<script>
+(function(){
+  var c=document.getElementById('apaz-constellation');
+  if(!c||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var ctx=c.getContext('2d'); if(!ctx)return;
+  var w=c.width=window.innerWidth,h=c.height=window.innerHeight;
+  var mouse={x:w*.5,y:h*.35,active:false};
+  var count=Math.min(58,Math.max(26,Math.floor((w*h)/28000)));
+  var colors=['#7dede5','#40baff','#4870f4','#c8f4ff'];
+  var nodes=Array.from({length:count},function(_,i){return{x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:1.4+Math.random()*1.9,color:colors[i%colors.length]};});
+  window.addEventListener('resize',function(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;});
+  window.addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true;},{passive:true});
+  window.addEventListener('mouseleave',function(){mouse.active=false;});
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    if(mouse.active){
+      var g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,260);
+      g.addColorStop(0,'rgba(64,186,255,0.16)');g.addColorStop(.45,'rgba(125,237,229,0.07)');g.addColorStop(1,'rgba(2,5,13,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    }
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i]; n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>w)n.vx*=-1; if(n.y<0||n.y>h)n.vy*=-1;
+      if(mouse.active){
+        var dx=mouse.x-n.x,dy=mouse.y-n.y,dist=Math.hypot(dx,dy);
+        if(dist<170&&dist>1){n.x+=(dx/dist)*.35;n.y+=(dy/dist)*.35;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle='rgba(125,237,229,'+((1-dist/170)*.28)+')';ctx.lineWidth=1;ctx.stroke();}
+      }
+      for(var j=i+1;j<nodes.length;j++){
+        var m=nodes[j],d=Math.hypot(n.x-m.x,n.y-m.y);
+        if(d<130){ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.strokeStyle='rgba(64,186,255,'+((1-d/130)*.14)+')';ctx.lineWidth=.8;ctx.stroke();}
+      }
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=n.color;ctx.globalAlpha=.65;ctx.fill();ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<style>
+.apaz-chat-root{position:fixed;right:20px;bottom:20px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.apaz-chat-fab{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(125,237,229,.45);background:linear-gradient(120deg,#c8f4ff 0%,#7dede5 45%,#40baff 100%);color:#02101f;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 14px 40px -8px rgba(64,186,255,.75);transition:transform .16s ease}
+.apaz-chat-fab:hover{transform:scale(1.05)}
+.apaz-chat-dot{width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2px #c8f4ff}
+.apaz-chat-box{width:356px;max-width:calc(100vw - 32px);height:480px;max-height:78vh;border-radius:24px;border:1px solid rgba(125,237,229,.3);background:rgba(7,17,36,.96);backdrop-filter:blur(22px);box-shadow:0 30px 90px -15px rgba(0,0,0,.9);display:none;flex-direction:column;overflow:hidden;color:#e6f1fb}
+.apaz-chat-box.is-open{display:flex}
+.apaz-chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(90deg,rgba(72,112,244,.25),rgba(64,186,255,.2),rgba(125,237,229,.2))}
+.apaz-chat-head-l{display:flex;align-items:center;gap:10px}
+.apaz-chat-head-l strong{display:block;font-size:14px;color:#fff}
+.apaz-chat-head-l small{display:block;font-size:11px;color:#6ee7b7}
+.apaz-chat-x{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.apaz-chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.apaz-chat-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:12.5px;line-height:1.48;white-space:pre-line}
+.apaz-chat-m.bot{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.apaz-chat-m.user{align-self:flex-end;background:linear-gradient(90deg,#40baff,#4870f4);color:#02101f;font-weight:600}
+.apaz-chat-link{align-self:flex-start;display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(125,237,229,.35);background:rgba(125,237,229,.12);color:#7dede5;font-size:11.5px;font-weight:700;text-decoration:none}
+.apaz-chat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.apaz-chat-chip{padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#c5d9e8;font-size:11px;cursor:pointer}
+.apaz-chat-chip:hover{border-color:rgba(125,237,229,.5);color:#fff}
+.apaz-chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.1);background:rgba(4,10,24,.92)}
+.apaz-chat-form input{flex:1;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;padding:9px 12px;font-size:12.5px;outline:none}
+.apaz-chat-form button{border:0;border-radius:12px;padding:0 14px;background:linear-gradient(90deg,#7dede5,#40baff);color:#02101f;font-weight:800;font-size:13px;cursor:pointer}
+</style>
+<script>
+(function(){
+  var COPY={
+    fr:{title:'Assistant ApazPlayer',online:'En ligne · Réponse instantanée',tip:'Une question ?',ph:'Posez votre question…',welcome:'Bonjour ! Je suis l’assistant ApazPlayer. Comment puis-je vous aider ?',fallback:'Notre équipe vous répond rapidement à support@apazplayer.com.',chips:['Essai gratuit 14j','Tarifs 1 An / À Vie','Activer (MAC & QR)','Ajouter playlist M3U','Chaînes incluses ?','Devenir Revendeur']},
+    en:{title:'ApazPlayer Assistant',online:'Online · Instant reply',tip:'Need help?',ph:'Ask your question…',welcome:'Hi! I’m the ApazPlayer assistant. How can I help you today?',fallback:'Our team replies quickly at support@apazplayer.com.',chips:['14-day free trial','Pricing (1Y / Lifetime)','Activate (MAC & QR)','Add M3U / Xtream','Channels included?','Become a Reseller']},
+    es:{title:'Asistente ApazPlayer',online:'En línea · Respuesta instantánea',tip:'¿Necesitas ayuda?',ph:'Escribe tu pregunta…',welcome:'¡Hola! Soy el asistente de ApazPlayer. ¿En qué puedo ayudarte?',fallback:'Nuestro equipo responde rápido en support@apazplayer.com.',chips:['Prueba gratis 14d','Precios 1 Año / Vitalicio','Activar (MAC y QR)','Añadir lista M3U','¿Incluye canales?','Ser Revendedor']},
+    pt:{title:'Assistente ApazPlayer',online:'Online · Resposta instantânea',tip:'Precisa de ajuda?',ph:'Digite sua pergunta…',welcome:'Olá! Sou o assistente do ApazPlayer. Como posso ajudar?',fallback:'Nossa equipe responde rápido em support@apazplayer.com.',chips:['Teste grátis 14d','Preços 1 Ano / Vitalício','Ativar (MAC e QR)','Adicionar playlist M3U','Inclui canais?','Ser Revendedor']},
+    ar:{title:'مساعد ApazPlayer',online:'متصل · رد فوري',tip:'هل تحتاج مساعدة؟',ph:'اكتب سؤالك هنا…',welcome:'مرحباً! أنا مساعد ApazPlayer. كيف يمكنني مساعدتك اليوم؟',fallback:'يرد فريقنا بسرعة عبر support@apazplayer.com.',chips:['تجربة 14 يوماً','الأسعار والدفع','تفعيل MAC و QR','إضافة قائمة M3U','هل توجد قنوات؟','برنامج الموزعين']}
+  };
+  var QA=[
+    {k:['chaine','iptv','contenu','channel','canal','canales','canais','قنوات','محتوى'],r:{fr:'ApazPlayer est exclusivement un lecteur multimédia logiciel : aucune chaîne TV ni abonnement IPTV n’est fourni. Vous ajoutez librement vos propres playlists M3U ou comptes Xtream.',en:'ApazPlayer is strictly a software media player: no TV channels or IPTV subscriptions are included. You freely add your own M3U playlists or Xtream accounts.',es:'ApazPlayer es solo un reproductor multimedia: no incluye canales ni suscripciones IPTV. Añades tus propias listas M3U o cuentas Xtream.',pt:'O ApazPlayer é apenas um reprodutor multimídia: não fornece canais nem IPTV. Você adiciona suas próprias playlists M3U ou contas Xtream.',ar:'ApazPlayer هو مشغل وسائط برمجي فقط بدون قنوات أو اشتراكات IPTV. يمكنك إضافة قوائم M3U أو حسابات Xtream الخاصة بك.'}},
+    {k:['essai','gratuit','14','30','trial','free','prueba','teste','تجربة'],r:{fr:'Vous profitez de 14 jours d’essai gratuit dès le premier lancement, sans carte bancaire. Vous pouvez activer votre licence quand vous le souhaitez.',en:'You get a 14-day free trial from first launch, with no credit card required. Activate anytime.',es:'Tienes 14 días de prueba gratis desde el primer uso, sin tarjeta. Activa cuando quieras.',pt:'Você tem 14 dias de teste grátis desde o primeiro uso, sem cartão. Ative quando quiser.',ar:'تحصل على تجربة مجانية لمدة 14 يوماً منذ أول تشغيل بدون بطاقة بنكية.'}},
+    {k:['prix','tarif','paiement','stripe','vie','price','pay','lifetime','precio','preco','سعر','دفع'],r:{fr:'Paiement unique sécurisé par Stripe (sans renouvellement caché) :\n• Licence 1 An : 5,99 €\n• Licence À Vie : 9,99 € (recommandée)',en:'Secure one-time Stripe payment (no hidden renewals):\n• 1-Year License: €5.99\n• Lifetime License: €9.99 (recommended)',es:'Pago único seguro con Stripe:\n• Licencia 1 Año: 5,99 €\n• Licencia De Por Vida: 9,99 €',pt:'Pagamento único seguro via Stripe:\n• Licença 1 Ano: 5,99 €\n• Licença Vitalícia: 9,99 €',ar:'دفعة واحدة آمنة عبر Stripe:\n• سنة واحدة: 5.99 €\n• مدى الحياة: 9.99 €'},href:'https://panel.apazplayer.com/portal'},
+    {k:['activer','activation','mac','key','qr','voucher','activate','activar','ativar','تفعيل'],r:{fr:'Ouvrez ApazPlayer, scannez le QR Code affiché à l’écran avec votre téléphone (ou entrez MAC + Device Key sur le Portail Client), choisissez votre licence puis cliquez sur « Actualiser ».',en:'Open ApazPlayer, scan the QR Code on screen with your phone (or enter MAC + Device Key in the Client Portal), pick your license and click Refresh.',es:'Abre ApazPlayer, escanea el código QR con tu teléfono (o introduce MAC + Device Key en el Portal) y pulsa Actualizar.',pt:'Abra o ApazPlayer, escaneie o QR Code com seu celular (ou digite MAC + Device Key no Portal) e clique em Atualizar.',ar:'افتح ApazPlayer وامسح رمز QR بهاتفك (أو أدخل MAC و Device Key في البوابة) ثم اضغط تحديث.'},href:'https://panel.apazplayer.com/portal'},
+    {k:['playlist','m3u','xtream','source','lista','قائمة'],r:{fr:'Envoyez vos liens M3U ou comptes Xtream directement depuis votre téléphone via le Portail Client (chiffré AES-256), sans rien taper à la télécommande !',en:'Send your M3U links or Xtream accounts straight from your phone via the Client Portal (AES-256 encrypted) — no remote typing!',es:'Envía tus enlaces M3U o cuentas Xtream desde tu teléfono en el Portal Cliente (cifrado AES-256).',pt:'Envie seus links M3U ou contas Xtream pelo celular no Portal Cliente (criptografado AES-256).',ar:'أرسل روابط M3U أو حسابات Xtream من هاتفك عبر بوابة العميل بتشفير AES-256.'},href:'https://panel.apazplayer.com/portal'},
+    {k:['revendeur','reseller','b2b','credit','revendedor','موزع'],r:{fr:'Tarifs dégressifs réservés aux pros, crédits sans expiration, sous-revendeurs et transfert MAC. Contact : support@apazplayer.com.',en:'Exclusive pro volume pricing, non-expiring credits, sub-resellers & MAC transfer. Contact: support@apazplayer.com.',es:'Tarifas exclusivas para profesionales, créditos sin caducidad, sub-revendedores y transferencia MAC. Contacto: support@apazplayer.com.',pt:'Preços exclusivos para profissionais, créditos sem validade, sub-revendedores e transferência MAC. Contato: support@apazplayer.com.',ar:'أسعار تفضيلية للمحترفين، رصيد بدون انتهاء صلاحية، موزعين فرعيين ونقل MAC. للتواصل: support@apazplayer.com.'},href:'https://panel.apazplayer.com/reseller'}
+  ];
+  function getLang(){var l=(document.documentElement.lang||'fr').slice(0,2);return COPY[l]?l:'fr';}
+  function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function answer(q,l){
+    var nq=norm(q),best=null,sc=0;
+    QA.forEach(function(item){var s=0;item.k.forEach(function(k){if(nq.indexOf(norm(k))!==-1)s+=2;});if(s>sc){sc=s;best=item;}});
+    if(best) return {text:best.r[l]||best.r.fr,href:best.href};
+    return {text:(COPY[l]||COPY.fr).fallback,href:'mailto:support@apazplayer.com?subject=Question%20ApazPlayer'};
+  }
+  var root=document.createElement('div');root.className='apaz-chat-root';
+  root.innerHTML='<div class="apaz-chat-box" id="apaz-chat-box"><div class="apaz-chat-head"><div class="apaz-chat-head-l"><img src="assets/apaz-bird.svg" width="24" height="22" alt=""><div><strong id="apaz-ct"></strong><small id="apaz-co"></small></div></div><button type="button" class="apaz-chat-x" id="apaz-cx">×</button></div><div class="apaz-chat-msgs" id="apaz-cm"></div><form class="apaz-chat-form" id="apaz-cf"><input id="apaz-ci" type="text" autocomplete="off"><button type="submit">→</button></form></div><button type="button" class="apaz-chat-fab" id="apaz-cb"><span class="apaz-chat-dot"></span><span id="apaz-ctip"></span></button>';
+  document.body.appendChild(root);
+  var box=document.getElementById('apaz-chat-box'),msgs=document.getElementById('apaz-cm'),inp=document.getElementById('apaz-ci'),chipsEl=null;
+  function addMsg(from,text,href){
+    var d=document.createElement('div');d.className='apaz-chat-m '+from;d.textContent=text;
+    if(chipsEl) msgs.insertBefore(d,chipsEl); else msgs.appendChild(d);
+    if(href){var a=document.createElement('a');a.className='apaz-chat-link';a.href=href;if(href.indexOf('http')===0){a.target='_blank';a.rel='noopener noreferrer';}a.textContent='→ '+(href.indexOf('mailto:')===0?'support@apazplayer.com':'Ouvrir');if(chipsEl)msgs.insertBefore(a,chipsEl);else msgs.appendChild(a);}
+    msgs.scrollTop=msgs.scrollHeight;
+  }
+  function send(q){if(!q.trim())return;addMsg('user',q.trim());inp.value='';setTimeout(function(){var r=answer(q,getLang());addMsg('bot',r.text,r.href);},280);}
+  function syncLang(){
+    var l=getLang(),c=COPY[l];
+    root.dir=(l==='ar'?'rtl':'ltr');
+    document.getElementById('apaz-ct').textContent=c.title;
+    document.getElementById('apaz-co').textContent=c.online;
+    document.getElementById('apaz-ctip').textContent=c.tip;
+    inp.placeholder=c.ph;
+    if(!msgs.children.length){
+      addMsg('bot',c.welcome);
+      chipsEl=document.createElement('div');chipsEl.className='apaz-chat-chips';
+      msgs.appendChild(chipsEl);
+    }
+    if(chipsEl){
+      chipsEl.innerHTML='';
+      c.chips.forEach(function(lbl){var b=document.createElement('button');b.type='button';b.className='apaz-chat-chip';b.textContent=lbl;b.onclick=function(){send(lbl);};chipsEl.appendChild(b);});
+    }
+  }
+  document.getElementById('apaz-cb').onclick=function(){box.classList.toggle('is-open');syncLang();};
+  document.getElementById('apaz-cx').onclick=function(){box.classList.remove('is-open');};
+  document.getElementById('apaz-cf').onsubmit=function(e){e.preventDefault();send(inp.value);};
+  syncLang();
+  new MutationObserver(syncLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </html>
