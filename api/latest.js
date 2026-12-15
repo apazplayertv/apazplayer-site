@@ -6,9 +6,9 @@ const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '0.9.3',
-    setup: `${DOWNLOAD_PREFIX}windows-v0.9.3/ApazPlayer-Setup-0.9.3-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v0.9.3/ApazPlayer-Portable-0.9.3-Windows-x64.exe`,
+    version: '0.9.4',
+    setup: `${DOWNLOAD_PREFIX}windows-v0.9.4/ApazPlayer-Setup-0.9.4-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v0.9.4/ApazPlayer-Portable-0.9.4-Windows-x64.exe`,
   },
   android: {
     version: '0.9.3',
