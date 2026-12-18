@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       <div class="stage">
         <div class="device" id="device">
           <div class="vscreen" id="vscreen">
-            <video id="promo" muted loop playsinline preload="metadata" poster="assets/presentation-poster.jpg" data-i18n-aria="video_label" aria-label="Vidéo de présentation d'ApazPlayer"></video>
+            <video id="promo" muted loop playsinline preload="metadata" poster="assets/presentation-fr-poster.jpg" data-i18n-aria="video_label" aria-label="Vidéo de présentation d'ApazPlayer"></video>
             <button class="sound-btn" id="soundBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
               <span data-i18n="video_sound">Regarder avec le son</span>
@@ -858,11 +858,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     var auto=!reduce&&!conn.saveData;
     var visible=false;
     function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-    // Vidéo française pour le site en français, anglaise pour toutes les autres langues.
+    // Vidéo dédiée pour chacune des 5 langues du site (FR, EN, ES, PT, AR).
     function chooseVideo(l){
-      var fr=(l==='fr');
-      var src='assets/presentation'+(fr?'-fr':'')+'-'+(small?'720':'1080')+'.mp4';
-      var poster=fr?'assets/presentation-fr-poster.jpg':'assets/presentation-poster.jpg';
+      var code=(['fr','en','es','pt','ar'].indexOf(l)>=0)?l:'en';
+      var src='assets/presentation-'+code+'-'+(small?'720':'1080')+'.mp4';
+      var poster='assets/presentation-'+code+'-poster.jpg';
       if(v.getAttribute('src')===src) return;
       box.classList.remove('with-sound');
       v.controls=false; v.muted=true; v.loop=true;
