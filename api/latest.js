@@ -6,17 +6,23 @@ const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '0.9.5',
-    setup: `${DOWNLOAD_PREFIX}windows-v0.9.5/ApazPlayer-Setup-0.9.5-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v0.9.5/ApazPlayer-Portable-0.9.5-Windows-x64.exe`,
+    version: '0.9.6',
+    setup: `${DOWNLOAD_PREFIX}windows-v0.9.6/ApazPlayer-Setup-0.9.6-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v0.9.6/ApazPlayer-Portable-0.9.6-Windows-x64.exe`,
   },
   android: {
-    version: '0.9.3',
-    apk: `${DOWNLOAD_PREFIX}android-v0.9.3/ApazPlayer-Android-TV-0.9.3.apk`,
+    version: '0.9.4',
+    apk: `${DOWNLOAD_PREFIX}android-v0.9.4/ApazPlayer-Android-TV-0.9.4.apk`,
   },
   ps5: {
-    version: '0.9.0',
-    zip: `${DOWNLOAD_PREFIX}ps5-v0.9.0/ApazPlayer-PS5-0.9.0-PPSA88127.zip`,
+    version: '0.9.3',
+    zip: `${DOWNLOAD_PREFIX}ps5-v0.9.3/ApazPlayer-PS5-0.9.3-PPSA88127.zip`,
+    pkg: `${DOWNLOAD_PREFIX}ps5-v0.9.3/ApazPlayer-PS5-0.9.3-PPSA88127.pkg`,
+  },
+  mac: {
+    version: '0.9.5',
+    dmg: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.dmg`,
+    zip: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.zip`,
   },
 };
 
@@ -53,10 +59,12 @@ export async function resolveLatest() {
     windows: { ...FALLBACK.windows },
     android: { ...FALLBACK.android },
     ps5: { ...FALLBACK.ps5 },
+    mac: { ...FALLBACK.mac },
   };
   let bestWin = null;
   let bestAnd = null;
   let bestPs5 = null;
+  let bestMac = null;
 
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
@@ -99,9 +107,29 @@ export async function resolveLatest() {
       m = tag.match(/^ps5-v(\d+\.\d+\.\d+)$/);
       if (m && (!bestPs5 || isNewer(m[1], bestPs5))) {
         const zip = safeAssetUrl(assets, (n) => /^ApazPlayer-PS5-.*\.zip$/i.test(n) && !/sources/i.test(n));
-        if (zip) {
+        const pkg = safeAssetUrl(assets, (n) => /\.pkg$/i.test(n));
+        if (zip || pkg) {
           bestPs5 = m[1];
-          result.ps5 = { version: m[1], zip };
+          result.ps5 = {
+            version: m[1],
+            zip: zip || FALLBACK.ps5.zip,
+            pkg: pkg || FALLBACK.ps5.pkg,
+          };
+        }
+        continue;
+      }
+
+      m = tag.match(/^mac-v(\d+\.\d+\.\d+)$/);
+      if (m && (!bestMac || isNewer(m[1], bestMac))) {
+        const dmg = safeAssetUrl(assets, (n) => /\.dmg$/i.test(n));
+        const zip = safeAssetUrl(assets, (n) => /mac.*\.zip$/i.test(n));
+        if (dmg || zip) {
+          bestMac = m[1];
+          result.mac = {
+            version: m[1],
+            dmg: dmg || FALLBACK.mac.dmg,
+            zip: zip || FALLBACK.mac.zip,
+          };
         }
       }
     }
