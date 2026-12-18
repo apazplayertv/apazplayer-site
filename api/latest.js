@@ -6,18 +6,18 @@ const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '0.9.6',
-    setup: `${DOWNLOAD_PREFIX}windows-v0.9.6/ApazPlayer-Setup-0.9.6-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v0.9.6/ApazPlayer-Portable-0.9.6-Windows-x64.exe`,
+    version: '1.0.0',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.0/ApazPlayer-Setup-1.0.0-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.0/ApazPlayer-Portable-1.0.0-Windows-x64.exe`,
   },
   android: {
-    version: '0.9.4',
-    apk: `${DOWNLOAD_PREFIX}android-v0.9.4/ApazPlayer-Android-TV-0.9.4.apk`,
+    version: '1.0.0',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.0/ApazPlayer-Android-TV-1.0.0.apk`,
   },
   ps5: {
-    version: '0.9.3',
-    zip: `${DOWNLOAD_PREFIX}ps5-v0.9.3/ApazPlayer-PS5-0.9.3-PPSA88127.zip`,
-    pkg: `${DOWNLOAD_PREFIX}ps5-v0.9.3/ApazPlayer-PS5-0.9.3-PPSA88127.pkg`,
+    version: '1.0.0',
+    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.0/ApazPlayer-PS5-1.0.0-PPSA88127.zip`,
+    pkg: `${DOWNLOAD_PREFIX}ps5-v1.0.0/ApazPlayer-PS5-1.0.0-PPSA88127.pkg`,
   },
   mac: {
     version: '0.9.5',
