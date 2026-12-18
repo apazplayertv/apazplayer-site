@@ -6,13 +6,13 @@ const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.4',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.4/ApazPlayer-Setup-1.0.4-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.4/ApazPlayer-Portable-1.0.4-Windows-x64.exe`,
+    version: '1.0.5',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.5/ApazPlayer-Setup-1.0.5-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.5/ApazPlayer-Portable-1.0.5-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.2',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.2/ApazPlayer-Android-TV-1.0.2.apk`,
+    version: '1.0.3',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.3/ApazPlayer-Android-TV-1.0.3.apk`,
   },
   ps5: {
     version: '1.0.2',
