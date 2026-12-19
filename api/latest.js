@@ -2,22 +2,24 @@
 export const config = { runtime: 'edge' };
 
 const REPO = 'apazplayertv/apazplayer';
+const PS5_REPO = 'apazplayertv/apazplayer-ps5';
 const DOWNLOAD_PREFIX = `https://github.com/${REPO}/releases/download/`;
+const PS5_DOWNLOAD_PREFIX = `https://github.com/${PS5_REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.6',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.6/ApazPlayer-Setup-1.0.6-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.6/ApazPlayer-Portable-1.0.6-Windows-x64.exe`,
+    version: '1.0.9',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.9/ApazPlayer-Setup-1.0.9-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.9/ApazPlayer-Portable-1.0.9-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.4',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.4/ApazPlayer-Android-TV-1.0.4.apk`,
+    version: '1.0.8',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.8/ApazPlayer-Android-TV-1.0.8.apk`,
   },
   ps5: {
-    version: '1.0.3',
-    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.3/ApazPlayer-PS5-1.0.3-PPSA88127.zip`,
-    pkg: `${DOWNLOAD_PREFIX}ps5-v1.0.3/ApazPlayer-PS5-1.0.3-PPSA88127.pkg`,
+    version: '1.0.16',
+    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.16/ApazPlayer-PS5-1.0.16-PPSA88127.zip`,
+    pkg: `${DOWNLOAD_PREFIX}ps5-v1.0.14/ApazPlayer-PS5-1.0.14-PPSA88127.pkg`,
   },
   mac: {
     version: '0.9.5',
@@ -41,17 +43,34 @@ function isNewer(candidate, current) {
   return false;
 }
 
-function safeAssetUrl(assets, predicate) {
+function safeAssetUrl(assets, predicate, prefix = DOWNLOAD_PREFIX) {
   if (!Array.isArray(assets)) return null;
   const asset = assets.find(
     (a) =>
       a &&
       typeof a.name === 'string' &&
       typeof a.browser_download_url === 'string' &&
-      a.browser_download_url.startsWith(DOWNLOAD_PREFIX) &&
+      a.browser_download_url.startsWith(prefix) &&
       predicate(a.name)
   );
   return asset ? asset.browser_download_url : null;
+}
+
+async function fetchReleases(repo, perPage) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=${perPage}`, {
+      headers: {
+        'User-Agent': 'apazplayer-site',
+        Accept: 'application/vnd.github+json',
+      },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }
 
 export async function resolveLatest() {
@@ -67,16 +86,10 @@ export async function resolveLatest() {
   let bestMac = null;
 
   try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
-      headers: {
-        'User-Agent': 'apazplayer-site',
-        Accept: 'application/vnd.github+json',
-      },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return result;
-    const releases = await res.json();
-    if (!Array.isArray(releases)) return result;
+    const [releases, ps5Releases] = await Promise.all([
+      fetchReleases(REPO, 20),
+      fetchReleases(PS5_REPO, 10),
+    ]);
 
     for (const rel of releases) {
       if (!rel || rel.draft || rel.prerelease) continue;
@@ -129,6 +142,28 @@ export async function resolveLatest() {
             version: m[1],
             dmg: dmg || FALLBACK.mac.dmg,
             zip: zip || FALLBACK.mac.zip,
+          };
+        }
+      }
+    }
+
+    for (const rel of ps5Releases) {
+      if (!rel || rel.draft || rel.prerelease) continue;
+      const tag = String(rel.tag_name || '');
+      const m = tag.match(/^v?(\d+\.\d+\.\d+)$/);
+      if (m && (!bestPs5 || isNewer(m[1], bestPs5))) {
+        const zip = safeAssetUrl(
+          rel.assets,
+          (n) => /^ApazPlayer-PS5-.*\.zip$/i.test(n) && !/sources/i.test(n),
+          PS5_DOWNLOAD_PREFIX
+        );
+        const pkg = safeAssetUrl(rel.assets, (n) => /\.pkg$/i.test(n), PS5_DOWNLOAD_PREFIX);
+        if (zip || pkg) {
+          bestPs5 = m[1];
+          result.ps5 = {
+            version: m[1],
+            zip: zip || result.ps5.zip,
+            pkg: pkg || result.ps5.pkg,
           };
         }
       }
