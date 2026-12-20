@@ -17,8 +17,8 @@ const FALLBACK = {
     apk: `${DOWNLOAD_PREFIX}android-v1.0.8/ApazPlayer-Android-TV-1.0.8.apk`,
   },
   ps5: {
-    version: '1.0.17',
-    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.17/ApazPlayer-PS5-1.0.17-PPSA88127.zip`,
+    version: '1.0.18',
+    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.18/ApazPlayer-PS5-1.0.18-PPSA88127.zip`,
     pkg: `${DOWNLOAD_PREFIX}ps5-v1.0.14/ApazPlayer-PS5-1.0.14-PPSA88127.pkg`,
   },
   mac: {
