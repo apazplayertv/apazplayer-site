@@ -2,7 +2,7 @@
 // Aucune donnée n'est stockée : seul le code pays de l'entrée est lu.
 export const config = { runtime: 'edge' };
 
-const SUPPORTED = ['fr', 'en', 'es', 'pt', 'ar'];
+const SUPPORTED = ['fr', 'en', 'es', 'pt', 'ar', 'ja', 'zh', 'ru'];
 
 const BY_COUNTRY = {
   // Français
@@ -14,7 +14,13 @@ const BY_COUNTRY = {
   // Arabe
   SA:'ar', AE:'ar', QA:'ar', KW:'ar', BH:'ar', OM:'ar', YE:'ar', JO:'ar', LB:'ar', SY:'ar', IQ:'ar', PS:'ar', EG:'ar', LY:'ar', TN:'ar', DZ:'ar', MA:'ar', MR:'ar', SD:'ar', DJ:'ar', KM:'ar',
   // Anglais
-  US:'en', GB:'en', IE:'en', AU:'en', NZ:'en', ZA:'en', IN:'en', SG:'en', PH:'en', NG:'en', KE:'en', GH:'en', JM:'en', TT:'en', BS:'en', BB:'en', MT:'en'
+  US:'en', GB:'en', IE:'en', AU:'en', NZ:'en', ZA:'en', IN:'en', SG:'en', PH:'en', NG:'en', KE:'en', GH:'en', JM:'en', TT:'en', BS:'en', BB:'en', MT:'en',
+  // Japonais
+  JP:'ja',
+  // Chinois
+  CN:'zh', TW:'zh', HK:'zh', MO:'zh',
+  // Russe
+  RU:'ru', BY:'ru', KZ:'ru', KG:'ru'
 };
 
 export default function handler(request) {

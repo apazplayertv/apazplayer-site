@@ -79,14 +79,16 @@ html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0}
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 .nav.is-hidden{opacity:0;transform:translateY(-14px);pointer-events:none}
-.nav-in{display:flex;align-items:center;gap:6px;padding:8px;padding-inline-start:18px;border-radius:999px;background:rgba(10,16,30,.55);border:1px solid var(--line);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);width:min(860px,100%)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.04em;font-size:1.12rem;margin-inline-end:auto;direction:ltr}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px;padding-inline-start:20px;border-radius:999px;background:rgba(10,16,30,.66);border:1px solid var(--line);box-shadow:0 12px 36px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);width:min(1060px,100%)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.04em;font-size:1.12rem;flex-shrink:0;direction:ltr}
 .logo img{width:30px;height:27px}
 .logo b{font-weight:800}
 .logo .wm{display:inline-block;white-space:nowrap}
 .logo i{font-style:normal;font-weight:400;color:#c5d9e8}
-.nav a.l{font-size:.88rem;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.2s}
-.nav a.l:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav a.l{font-size:.88rem;color:var(--muted);padding:8px 13px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a.l:hover{color:var(--text);background:rgba(255,255,255,.07)}
 .lang{appearance:none;-webkit-appearance:none;font:inherit;font-size:.82rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c5d9e8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-position:right 12px center;border:1px solid var(--line);border-radius:999px;padding:8px 30px 8px 14px;cursor:pointer;transition:background .2s}
 html[dir="rtl"] .lang{background-position:left 12px center;padding:8px 14px 8px 30px}
 .amb{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted,#9fb3c8);cursor:pointer;transition:background .2s,color .2s}
@@ -104,7 +106,7 @@ html[dir="rtl"] .lang{background-position:left 12px center;padding:8px 14px 8px 
 .btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 40px -8px #40baffcc,inset 0 1px 0 #ffffff80}
 .btn-ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line)}
 .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
-.nav .btn{padding:9px 18px;font-size:.88rem}
+.nav .btn{padding:9px 18px;font-size:.88rem;white-space:nowrap}
 
 /* ---------- hero ---------- */
 .hero{padding:170px 0 40px;text-align:center;position:relative}
@@ -233,11 +235,16 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
+@media(max-width:1020px){
+  .nav-in{gap:12px}
+  .nav-links{gap:2px}
+  .nav a.l{font-size:.84rem;padding:7px 10px}
+}
 @media(max-width:900px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .t-a,.t-b,.t-c,.t-d,.t-e,.t-f,.t-g{grid-column:span 2}
   .plats,.steps{grid-template-columns:1fr}
-  .nav a.l{display:none}
+  .nav-links{display:none}
   section{padding:84px 0}
   .hero{padding-top:130px}
   .big-stat{font-size:2.4rem}
@@ -288,23 +295,30 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="ApazPlayer"><img src="assets/apaz-bird.svg" alt=""><span class="wm"><b>apaz</b><i>player</i></span></a>
-    <a class="l" href="#fonctions" data-i18n="nav_features">Fonctions</a>
-    <a class="l" href="#plateformes" data-i18n="nav_platforms">Plateformes</a>
-    <a class="l" href="#demarrer" data-i18n="nav_start">Démarrer</a>
-    <a class="l" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="nav_portal">Activer</a>
-    <a class="l" href="/support">Support</a>
-    <button class="amb" id="ambBtn" type="button" data-i18n-aria="amb_label" aria-label="Ambiance sonore des oiseaux" aria-pressed="false" title="Ambiance sonore des oiseaux">
-      <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
-      <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-    </button>
-    <select class="lang" id="lang" data-i18n-aria="lang_label" aria-label="Langue">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="pt">Português</option>
-      <option value="ar">العربية</option>
-    </select>
-    <a class="btn btn-primary" href="#telecharger" data-i18n="nav_download">Télécharger</a>
+    <nav class="nav-links" aria-label="Navigation">
+      <a class="l" href="#fonctions" data-i18n="nav_features">Fonctions</a>
+      <a class="l" href="#plateformes" data-i18n="nav_platforms">Plateformes</a>
+      <a class="l" href="#demarrer" data-i18n="nav_start">Démarrer</a>
+      <a class="l" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="nav_portal">Activer</a>
+      <a class="l" href="/support">Support</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="amb" id="ambBtn" type="button" data-i18n-aria="amb_label" aria-label="Ambiance sonore des oiseaux" aria-pressed="false" title="Ambiance sonore des oiseaux">
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <select class="lang" id="lang" data-i18n-aria="lang_label" aria-label="Langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="ar">العربية</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+        <option value="ru">Русский</option>
+      </select>
+      <a class="btn btn-primary" href="#telecharger" data-i18n="nav_download">Télécharger</a>
+    </div>
   </div>
 </header>
 
@@ -683,10 +697,124 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       fin_h2a:"حلّق ",fin_h2b:"بعيداً.",fin_btn1:"تحميل ApazPlayer",fin_btn2:"عرض على GitHub",
       foot_p:"ApazPlayer مشغّل وسائط. لا يوفّر أي محتوى ولا يستضيفه ولا يبيعه: أنت مسؤول عن امتلاك حق استخدام مصادرك. الإصدارات غير موقّعة من متجر.",
       foot_portal:"بوابة العميل",foot_reseller:"الموزعون",foot_versions:"الإصدارات",foot_github:"GitHub"
+    },
+    ja:{
+      meta_title:"ApazPlayer — エンタメに翼を",
+      meta_desc:"PS5、Android TV、Windows向けの洗練されたメディアプレーヤー ApazPlayer。リモコンやコントローラー操作に最適化された統一インターフェース。",
+      og_desc:"PS5、Android TV、Windows向けの洗練されたメディアプレーヤー。",
+      lang_label:"言語",
+      nav_features:"機能",nav_platforms:"対応機種",nav_start:"はじめ方",nav_portal:"有効化",nav_download:"ダウンロード",
+      hero_logo_alt:"ApazPlayerロゴ：中心に再生ボタンをあしらった鳥のマーク",
+      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_h1a:"あなたの視聴体験に",hero_h1b:"翼",hero_h1c:"を。",
+      hero_lead:"すべての画面で統一された洗練デザイン。テレビリモコンやコントローラー操作に最適化され、あなたのソースとカタログを快適に楽しめます。",
+      hero_cta1:"ApazPlayerをダウンロード",hero_cta_portal:"ポータル・有効化",hero_cta2:"詳しく見る",
+      chip1:"14日間無料トライアル",chip2:"アカウント登録不要",chip3:"データは端末内に安全保存",
+      bar1:"ホーム",bar2:"ライブTV",bar3:"映画",bar4:"シリーズ",bar5:"マイリスト",bar6:"ソース",
+      banner_small:"視聴を続ける",banner_h:"前回の続きからすぐに再生",banner_play:"▶ 再生",
+      f_kicker:"機能",f_h2a:"必要なすべてを。",f_h2b:"無駄は一切なし。",
+      f_lead:"コンテンツを主役にした落ち着いた見やすいUI。どの画面でも同じ操作感で使えます。",
+      t1_big:"1つのUI",t1_h:"ホーム、ライブTV、映画、シリーズ、お気に入り。",t1_p:"PS5、Android TV、Windowsすべてで統一された快適なナビゲーション。",
+      t2_h:"瞬時に続きから再生",t2_p:"映画、エピソード、チャンネルごとに履歴を管理し、前回の続きからすぐ再開。",
+      t3_h:"次のエピソード自動再生",t3_p:"標準でオン、ワンクリックでいつでもオン・オフ切替可能。",
+      t4_h:"音声・字幕設定",t4_p:"お好みの音声・字幕言語をデバイスごとに記憶します。",
+      t5_h:"番組表 (EPG)",t5_p:"ソースが対応していれば「放送中」と「次の番組」を表示。",
+      t6_h:"多言語対応",t6_p:"PS5では日本語・英語・フランス語・スペイン語・ポルトガル語・アラビア語などに対応。",
+      t7_h:"リモコン・コントローラー・キーボード",t7_p:"見やすいフォーカス表示とシンプルなショートカット：音声、字幕、次の話、全画面。",
+      p_kicker:"対応機種",p_h2a:"1つのプレーヤーで、",p_h2b:"すべての画面へ。",
+      win_tag:"安定版",win_ver:"Version 1.0.0 · Windows 10 / 11 (x64)",win_li1:"インストーラー (.exe)",win_li2:"ネイティブ MPV 再生",win_li3:"キーボードショートカット対応",win_portable:"ポータブル版 (.exe・インストール不要)",
+      and_tag:"安定版",and_name:"Android & TV",and_ver:"Version 1.0.0 · Android 8+ / Google TV",and_li1:"Android TV 最適化",and_li2:".apk ファイル",and_li3:"スマートフォンにも対応",
+      ps_tag:"安定版",ps_ver:"Version 1.0.0 · フォルダ PPSA88127",ps_li1:"コントローラー専用UI",ps_li2:"日本語を含む多言語対応",ps_li3:".zip アーカイブ",
+      dl:"ダウンロード",video_sound:"音声付きで見る",amb_label:"鳥のさえずり環境音",video_label:"ApazPlayer 紹介動画",
+      s_kicker:"はじめ方",s_h2a:"わずか",s_h2b:"3ステップ。",
+      s1_h:"インストール",s1_p:"お使いの機種向けのバージョンをダウンロードしてインストールします（上書き更新でデータ維持）。",
+      s2_h:"ソースを追加",s2_p:"「ソース」→「ソースを追加」またはQRコードからスマホでM3U URLやXtreamアカウントを送信。",
+      s3_h:"視聴スタート",s3_p:"カタログは自動で整理されます。再生を始めるだけで続きも自動保存。",
+      pv_kicker:"プライバシー",pv_h2a:"すべて端末内に。",pv_h2b:"外部送信なし。",
+      pv_p:"ソース、お気に入り、履歴はお使いの端末に保存され、認証情報はローカルで暗号化されます。ApazPlayerはプレーヤー専用であり、コンテンツの提供・販売は一切行いません。",
+      fin_h2a:"今すぐ",fin_h2b:"体験しよう。",fin_btn1:"ApazPlayerをダウンロード",fin_btn2:"GitHubで見る",
+      foot_p:"ApazPlayerはメディアプレーヤーソフトウェアです。コンテンツの提供・ホスティング・販売は一切行いません。利用するソースの権利はお客様ご自身の責任となります。",
+      foot_portal:"クライアントポータル",foot_reseller:"販売代理店",foot_versions:"バージョン一覧",foot_github:"GitHub"
+    },
+    zh:{
+      meta_title:"ApazPlayer — 让精彩自由翱翔",
+      meta_desc:"ApazPlayer，专为 PS5、Android TV 和 Windows 打造的极简设计媒体播放器。统一界面，专为遥控器和游戏手柄优化。",
+      og_desc:"专为 PS5、Android TV 和 Windows 打造的极简设计媒体播放器。",
+      lang_label:"语言",
+      nav_features:"功能",nav_platforms:"平台",nav_start:"快速开始",nav_portal:"激活",nav_download:"下载",
+      hero_logo_alt:"ApazPlayer 标志：中心带有播放图标的飞鸟",
+      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_h1a:"让精彩自由",hero_h1b:"翱翔",hero_h1c:"。",
+      hero_lead:"极简设计的媒体播放器，所有屏幕体验一致，专为遥控器和手柄打造。您的片源，您的片库，纯粹无冗余。",
+      hero_cta1:"下载 ApazPlayer",hero_cta_portal:"门户与激活",hero_cta2:"探索功能",
+      chip1:"14 天免费试用",chip2:"无需注册账号",chip3:"数据仅保存在本地设备",
+      bar1:"首页",bar2:"电视直播",bar3:"电影",bar4:"剧集",bar5:"我的列表",bar6:"播放源",
+      banner_small:"继续观看",banner_h:"从上次暂停处无缝续播",banner_play:"▶ 播放",
+      f_kicker:"功能",f_h2a:"应有尽有，",f_h2b:"恰到好处。",
+      f_lead:"沉静清晰的界面，让内容成为主角，所有操控始终触手可及。",
+      t1_big:"统一界面",t1_h:"首页、电视直播、电影、剧集、收藏。",t1_p:"一切尽在一处，在 PS5、Android TV 和 Windows 上拥有完全一致的导航体验。",
+      t2_h:"即时续播",t2_p:"精准回到上次观看位置，电影、剧集和频道各自独立记录观看历史。",
+      t3_h:"自动连播下集",t3_p:"默认开启下一集自动播放，随时一键关闭。",
+      t4_h:"音轨与字幕",t4_p:"每台设备自动记住您偏好的音轨和字幕语言。",
+      t5_h:"节目指南 (EPG)",t5_p:"当您的片源支持时，清晰显示“正在播放”与“即将播出”。",
+      t6_h:"支持您的语言",t6_p:"支持简体中文、英语、法语、西班牙语、葡萄牙语、阿拉伯语（从右到左）、日语、俄语等多种语言。",
+      t7_h:"遥控器、手柄、键盘",t7_p:"清晰醒目的焦点提示与简洁快捷键：切换音轨、字幕、下一集、全屏。",
+      p_kicker:"平台",p_h2a:"一款播放器，",p_h2b:"畅享所有屏幕。",
+      win_tag:"稳定版",win_ver:"版本 1.0.0 · Windows 10 / 11 (x64)",win_li1:"安装程序 (.exe)",win_li2:"原生 MPV 播放引擎",win_li3:"完整键盘快捷键",win_portable:"便携版（.exe，免安装）",
+      and_tag:"稳定版",and_name:"Android 与 TV",and_ver:"版本 1.0.0 · Android 8+ / Google TV",and_li1:"专为 Android TV 优化",and_li2:".apk 安装包",and_li3:"同样支持手机端",
+      ps_tag:"稳定版",ps_ver:"版本 1.0.0 · 文件夹 PPSA88127",ps_li1:"专为手柄打造的界面",ps_li2:"支持简体中文等多国语言",ps_li3:".zip 压缩包",
+      dl:"下载",video_sound:"开启声音观看",amb_label:"鸟鸣环境音效",video_label:"ApazPlayer 产品介绍视频",
+      s_kicker:"快速开始",s_h2a:"只需",s_h2b:"三个步骤。",
+      s1_h:"安装应用",s1_p:"下载适用于您设备的版本并安装（覆盖安装可完整保留原有数据）。",
+      s2_h:"添加播放源",s2_p:"进入“播放源”→“添加播放源”，粘贴 M3U 播放列表链接或输入 Xtream 账号。",
+      s3_h:"尽情观看",s3_p:"片库自动整理归类。点击播放，其余交由 ApazPlayer 记住。",
+      pv_kicker:"隐私保护",pv_h2a:"留在您身边，",pv_h2b:"仅此而已。",
+      pv_p:"您的播放源、收藏和观看历史均保存在本地设备，凭据与链接采用本地加密。ApazPlayer 仅作为媒体播放器，不提供、不托管也不销售任何内容。",
+      fin_h2a:"即刻",fin_h2b:"启程。",fin_btn1:"下载 ApazPlayer",fin_btn2:"在 GitHub 查看",
+      foot_p:"ApazPlayer 是一款媒体播放器软件，不提供、不托管也不销售任何内容：您需自行确保有权使用所添加的播放源。安装包未经应用商店签名。",
+      foot_portal:"客户门户",foot_reseller:"经销商",foot_versions:"版本发布",foot_github:"GitHub"
+    },
+    ru:{
+      meta_title:"ApazPlayer — Окрылите свои желания",
+      meta_desc:"ApazPlayer — минималистичный медиаплеер для PS5, Android TV и Windows. Единый интерфейс, созданный для пульта и геймпада.",
+      og_desc:"Минималистичный медиаплеер для PS5, Android TV и Windows.",
+      lang_label:"Язык",
+      nav_features:"Функции",nav_platforms:"Платформы",nav_start:"Начать",nav_portal:"Активация",nav_download:"Скачать",
+      hero_logo_alt:"Логотип ApazPlayer: птица с кнопкой воспроизведения в центре",
+      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_h1a:"Дайте ",hero_h1b:"крылья",hero_h1c:" своим желаниям.",
+      hero_lead:"Медиаплеер с чистым дизайном, одинаковый на всех экранах и созданный для пульта и геймпада. Ваши источники, ваш каталог — ничего лишнего.",
+      hero_cta1:"Скачать ApazPlayer",hero_cta_portal:"Портал и активация",hero_cta2:"Подробнее",
+      chip1:"14 дней бесплатно",chip2:"Без регистрации",chip3:"Данные хранятся на вашем устройстве",
+      bar1:"Главная",bar2:"ТВ онлайн",bar3:"Фильмы",bar4:"Сериалы",bar5:"Мой список",bar6:"Источники",
+      banner_small:"Продолжить просмотр",banner_h:"С того момента, где вы остановились",banner_play:"▶ Смотреть",
+      f_kicker:"Функции",f_h2a:"Всё необходимое. ",f_h2b:"Ничего лишнего.",
+      f_lead:"Спокойный и понятный интерфейс, где на первом месте контент, а управление всегда на своих местах.",
+      t1_big:"1 интерфейс",t1_h:"Главная, ТВ онлайн, фильмы, сериалы, избранное.",t1_p:"Всё собрано в одном месте с единой навигацией на PS5, Android TV и Windows.",
+      t2_h:"Мгновенное продолжение",t2_p:"Продолжайте с точного места остановки — с раздельной историей для фильмов, серий и каналов.",
+      t3_h:"Следующая серия",t3_p:"Автопереключение серий включено по умолчанию и отключается в один клик.",
+      t4_h:"Аудио и субтитры",t4_p:"Предпочитаемые языки запоминаются на каждом устройстве.",
+      t5_h:"Телепрограмма (EPG)",t5_p:"«Сейчас» и «Далее», если ваш источник предоставляет телегид.",
+      t6_h:"На вашем языке",t6_p:"Поддержка русского, английского, французского, испанского, португальского, арабского (RTL), японского и китайского языков.",
+      t7_h:"Пульт, геймпад, клавиатура",t7_p:"Чёткий фокус и удобные горячие клавиши: аудио, субтитры, следующая серия, полный экран.",
+      p_kicker:"Платформы",p_h2a:"Один плеер — ",p_h2b:"все ваши экраны.",
+      win_tag:"Стабильная версия",win_ver:"Версия 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Установщик (.exe)",win_li2:"Нативное воспроизведение MPV",win_li3:"Полные горячие клавиши",win_portable:"Портативная версия (.exe, без установки)",
+      and_tag:"Стабильная версия",and_name:"Android и TV",and_ver:"Версия 1.0.0 · Android 8+ / Google TV",and_li1:"Оптимизировано для Android TV",and_li2:"Файл .apk",and_li3:"Работает и на смартфонах",
+      ps_tag:"Стабильная версия",ps_ver:"Версия 1.0.0 · Папка PPSA88127",ps_li1:"Интерфейс для геймпада",ps_li2:"Поддержка русского и других языков",ps_li3:"Архив .zip",
+      dl:"Скачать",video_sound:"Смотреть со звуком",amb_label:"Фоновые звуки птиц",video_label:"Презентационное видео ApazPlayer",
+      s_kicker:"Начать",s_h2a:"Готово за ",s_h2b:"три шага.",
+      s1_h:"Установите",s1_p:"Скачайте версию для вашего устройства и установите поверх предыдущей, чтобы сохранить данные.",
+      s2_h:"Добавьте источник",s2_p:"Источники → Добавить источник. Вставьте ссылку M3U или введите данные аккаунта Xtream.",
+      s3_h:"Наслаждайтесь",s3_p:"Каталог организуется сам. Просто начните просмотр — ApazPlayer запомнит остальное.",
+      pv_kicker:"Приватность",pv_h2a:"У вас дома. ",pv_h2b:"И нигде больше.",
+      pv_p:"Ваши источники, избранное и история хранятся только на вашем устройстве. Учётные данные и ссылки шифруются локально. ApazPlayer — это плеер: он не предоставляет, не размещает и не продаёт контент.",
+      fin_h2a:"Готовы к ",fin_h2b:"взлёту?",fin_btn1:"Скачать ApazPlayer",fin_btn2:"Открыть на GitHub",
+      foot_p:"ApazPlayer — программный медиаплеер. Он не предоставляет, не размещает и не продаёт контент: вы сами несёте ответственность за права на использование ваших источников. Сборки не подписаны магазинами приложений.",
+      foot_portal:"Портал клиента",foot_reseller:"Реселлеры",foot_versions:"Релизы",foot_github:"GitHub"
     }
   };
 
-  var SUPPORTED=['fr','en','es','pt','ar'];
+  var SUPPORTED=['fr','en','es','pt','ar','ja','zh','ru'];
   var KEY='apaz-lang';
   var sel=document.getElementById('lang');
 
@@ -723,12 +851,22 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     setMeta('meta[property="og:title"]',d.meta_title);
     setMeta('meta[property="og:description"]',d.og_desc);
     if(sel) sel.value=l;
+    document.querySelectorAll('a[href^="https://panel.apazplayer.com/portal"]').forEach(function(a){
+      a.href='https://panel.apazplayer.com/portal?lang='+encodeURIComponent(l);
+    });
+    document.querySelectorAll('a[href^="/support"]').forEach(function(a){
+      a.href='/support?lang='+encodeURIComponent(l);
+    });
     if(window.ApazVideo) window.ApazVideo(l);
   }
 
   var current='en';
+  var urlLang='';
+  try{ urlLang=(new URLSearchParams(window.location.search).get('lang')||'').slice(0,2).toLowerCase(); }catch(e){}
   var saved=stored();
-  if(saved&&SUPPORTED.indexOf(saved)>-1){
+  if(urlLang&&SUPPORTED.indexOf(urlLang)>-1){
+    current=urlLang; save(current); apply(current); reveal();
+  }else if(saved&&SUPPORTED.indexOf(saved)>-1){
     current=saved; apply(current); reveal();
   }else{
     // Pas de choix mémorisé : on suit le pays de connexion (fonction /api/lang),
@@ -1019,15 +1157,18 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     en:{title:'ApazPlayer Assistant',online:'Online · Instant reply',tip:'Need help?',ph:'Ask your question…',welcome:'Hi! I’m the ApazPlayer assistant. How can I help you today?',fallback:'Our team replies quickly at support@apazplayer.com.',chips:['14-day free trial','Pricing (1Y / Lifetime)','Activate (MAC & QR)','Add M3U / Xtream','Channels included?','Become a Reseller']},
     es:{title:'Asistente ApazPlayer',online:'En línea · Respuesta instantánea',tip:'¿Necesitas ayuda?',ph:'Escribe tu pregunta…',welcome:'¡Hola! Soy el asistente de ApazPlayer. ¿En qué puedo ayudarte?',fallback:'Nuestro equipo responde rápido en support@apazplayer.com.',chips:['Prueba gratis 14d','Precios 1 Año / Vitalicio','Activar (MAC y QR)','Añadir lista M3U','¿Incluye canales?','Ser Revendedor']},
     pt:{title:'Assistente ApazPlayer',online:'Online · Resposta instantânea',tip:'Precisa de ajuda?',ph:'Digite sua pergunta…',welcome:'Olá! Sou o assistente do ApazPlayer. Como posso ajudar?',fallback:'Nossa equipe responde rápido em support@apazplayer.com.',chips:['Teste grátis 14d','Preços 1 Ano / Vitalício','Ativar (MAC e QR)','Adicionar playlist M3U','Inclui canais?','Ser Revendedor']},
-    ar:{title:'مساعد ApazPlayer',online:'متصل · رد فوري',tip:'هل تحتاج مساعدة؟',ph:'اكتب سؤالك هنا…',welcome:'مرحباً! أنا مساعد ApazPlayer. كيف يمكنني مساعدتك اليوم؟',fallback:'يرد فريقنا بسرعة عبر support@apazplayer.com.',chips:['تجربة 14 يوماً','الأسعار والدفع','تفعيل MAC و QR','إضافة قائمة M3U','هل توجد قنوات؟','برنامج الموزعين']}
+    ar:{title:'مساعد ApazPlayer',online:'متصل · رد فوري',tip:'هل تحتاج مساعدة؟',ph:'اكتب سؤالك هنا…',welcome:'مرحباً! أنا مساعد ApazPlayer. كيف يمكنني مساعدتك اليوم؟',fallback:'يرد فريقنا بسرعة عبر support@apazplayer.com.',chips:['تجربة 14 يوماً','الأسعار والدفع','تفعيل MAC و QR','إضافة قائمة M3U','هل توجد قنوات؟','برنامج الموزعين']},
+    ja:{title:'ApazPlayer アシスタント',online:'オンライン · 即時回答',tip:'お困りですか？',ph:'質問を入力してください…',welcome:'こんにちは！ApazPlayerアシスタントです。どのようなご用件でしょうか？',fallback:'サポートチームが迅速に対応いたします：support@apazplayer.com',chips:['14日間無料トライアル','料金 (1年 / 永久)','有効化 (MAC・QR)','M3Uプレイリスト追加','チャンネルは含まれる？','販売代理店について']},
+    zh:{title:'ApazPlayer 助手',online:'在线 · 即时回复',tip:'需要帮助？',ph:'请输入您的问题…',welcome:'您好！我是 ApazPlayer 助手，请问有什么可以帮您？',fallback:'我们的团队将尽快回复您：support@apazplayer.com。',chips:['14 天免费试用','价格（1 年 / 终身）','激活（MAC 与二维码）','添加 M3U / Xtream','包含频道吗？','成为经销商']},
+    ru:{title:'Помощник ApazPlayer',online:'В сети · Мгновенный ответ',tip:'Нужна помощь?',ph:'Задайте ваш вопрос…',welcome:'Здравствуйте! Я помощник ApazPlayer. Чем я могу вам помочь?',fallback:'Наша команда быстро ответит вам по адресу support@apazplayer.com.',chips:['14 дней бесплатно','Цены (1 год / Навсегда)','Активация (MAC и QR)','Добавить M3U / Xtream','Есть ли каналы?','Стать реселлером']}
   };
   var QA=[
-    {k:['chaine','iptv','contenu','channel','canal','canales','canais','قنوات','محتوى'],r:{fr:'ApazPlayer est exclusivement un lecteur multimédia logiciel : aucune chaîne TV ni abonnement IPTV n’est fourni. Vous ajoutez librement vos propres playlists M3U ou comptes Xtream.',en:'ApazPlayer is strictly a software media player: no TV channels or IPTV subscriptions are included. You freely add your own M3U playlists or Xtream accounts.',es:'ApazPlayer es solo un reproductor multimedia: no incluye canales ni suscripciones IPTV. Añades tus propias listas M3U o cuentas Xtream.',pt:'O ApazPlayer é apenas um reprodutor multimídia: não fornece canais nem IPTV. Você adiciona suas próprias playlists M3U ou contas Xtream.',ar:'ApazPlayer هو مشغل وسائط برمجي فقط بدون قنوات أو اشتراكات IPTV. يمكنك إضافة قوائم M3U أو حسابات Xtream الخاصة بك.'}},
-    {k:['essai','gratuit','14','30','trial','free','prueba','teste','تجربة'],r:{fr:'Vous profitez de 14 jours d’essai gratuit dès le premier lancement, sans carte bancaire. Vous pouvez activer votre licence quand vous le souhaitez.',en:'You get a 14-day free trial from first launch, with no credit card required. Activate anytime.',es:'Tienes 14 días de prueba gratis desde el primer uso, sin tarjeta. Activa cuando quieras.',pt:'Você tem 14 dias de teste grátis desde o primeiro uso, sem cartão. Ative quando quiser.',ar:'تحصل على تجربة مجانية لمدة 14 يوماً منذ أول تشغيل بدون بطاقة بنكية.'}},
-    {k:['prix','tarif','paiement','stripe','vie','price','pay','lifetime','precio','preco','سعر','دفع'],r:{fr:'Paiement unique sécurisé par Stripe (sans renouvellement caché) :\n• Licence 1 An : 5,99 €\n• Licence À Vie : 9,99 € (recommandée)',en:'Secure one-time Stripe payment (no hidden renewals):\n• 1-Year License: €5.99\n• Lifetime License: €9.99 (recommended)',es:'Pago único seguro con Stripe:\n• Licencia 1 Año: 5,99 €\n• Licencia De Por Vida: 9,99 €',pt:'Pagamento único seguro via Stripe:\n• Licença 1 Ano: 5,99 €\n• Licença Vitalícia: 9,99 €',ar:'دفعة واحدة آمنة عبر Stripe:\n• سنة واحدة: 5.99 €\n• مدى الحياة: 9.99 €'},href:'https://panel.apazplayer.com/portal'},
-    {k:['activer','activation','mac','key','qr','voucher','activate','activar','ativar','تفعيل'],r:{fr:'Ouvrez ApazPlayer, scannez le QR Code affiché à l’écran avec votre téléphone (ou entrez MAC + Device Key sur le Portail Client), choisissez votre licence puis cliquez sur « Actualiser ».',en:'Open ApazPlayer, scan the QR Code on screen with your phone (or enter MAC + Device Key in the Client Portal), pick your license and click Refresh.',es:'Abre ApazPlayer, escanea el código QR con tu teléfono (o introduce MAC + Device Key en el Portal) y pulsa Actualizar.',pt:'Abra o ApazPlayer, escaneie o QR Code com seu celular (ou digite MAC + Device Key no Portal) e clique em Atualizar.',ar:'افتح ApazPlayer وامسح رمز QR بهاتفك (أو أدخل MAC و Device Key في البوابة) ثم اضغط تحديث.'},href:'https://panel.apazplayer.com/portal'},
-    {k:['playlist','m3u','xtream','source','lista','قائمة'],r:{fr:'Envoyez vos liens M3U ou comptes Xtream directement depuis votre téléphone via le Portail Client (chiffré AES-256), sans rien taper à la télécommande !',en:'Send your M3U links or Xtream accounts straight from your phone via the Client Portal (AES-256 encrypted) — no remote typing!',es:'Envía tus enlaces M3U o cuentas Xtream desde tu teléfono en el Portal Cliente (cifrado AES-256).',pt:'Envie seus links M3U ou contas Xtream pelo celular no Portal Cliente (criptografado AES-256).',ar:'أرسل روابط M3U أو حسابات Xtream من هاتفك عبر بوابة العميل بتشفير AES-256.'},href:'https://panel.apazplayer.com/portal'},
-    {k:['revendeur','reseller','b2b','credit','revendedor','موزع'],r:{fr:'Tarifs dégressifs réservés aux pros, crédits sans expiration, sous-revendeurs et transfert MAC. Contact : support@apazplayer.com.',en:'Exclusive pro volume pricing, non-expiring credits, sub-resellers & MAC transfer. Contact: support@apazplayer.com.',es:'Tarifas exclusivas para profesionales, créditos sin caducidad, sub-revendedores y transferencia MAC. Contacto: support@apazplayer.com.',pt:'Preços exclusivos para profissionais, créditos sem validade, sub-revendedores e transferência MAC. Contato: support@apazplayer.com.',ar:'أسعار تفضيلية للمحترفين، رصيد بدون انتهاء صلاحية، موزعين فرعيين ونقل MAC. للتواصل: support@apazplayer.com.'},href:'https://panel.apazplayer.com/reseller'}
+    {k:['chaine','iptv','contenu','channel','canal','canales','canais','قنوات','محتوى','チャンネル','频道','内容','канал','контент'],r:{fr:'ApazPlayer est exclusivement un lecteur multimédia logiciel : aucune chaîne TV ni abonnement IPTV n’est fourni. Vous ajoutez librement vos propres playlists M3U ou comptes Xtream.',en:'ApazPlayer is strictly a software media player: no TV channels or IPTV subscriptions are included. You freely add your own M3U playlists or Xtream accounts.',es:'ApazPlayer es solo un reproductor multimedia: no incluye canales ni suscripciones IPTV. Añades tus propias listas M3U o cuentas Xtream.',pt:'O ApazPlayer é apenas um reprodutor multimídia: não fornece canais nem IPTV. Você adiciona suas próprias playlists M3U ou contas Xtream.',ar:'ApazPlayer هو مشغل وسائط برمجي فقط بدون قنوات أو اشتراكات IPTV. يمكنك إضافة قوائم M3U أو حسابات Xtream الخاصة بك.',ja:'ApazPlayerはソフトウェアメディアプレーヤー専用です。TVチャンネルやIPTVサブスクリプションは含まれておらず、ご自身のM3UプレイリストやXtreamアカウントを自由に追加できます。',zh:'ApazPlayer 纯粹是一款媒体播放器软件，不包含任何电视频道或 IPTV 订阅。您可以自由添加自己的 M3U 播放列表或 Xtream 账号。',ru:'ApazPlayer — это исключительно программный медиаплеер: телеканалы и подписки IPTV не включены. Вы свободно добавляете собственные плейлисты M3U или аккаунты Xtream.'}},
+    {k:['essai','gratuit','14','30','trial','free','prueba','teste','تجربة','無料','トライアル','试用','免费','бесплатно','пробн'],r:{fr:'Vous profitez de 14 jours d’essai gratuit dès le premier lancement, sans carte bancaire. Vous pouvez activer votre licence quand vous le souhaitez.',en:'You get a 14-day free trial from first launch, with no credit card required. Activate anytime.',es:'Tienes 14 días de prueba gratis desde el primer uso, sin tarjeta. Activa cuando quieras.',pt:'Você tem 14 dias de teste grátis desde o primeiro uso, sem cartão. Ative quando quiser.',ar:'تحصل على تجربة مجانية لمدة 14 يوماً منذ أول تشغيل بدون بطاقة بنكية.',ja:'初回起動からクレジットカード不要で14日間無料でお試しいただけます。いつでもお好きなタイミングで有効化できます。',zh:'首次启动即可享受 14 天免费试用，无需绑定银行卡。您可随时激活许可证。',ru:'Вы получаете 14 дней бесплатного пробного периода с первого запуска без банковской карты. Активировать лицензию можно в любой момент.'}},
+    {k:['prix','tarif','paiement','stripe','paypal','vie','price','pay','lifetime','precio','preco','سعر','دفع','料金','永久','价格','终身','付费','цен','тариф','навсегда','оплат'],r:{fr:'Paiement unique sécurisé par Carte (Stripe) ou PayPal (sans renouvellement caché) :\n• Licence 1 An : 5,99 €\n• Licence À Vie : 9,99 € (recommandée)',en:'Secure one-time payment via Card (Stripe) or PayPal (no hidden renewals):\n• 1-Year License: €5.99\n• Lifetime License: €9.99 (recommended)',es:'Pago único seguro con tarjeta (Stripe) o PayPal:\n• Licencia 1 Año: 5,99 €\n• Licencia De Por Vida: 9,99 €',pt:'Pagamento único seguro via cartão (Stripe) ou PayPal:\n• Licença 1 Ano: 5,99 €\n• Licença Vitalícia: 9,99 €',ar:'دفعة واحدة آمنة عبر Stripe أو PayPal:\n• سنة واحدة: 5.99 €\n• مدى الحياة: 9.99 €',ja:'カード（Stripe）またはPayPalによる安全な買い切り決済（自動更新なし）：\n• 1年ライセンス：5.99 €\n• 永久ライセンス：9.99 €（おすすめ）',zh:'通过银行卡（Stripe）或 PayPal 安全一次性付款（无隐形续费）：\n• 1 年许可证：€5.99\n• 终身许可证：€9.99（推荐）',ru:'Безопасный разовый платёж картой (Stripe) или через PayPal (без скрытых продлений):\n• Лицензия на 1 год: 5,99 €\n• Пожизненная лицензия: 9,99 € (рекомендуется)'},href:'https://panel.apazplayer.com/portal'},
+    {k:['activer','activation','mac','key','qr','voucher','activate','activar','ativar','تفعيل','有効化','激活','二维码','актив'],r:{fr:'Ouvrez ApazPlayer, scannez le QR Code affiché à l’écran avec votre téléphone (ou entrez MAC + Device Key sur le Portail Client), choisissez votre licence puis cliquez sur « Actualiser ».',en:'Open ApazPlayer, scan the QR Code on screen with your phone (or enter MAC + Device Key in the Client Portal), pick your license and click Refresh.',es:'Abre ApazPlayer, escanea el código QR con tu teléfono (o introduce MAC + Device Key en el Portal) y pulsa Actualizar.',pt:'Abra o ApazPlayer, escaneie o QR Code com seu celular (ou digite MAC + Device Key no Portal) e clique em Atualizar.',ar:'افتح ApazPlayer وامسح رمز QR بهاتفك (أو أدخل MAC و Device Key في البوابة) ثم اضغط تحديث.',ja:'ApazPlayerを開き、画面のQRコードをスマホでスキャン（またはクライアントポータルでMACとデバイスキーを入力）してライセンスを選択後、アプリで「更新」を押してください。',zh:'打开 ApazPlayer，用手机扫描屏幕上的二维码（或在客户门户中输入 MAC 与设备密钥），选择许可证后点击“刷新”即可。',ru:'Откройте ApazPlayer, отсканируйте QR-код на экране с телефона (или введите MAC + Device Key на портале клиента), выберите лицензию и нажмите «Обновить».'},href:'https://panel.apazplayer.com/portal'},
+    {k:['playlist','m3u','xtream','source','lista','قائمة','プレイリスト','播放列表','片源','плейлист','источник'],r:{fr:'Envoyez vos liens M3U ou comptes Xtream directement depuis votre téléphone via le Portail Client (chiffré AES-256), sans rien taper à la télécommande !',en:'Send your M3U links or Xtream accounts straight from your phone via the Client Portal (AES-256 encrypted) — no remote typing!',es:'Envía tus enlaces M3U o cuentas Xtream desde tu teléfono en el Portal Cliente (cifrado AES-256).',pt:'Envie seus links M3U ou contas Xtream pelo celular no Portal Cliente (criptografado AES-256).',ar:'أرسل روابط M3U أو حسابات Xtream من هاتفك عبر بوابة العميل بتشفير AES-256.',ja:'クライアントポータルからスマホでM3UリンクやXtreamアカウントを直接送信できます（AES-256暗号化）。リモコンでの文字入力は不要です！',zh:'通过客户门户（AES-256 加密）直接从手机发送 M3U 链接或 Xtream 账号，无需使用遥控器打字！',ru:'Отправляйте ссылки M3U или аккаунты Xtream прямо с телефона через Портал клиента (шифрование AES-256) — без ввода с пульта!'},href:'https://panel.apazplayer.com/portal'},
+    {k:['revendeur','reseller','b2b','credit','revendedor','موزع','代理店','经销商','代理','реселлер'],r:{fr:'Tarifs dégressifs réservés aux pros, crédits sans expiration, sous-revendeurs et transfert MAC. Contact : support@apazplayer.com.',en:'Exclusive pro volume pricing, non-expiring credits, sub-resellers & MAC transfer. Contact: support@apazplayer.com.',es:'Tarifas exclusivas para profesionales, créditos sin caducidad, sub-revendedores y transferencia MAC. Contacto: support@apazplayer.com.',pt:'Preços exclusivos para profissionais, créditos sem validade, sub-revendedores e transferência MAC. Contato: support@apazplayer.com.',ar:'أسعار تفضيلية للمحترفين، رصيد بدون انتهاء صلاحية، موزعين فرعيين ونقل MAC. للتواصل: support@apazplayer.com.',ja:'法人・販売代理店向けの割引価格、無期限クレジット、サブ代理店管理、MAC移行に対応しています。お問い合わせ：support@apazplayer.com',zh:'专属批量优惠价、永不过期的额度、子经销商管理与 MAC 转移。联系邮箱：support@apazplayer.com。',ru:'Оптовые тарифы для партнёров, бессрочные кредиты, субреселлеры и перенос MAC. Контакт: support@apazplayer.com.'},href:'https://panel.apazplayer.com/reseller'}
   ];
   function getLang(){var l=(document.documentElement.lang||'fr').slice(0,2);return COPY[l]?l:'fr';}
   function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -1044,7 +1185,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
   function addMsg(from,text,href){
     var d=document.createElement('div');d.className='apaz-chat-m '+from;d.textContent=text;
     if(chipsEl) msgs.insertBefore(d,chipsEl); else msgs.appendChild(d);
-    if(href){var a=document.createElement('a');a.className='apaz-chat-link';a.href=href;if(href.indexOf('http')===0){a.target='_blank';a.rel='noopener noreferrer';}a.textContent='→ '+(href.indexOf('mailto:')===0?'support@apazplayer.com':'Ouvrir');if(chipsEl)msgs.insertBefore(a,chipsEl);else msgs.appendChild(a);}
+    if(href){var l=getLang();var url=href.indexOf('https://panel.apazplayer.com/')===0?(href+(href.indexOf('?')===-1?'?lang=':'&lang=')+encodeURIComponent(l)):href;var openLbl={fr:'Ouvrir',en:'Open',es:'Abrir',pt:'Abrir',ar:'فتح',ja:'開く',zh:'打开',ru:'Открыть'}[l]||'Open';var a=document.createElement('a');a.className='apaz-chat-link';a.href=url;if(url.indexOf('http')===0){a.target='_blank';a.rel='noopener noreferrer';}a.textContent='→ '+(url.indexOf('mailto:')===0?'support@apazplayer.com':openLbl);if(chipsEl)msgs.insertBefore(a,chipsEl);else msgs.appendChild(a);}
     msgs.scrollTop=msgs.scrollHeight;
   }
   function send(q){if(!q.trim())return;addMsg('user',q.trim());inp.value='';setTimeout(function(){var r=answer(q,getLang());addMsg('bot',r.text,r.href);},280);}

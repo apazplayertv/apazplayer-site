@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ApazPlayer Help &amp; Support — Telegram, WhatsApp, Email &amp; Client Portal</title>
-<meta name="description" content="Official ApazPlayer technical support. Get fast help with PS5, Android TV, Windows, Samsung Tizen, and LG webOS setup, QR code playlist sync, and license activation.">
+<title>ApazPlayer Help &amp; Support — Member Area, Telegram, Email &amp; Client Portal</title>
+<meta name="description" content="Official ApazPlayer technical support and Member Area. Get fast help with PS5, Android TV, Windows, Samsung Tizen, and LG webOS setup, QR code playlist sync, and license activation.">
 <link rel="canonical" href="https://apazplayer.com/support">
 <meta name="theme-color" content="#02050d">
 <meta property="og:title" content="ApazPlayer Help &amp; Support">
-<meta property="og:description" content="Need help setting up ApazPlayer or activating your license? Reach our support team directly on Telegram, WhatsApp, Email, or via the Client Portal.">
+<meta property="og:description" content="Need help setting up ApazPlayer or accessing your personal Member Area? Reach our support team directly on Telegram, Email, or via the Client Portal.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApazPlayer">
 <meta property="og:url" content="https://apazplayer.com/support">
@@ -16,23 +16,54 @@
 <link rel="icon" type="image/svg+xml" href="assets/apaz-bird.svg">
 <link rel="stylesheet" href="assets/subpage.css">
 <style>
-.lang-bar{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:rgba(15,28,50,.85);border:1px solid rgba(159,231,255,.18);margin-bottom:22px}
+.lang-bar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:4px;border-radius:999px;background:rgba(15,28,50,.85);border:1px solid rgba(159,231,255,.18);margin-bottom:22px}
 .lang-btn{background:transparent;border:0;color:var(--muted,#9fb8d4);font:700 13px/1 inherit;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s}
 .lang-btn.active{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff}
-.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
-.s-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px;border-radius:20px;background:rgba(11,22,42,.88);border:1px solid rgba(159,231,255,.16);transition:transform .2s,border-color .2s}
-.s-card:hover{transform:translateY(-3px);border-color:rgba(126,232,255,.45)}
+
+/* Premium Discreet Member Spotlight Banner */
+.member-spotlight{position:relative;overflow:hidden;margin-top:28px;padding:28px;border-radius:24px;background:#070f1f;border:1px solid rgba(251,191,36,.36);box-shadow:0 24px 60px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .25s}
+.member-spotlight:hover{border-color:rgba(251,191,36,.58)}
+.card-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.62;pointer-events:none;transition:transform .6s ease,opacity .4s ease}
+.member-spotlight:hover .card-bg-img{transform:scale(1.03);opacity:.76}
+.member-spotlight::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(95deg,rgba(6,13,28,.96) 0%,rgba(8,18,36,.82) 52%,rgba(6,13,28,.45) 100%)}
+.member-spotlight-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}
+@media (max-width:780px){.member-spotlight{padding:22px}.member-spotlight-grid{grid-template-columns:1fr;gap:18px}}
+.member-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.42);color:#fde68a;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;backdrop-filter:blur(6px)}
+.member-pill i{width:7px;height:7px;border-radius:999px;background:#fbbf24;box-shadow:0 0 10px #fbbf24;display:inline-block}
+.member-spotlight h2{margin:12px 0 8px;font-size:clamp(22px,3vw,28px);line-height:1.2;color:#fff;letter-spacing:-.3px}
+.member-spotlight p{margin:0;font-size:14.5px;line-height:1.6;color:#c9daee}
+.member-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.member-perk{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(11,23,45,.72);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:#dbeafe;backdrop-filter:blur(6px)}
+.member-perk b{color:#7dede5}
+.member-form-box{background:rgba(4,11,24,.8);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(12px);box-shadow:0 16px 40px -20px rgba(0,0,0,.85)}
+.member-form-label{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9fb8d4}
+.member-input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(159,231,255,.24);background:rgba(10,22,42,.92);color:#fff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;outline:none;transition:border-color .18s,box-shadow .18s}
+.member-input::placeholder{color:#6f86a3;font-family:inherit;font-weight:500;letter-spacing:0;text-transform:none}
+.member-input:focus{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.16)}
+.member-submit{width:100%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:12px;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#140e02;font:800 14.5px/1 inherit;transition:transform .16s,filter .16s}
+.member-submit:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.member-hint{font-size:11.5px;color:#9bb3ce;line-height:1.45;text-align:center}
+
+/* Balanced 3-Card Illustrated Support Grid */
+.support-section-label{margin:30px 0 14px;font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#7ea0c4}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.s-card{position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:24px;border-radius:20px;background:#070f1f;border:1px solid rgba(159,231,255,.18);transition:transform .22s,border-color .22s,box-shadow .22s}
+.s-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(35deg,rgba(5,12,26,.96) 0%,rgba(7,17,36,.78) 54%,rgba(7,17,36,.22) 100%)}
+.s-card>*:not(.card-bg-img){position:relative;z-index:2}
+.s-card:hover{transform:translateY(-3px);border-color:rgba(126,232,255,.48);box-shadow:0 18px 40px -22px rgba(0,0,0,.85)}
+.s-card:hover .card-bg-img{transform:scale(1.05);opacity:.82}
 .s-card.tg{border-color:rgba(56,189,248,.38)}
-.s-card.wa{border-color:rgba(74,222,128,.38)}
-.s-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(64,186,255,.14)}
-.s-card.wa .s-ic{background:rgba(34,197,94,.16)}
-.s-card h3{margin:0;font-size:20px}
-.s-card p{margin:0;font-size:14.5px;color:#b2c7de;line-height:1.5}
-.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;transition:opacity .18s}
-.s-btn:hover{opacity:.92}
+.s-card.tg:hover{border-color:rgba(56,189,248,.68)}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.s-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(7,26,51,.82);border:1px solid rgba(56,189,248,.38);color:#9ee8ff;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;backdrop-filter:blur(6px)}
+.s-badge i{width:6px;height:6px;border-radius:999px;background:#38bdf8;display:inline-block}
+.s-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(11,28,54,.82);border:1px solid rgba(125,237,229,.28);backdrop-filter:blur(6px)}
+.s-card h3{margin:0;font-size:19px}
+.s-card p{margin:0;font-size:14px;color:#c6d8ec;line-height:1.55}
+.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;transition:opacity .18s,filter .18s}
+.s-btn:hover{opacity:.95;filter:brightness(1.05)}
 .s-btn.tg{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#04111f}
-.s-btn.wa{background:linear-gradient(135deg,#4ade80,#16a34a);color:#041a0d}
-.s-btn.mail{background:rgba(159,231,255,.12);border:1px solid rgba(159,231,255,.28);color:#e8f6ff}
+.s-btn.mail{background:rgba(12,26,50,.82);border:1px solid rgba(159,231,255,.32);color:#e8f6ff;backdrop-filter:blur(6px)}
 .s-btn.portal{background:linear-gradient(135deg,#7ee8ff,#45b8ff);color:#04111f}
 </style>
 </head>
@@ -60,40 +91,74 @@
         <button class="lang-btn" data-lang="es" type="button">ES</button>
         <button class="lang-btn" data-lang="pt" type="button">PT</button>
         <button class="lang-btn" data-lang="ar" type="button">AR</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+        <button class="lang-btn" data-lang="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang="ru" type="button">Русский</button>
       </div>
-      <span class="eyebrow" data-i18n="eyebrow">Official ApazPlayer Technical Support</span>
-      <h1 data-i18n="heroTitle">Need Help with <span class="grad-text">ApazPlayer?</span></h1>
-      <p class="lead" data-i18n="heroLead">Fast technical assistance for installation, QR Code playlist sync, and 1-Year / Lifetime license activation across PS5, Android TV, Windows, Samsung Tizen &amp; LG webOS.</p>
+      <span class="eyebrow" data-i18n="eyebrow">Official ApazPlayer Member Area &amp; Support</span>
+      <h1 data-i18n="heroTitle">Welcome to <span class="grad-text">ApazPlayer Support</span></h1>
+      <p class="lead" data-i18n="heroLead">Access your personal Member Area with the code displayed in your app, or reach our technical team in one click.</p>
+
+      <!-- Discreet Premium Member Spotlight -->
+      <section class="member-spotlight" aria-label="Member Area">
+        <img class="card-bg-img" src="assets/support/support-vip.jpg" alt="" aria-hidden="true">
+        <div class="member-spotlight-grid">
+          <div>
+            <span class="member-pill"><i></i><span data-i18n="vipBadge">Member Access Included</span></span>
+            <h2 data-i18n="vipTitle">Unlock your Personal Member Area</h2>
+            <p data-i18n="vipDesc">Installed ApazPlayer on your device? Enter the personal Member Code displayed in your app Settings to discover your member benefits, quick setup tools, and priority access.</p>
+            <div class="member-perks">
+              <span class="member-perk"><b>✓</b> <span data-i18n="vipPerk1">Personal code in Settings</span></span>
+              <span class="member-perk"><b>✓</b> <span data-i18n="vipPerk2">Exclusive member perks</span></span>
+              <span class="member-perk"><b>✓</b> <span data-i18n="vipPerk3">Instant 1-click access</span></span>
+            </div>
+          </div>
+
+          <form id="vip-quick-form" class="member-form-box">
+            <label for="vip-code-input" class="member-form-label" data-i18n="vipInputLabel">Your Member Code</label>
+            <input
+              id="vip-code-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="24"
+              class="member-input"
+              placeholder="APZ-XXXXXX"
+            />
+            <button type="submit" class="member-submit" data-i18n="vipBtn">Access my Member Area &rarr;</button>
+            <div class="member-hint" data-i18n="vipHint">Visible in ApazPlayer &rarr; Settings &rarr; Member Area &amp; Support</div>
+          </form>
+        </div>
+      </section>
+
+      <div class="support-section-label" data-i18n="supportLabel">Direct Technical Assistance</div>
 
       <div class="support-grid">
         <article class="s-card tg">
+          <img class="card-bg-img" src="assets/support/support-telegram.jpg" alt="" aria-hidden="true">
           <div>
-            <div class="s-ic">✈️</div>
+            <div class="s-top">
+              <div class="s-ic">✈️</div>
+              <span class="s-badge"><i></i><span data-i18n="tgFastBadge">Fast reply</span></span>
+            </div>
             <h3 style="margin-top:14px">Telegram</h3>
             <p style="margin-top:8px" data-i18n="tgDesc">Chat directly with our support team on Telegram (@apazplayer) for quick troubleshooting and license help.</p>
           </div>
           <a class="s-btn tg" href="https://t.me/apazplayer" target="_blank" rel="noopener" data-i18n="tgBtn">Open Telegram (@apazplayer)</a>
         </article>
 
-        <article class="s-card wa">
-          <div>
-            <div class="s-ic">💬</div>
-            <h3 style="margin-top:14px">WhatsApp</h3>
-            <p style="margin-top:8px" data-i18n="waDesc">Message us directly on WhatsApp for live assistance with your device.</p>
-          </div>
-          <a class="s-btn wa" href="https://wa.me/33662798042" target="_blank" rel="noopener" data-i18n="waBtn">Chat on WhatsApp</a>
-        </article>
-
         <article class="s-card">
+          <img class="card-bg-img" src="assets/support/support-portal.jpg" alt="" aria-hidden="true">
           <div>
             <div class="s-ic">🔑</div>
             <h3 style="margin-top:14px" data-i18n="portalTitle">Client Portal</h3>
-            <p style="margin-top:8px" data-i18n="portalDesc">Sync M3U/Xtream playlists to your TV or PS5, check your 14-day trial, or activate your license.</p>
+            <p style="margin-top:8px" data-i18n="portalDesc">Sync M3U/Xtream playlists to your TV or PS5, check your trial, or activate your license.</p>
           </div>
-          <a class="s-btn portal" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="portalBtn">Open Client Portal</a>
+          <a id="support-portal-btn" class="s-btn portal" href="https://panel.apazplayer.com/portal" data-i18n="portalBtn">Open Client Portal</a>
         </article>
 
         <article class="s-card">
+          <img class="card-bg-img" src="assets/support/support-email.jpg" alt="" aria-hidden="true">
           <div>
             <div class="s-ic">✉️</div>
             <h3 style="margin-top:14px" data-i18n="mailTitle">Email Support</h3>
@@ -123,46 +188,51 @@
           <p data-i18n="a3">No. ApazPlayer is strictly a media player software application. It does not host, provide, or sell any TV channels, playlists, or media content.</p>
         </details>
       </div>
-      <p class="disclaimer" data-i18n="disclaimer">Disclaimer: ApazPlayer is exclusively a software media player. It does not host, provide, or sell any TV channels, media content, or subscriptions. Users bring their own legal M3U or Xtream playlists.</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <a class="logo" href="/"><img src="assets/apaz-bird.svg" alt=""><span><b>apaz</b><i>player</i></span></a>
-      <p>Give your ambitions wings. Modern dark media player for PS5, Android TV, Windows, Samsung Tizen &amp; LG webOS.</p>
-    </div>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/ps5">PS5</a>
-      <a href="/android-tv">Android TV</a>
-      <a href="/windows">Windows</a>
-      <a href="/smart-tv">Smart TV</a>
-      <a href="/resellers">Resellers</a>
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy</a>
-    </nav>
+<footer class="foot">
+  <div class="wrap">
+    <p data-i18n="disclaimer">Disclaimer: ApazPlayer is exclusively a software media player. It does not host, provide, or sell any TV channels, media content, or subscriptions. Users bring their own legal M3U or Xtream playlists.</p>
+    <p style="margin-top:10px">© 2026 ApazPlayer · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/support">Support</a> · <a href="mailto:support@apazplayer.com">support@apazplayer.com</a></p>
   </div>
 </footer>
 
 <script>
 const I18N = {
   en: {
-    dir:'ltr', navPortal:'Client Portal', eyebrow:'Official ApazPlayer Technical Support',
-    heroTitle:'Need Help with <span class="grad-text">ApazPlayer?</span>',
-    heroLead:'Fast technical assistance for installation, QR Code playlist sync, and 1-Year / Lifetime license activation across PS5, Android TV, Windows, Samsung Tizen &amp; LG webOS.',
+    dir:'ltr', navPortal:'Client Portal', eyebrow:'Official ApazPlayer Member Area &amp; Support',
+    heroTitle:'Welcome to <span class="grad-text">ApazPlayer Support</span>',
+    heroLead:'Access your personal Member Area with the code displayed in your app, or reach our technical team in one click.',
+    vipBadge:'Member Access Included',
+    vipTitle:'Unlock your Personal Member Area',
+    vipDesc:'Installed ApazPlayer on your device? Enter the personal Member Code displayed in your app Settings to discover your member benefits, quick setup tools, and priority access.',
+    vipPerk1:'Personal code in Settings',
+    vipPerk2:'Exclusive member perks',
+    vipPerk3:'Instant 1-click access',
+    vipInputLabel:'Your Member Code',
+    vipPlaceholder:'APZ-XXXXXX (optional)',
+    vipBtn:'Access my Member Area &rarr;',
+    vipHint:'Visible in ApazPlayer &rarr; Settings &rarr; Member Area &amp; Support',
+    supportLabel:'Direct Technical Assistance',
+    tgFastBadge:'Fast reply',
     tgDesc:'Chat directly with our support team on Telegram (@apazplayer) for quick troubleshooting and license help.',
     tgBtn:'Open Telegram (@apazplayer)',
     waDesc:'Message us directly on WhatsApp for live assistance with your device.',
     waBtn:'Chat on WhatsApp',
     portalTitle:'Client Portal',
-    portalDesc:'Sync M3U/Xtream playlists to your TV or PS5, check your 14-day trial, or activate your license.',
+    portalDesc:'Sync M3U/Xtream playlists to your TV or PS5, check your trial, or activate your license.',
     portalBtn:'Open Client Portal',
     mailTitle:'Email Support',
     mailDesc:'Send us your device MAC address or question by email at support@apazplayer.com.',
     mailBtn:'Email support@apazplayer.com',
+    guideKicker:'Getting Started in 2 Minutes', guideTitle:'Quick User Guide', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'Language', g1Title:'Pick your language', g1Desc:'On first launch, select English, French, Spanish, Portuguese or Arabic. It applies immediately without restarting.',
+    g2Tag:'QR Code', g2Title:'Scan with your phone', g2Desc:'Scan the QR code on screen (or open <b>QR Code · Phone / License</b> on Home) to open the Client Portal directly in your language.',
+    g3Tag:'Playlist', g3Title:'Send your M3U or Xtream', g3Desc:'Add your M3U URL or Xtream credentials from your phone — no controller typing needed. Press <b>△ Refresh</b> or reopen the app to sync.',
+    g4Tag:'Enjoy', g4Title:'14-day free trial', g4Desc:'Test all features for 14 days for free. Whenever you are ready, activate a 1-Year or Lifetime license in one click on the portal.',
+    gkCross:'Confirm / Watch', gkCircle:'Back', gkTriangle:'Search / QR &amp; Refresh', gkSquare:'Favorites / Manage', gkBumpers:'Switch tabs',
     faqKicker:'Quick Answers', faqTitle:'Frequently Asked Questions',
     q1:'How do I add my M3U or Xtream playlist without typing on my TV or PS5?',
     a1:'Open panel.apazplayer.com/portal on your phone, enter your device MAC address and Device Key (or scan the QR code on screen), add your playlist, and restart or refresh ApazPlayer.',
@@ -173,19 +243,37 @@ const I18N = {
     disclaimer:'Disclaimer: ApazPlayer is exclusively a software media player. It does not host, provide, or sell any TV channels, media content, or subscriptions. Users bring their own legal M3U or Xtream playlists.'
   },
   fr: {
-    dir:'ltr', navPortal:'Portail Client', eyebrow:'Support Technique Officiel ApazPlayer',
-    heroTitle:'Besoin d’aide avec <span class="grad-text">ApazPlayer ?</span>',
-    heroLead:'Assistance rapide pour l’installation, la synchronisation de playlist par QR Code et l’activation de licence 1 An / À Vie sur PS5, Android TV, Windows, Samsung Tizen &amp; LG webOS.',
+    dir:'ltr', navPortal:'Portail Client', eyebrow:'Espace Membre &amp; Support Officiel ApazPlayer',
+    heroTitle:'Bienvenue sur <span class="grad-text">l’Espace ApazPlayer</span>',
+    heroLead:'Connectez-vous à votre Espace Membre personnel avec le code affiché dans votre application, ou contactez notre équipe en un clic.',
+    vipBadge:'Accès Membre Inclus',
+    vipTitle:'Débloquez votre Espace Membre VIP',
+    vipDesc:'Vous avez installé ApazPlayer ? Saisissez le Code Membre affiché dans les Paramètres de votre application pour accéder à votre espace personnel, découvrir vos avantages exclusifs et profiter de l’assistance prioritaire.',
+    vipPerk1:'Code personnel dans Paramètres',
+    vipPerk2:'Avantages membres exclusifs',
+    vipPerk3:'Connexion directe en 1 clic',
+    vipInputLabel:'Votre Code Membre',
+    vipPlaceholder:'APZ-XXXXXX',
+    vipBtn:'Accéder à mon Espace Membre &rarr;',
+    vipHint:'Affiché dans ApazPlayer &rarr; Paramètres &rarr; Espace Membre &amp; Support',
+    supportLabel:'Assistance Technique Directe',
+    tgFastBadge:'Réponse rapide',
     tgDesc:'Discutez directement avec notre équipe sur Telegram (@apazplayer) pour un dépannage rapide ou une aide à l’activation.',
     tgBtn:'Ouvrir Telegram (@apazplayer)',
     waDesc:'Écrivez-nous directement sur WhatsApp pour une assistance en direct sur votre appareil.',
     waBtn:'Discuter sur WhatsApp',
     portalTitle:'Portail Client',
-    portalDesc:'Synchronisez vos playlists M3U/Xtream sur votre TV ou PS5, suivez vos 14 jours d’essai ou activez votre licence.',
+    portalDesc:'Synchronisez vos playlists M3U/Xtream sur votre TV ou PS5, suivez votre essai ou activez votre licence.',
     portalBtn:'Ouvrir le Portail Client',
     mailTitle:'Support par Email',
     mailDesc:'Envoyez-nous l’adresse MAC de votre appareil ou votre question à support@apazplayer.com.',
     mailBtn:'Écrire à support@apazplayer.com',
+    guideKicker:'Prise en main en 2 minutes', guideTitle:'Guide d’utilisation rapide', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'Langue', g1Title:'Choisissez votre langue', g1Desc:'Au 1er lancement, choisissez Français, English, Español, Português ou العربية. La langue s’applique immédiatement sans redémarrer.',
+    g2Tag:'QR Code', g2Title:'Scannez avec votre téléphone', g2Desc:'Scannez le QR code affiché (ou cliquez sur <b>QR Code · Smartphone / Licence</b> sur l’accueil) pour ouvrir le Portail Client dans votre langue.',
+    g3Tag:'Playlist', g3Title:'Envoyez votre M3U ou Xtream', g3Desc:'Ajoutez votre lien M3U ou compte Xtream depuis votre téléphone — inutile de tout taper à la manette. Appuyez sur <b>△ Actualiser</b> ou relancez l’app.',
+    g4Tag:'Profitez', g4Title:'14 jours d’essai gratuit', g4Desc:'Testez gratuitement toutes les fonctions pendant 14 jours. Activez ensuite votre licence 1 An ou À Vie en 1 clic quand vous le souhaitez.',
+    gkCross:'Confirmer / Regarder', gkCircle:'Retour', gkTriangle:'Rechercher / QR &amp; Actualiser', gkSquare:'Favoris / Gérer', gkBumpers:'Changer d’onglet',
     faqKicker:'Réponses rapides', faqTitle:'Questions fréquentes',
     q1:'Comment ajouter ma playlist M3U ou Xtream sans taper sur ma TV ou PS5 ?',
     a1:'Ouvrez panel.apazplayer.com/portal sur votre téléphone, saisissez l’adresse MAC et la Device Key de votre appareil (ou scannez le QR code), ajoutez votre source puis relancez ApazPlayer.',
@@ -196,9 +284,21 @@ const I18N = {
     disclaimer:'Avertissement : ApazPlayer est exclusivement un lecteur multimédia logiciel. Il n’héberge, ne fournit et ne vend aucune chaîne TV, contenu média ou abonnement.'
   },
   es: {
-    dir:'ltr', navPortal:'Portal Cliente', eyebrow:'Soporte Técnico Oficial de ApazPlayer',
-    heroTitle:'¿Necesitas ayuda con <span class="grad-text">ApazPlayer?</span>',
-    heroLead:'Asistencia rápida para instalación, sincronización de listas por código QR y activación de licencia en PS5, Android TV, Windows, Samsung Tizen y LG webOS.',
+    dir:'ltr', navPortal:'Portal Cliente', eyebrow:'Área de Miembros y Soporte Oficial ApazPlayer',
+    heroTitle:'Bienvenido al <span class="grad-text">Soporte ApazPlayer</span>',
+    heroLead:'Accede a tu Área de Miembros personal con el código de tu aplicación, o contacta con nuestro equipo en un clic.',
+    vipBadge:'Acceso Miembro Incluido',
+    vipTitle:'Desbloquea tu Espacio Privado de Miembro',
+    vipDesc:'¿Ya instalaste ApazPlayer? Introduce el Código de Miembro que aparece en los Ajustes de tu app para acceder a tu espacio personal, ventajas exclusivas y soporte prioritario.',
+    vipPerk1:'Código personal en Ajustes',
+    vipPerk2:'Ventajas exclusivas',
+    vipPerk3:'Acceso directo en 1 clic',
+    vipInputLabel:'Tu Código de Miembro',
+    vipPlaceholder:'APZ-XXXXXX',
+    vipBtn:'Entrar a mi Espacio Miembro &rarr;',
+    vipHint:'Visible en ApazPlayer &rarr; Ajustes &rarr; Soporte',
+    supportLabel:'Asistencia Técnica Directa',
+    tgFastBadge:'Respuesta rápida',
     tgDesc:'Chatea directamente con nuestro soporte en Telegram (@apazplayer) para ayuda rápida.',
     tgBtn:'Abrir Telegram (@apazplayer)',
     waDesc:'Escríbenos directamente por WhatsApp para soporte en vivo.',
@@ -209,6 +309,12 @@ const I18N = {
     mailTitle:'Soporte por Email',
     mailDesc:'Envíanos tu dirección MAC o consulta a support@apazplayer.com.',
     mailBtn:'Enviar email',
+    guideKicker:'Empieza en 2 minutos', guideTitle:'Guía rápida de uso', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'Idioma', g1Title:'Elige tu idioma', g1Desc:'Al iniciar por primera vez, elige Español, English, Français, Português o العربية. Se aplica al instante sin reiniciar.',
+    g2Tag:'Código QR', g2Title:'Escanea con tu móvil', g2Desc:'Escanea el código QR en pantalla (o pulsa <b>Código QR · Móvil / Licencia</b> en Inicio) para abrir el Portal Cliente en tu idioma.',
+    g3Tag:'Playlist', g3Title:'Envía tu M3U o Xtream', g3Desc:'Añade tu enlace M3U o cuenta Xtream desde el móvil sin escribir con el mando. Pulsa <b>△ Actualizar</b> o reinicia la app.',
+    g4Tag:'Disfruta', g4Title:'14 días de prueba gratis', g4Desc:'Prueba todas las funciones gratis durante 14 días. Activa tu licencia de 1 Año o De por vida cuando quieras en el portal.',
+    gkCross:'Confirmar / Ver', gkCircle:'Volver', gkTriangle:'Buscar / QR y Actualizar', gkSquare:'Favoritos / Gestionar', gkBumpers:'Cambiar pestaña',
     faqKicker:'Respuestas rápidas', faqTitle:'Preguntas frecuentes',
     q1:'¿Cómo añado mi lista M3U o Xtream sin escribir en la TV o PS5?',
     a1:'Abre panel.apazplayer.com/portal en tu teléfono, introduce tu dirección MAC y Device Key, añade tu lista y reinicia ApazPlayer.',
@@ -219,9 +325,21 @@ const I18N = {
     disclaimer:'Aviso: ApazPlayer es exclusivamente un reproductor multimedia de software. No aloja, proporciona ni vende canales ni suscripciones.'
   },
   pt: {
-    dir:'ltr', navPortal:'Portal do Cliente', eyebrow:'Suporte Técnico Oficial ApazPlayer',
-    heroTitle:'Precisa de ajuda com o <span class="grad-text">ApazPlayer?</span>',
-    heroLead:'Suporte rápido para instalação, sincronização por QR Code e ativação de licença no PS5, Android TV, Windows, Samsung Tizen e LG webOS.',
+    dir:'ltr', navPortal:'Portal do Cliente', eyebrow:'Área de Membros e Suporte Oficial ApazPlayer',
+    heroTitle:'Bem-vindo ao <span class="grad-text">Suporte ApazPlayer</span>',
+    heroLead:'Acesse sua Área de Membros pessoal com o código exibido no aplicativo ou fale com nossa equipe em um clique.',
+    vipBadge:'Acesso Membro Incluso',
+    vipTitle:'Desbloqueie sua Área Privada de Membro',
+    vipDesc:'Instalou o ApazPlayer? Digite o Código de Membro exibido nas Configurações do aplicativo para acessar sua área pessoal, vantagens exclusivas e suporte prioritário.',
+    vipPerk1:'Código pessoal em Configurações',
+    vipPerk2:'Vantagens exclusivas',
+    vipPerk3:'Acesso instantâneo em 1 clique',
+    vipInputLabel:'Seu Código de Membro',
+    vipPlaceholder:'APZ-XXXXXX',
+    vipBtn:'Acessar minha Área de Membro &rarr;',
+    vipHint:'Visível em ApazPlayer &rarr; Configurações &rarr; Suporte',
+    supportLabel:'Assistência Técnica Direta',
+    tgFastBadge:'Resposta rápida',
     tgDesc:'Fale diretamente com nossa equipe no Telegram (@apazplayer) para suporte rápido.',
     tgBtn:'Abrir Telegram (@apazplayer)',
     waDesc:'Envie uma mensagem no WhatsApp para atendimento direto.',
@@ -232,6 +350,12 @@ const I18N = {
     mailTitle:'Suporte por Email',
     mailDesc:'Envie o endereço MAC do seu dispositivo ou sua dúvida para support@apazplayer.com.',
     mailBtn:'Enviar email',
+    guideKicker:'Comece em 2 minutos', guideTitle:'Guia rápido de utilização', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'Idioma', g1Title:'Escolha o seu idioma', g1Desc:'No 1.º arranque, selecione Português, English, Français, Español ou العربية. Aplica-se de imediato sem reiniciar.',
+    g2Tag:'Código QR', g2Title:'Leia com o telemóvel', g2Desc:'Leia o código QR no ecrã (ou abra <b>Código QR · Telemóvel / Licença</b> no Início) para abrir o Portal do Cliente no seu idioma.',
+    g3Tag:'Playlist', g3Title:'Envie a sua M3U ou Xtream', g3Desc:'Adicione o link M3U ou conta Xtream pelo telemóvel sem digitar no comando. Prima <b>△ Atualizar</b> ou reabra a app.',
+    g4Tag:'Aproveite', g4Title:'14 dias de teste grátis', g4Desc:'Teste todas as funções grátis durante 14 dias. Quando quiser, ative a licença de 1 Ano ou Vitalícia em 1 clique no portal.',
+    gkCross:'Confirmar / Ver', gkCircle:'Voltar', gkTriangle:'Pesquisar / QR e Atualizar', gkSquare:'Favoritos / Gerir', gkBumpers:'Mudar separador',
     faqKicker:'Respostas rápidas', faqTitle:'Perguntas frequentes',
     q1:'Como adicionar minha playlist M3U ou Xtream sem digitar na TV ou PS5?',
     a1:'Abra panel.apazplayer.com/portal no celular, insira seu MAC e Device Key, adicione sua fonte e reinicie o ApazPlayer.',
@@ -242,9 +366,21 @@ const I18N = {
     disclaimer:'Aviso: O ApazPlayer é exclusivamente um reprodutor de mídia. Não hospeda, fornece nem vende canais ou assinaturas.'
   },
   ar: {
-    dir:'rtl', navPortal:'بوابة العميل', eyebrow:'الدعم الفني الرسمي لـ ApazPlayer',
-    heroTitle:'هل تحتاج إلى مساعدة في <span class="grad-text">ApazPlayer؟</span>',
-    heroLead:'دعم فني سريع للتثبيت ومزامنة قوائم التشغيل عبر رمز QR وتفعيل الترخيص على PS5 وAndroid TV وWindows وSamsung وLG.',
+    dir:'rtl', navPortal:'بوابة العميل', eyebrow:'مساحة الأعضاء والدعم الرسمي لـ ApazPlayer',
+    heroTitle:'مرحباً بك في <span class="grad-text">دعم ApazPlayer</span>',
+    heroLead:'ادخل إلى مساحتك الخاصة باستخدام رمز العضو الظاهر في التطبيق، أو تواصل مع فريق الدعم الفني فوراً.',
+    vipBadge:'دخول الأعضاء مفعّل',
+    vipTitle:'افتح مساحتك الشخصية للأعضاء',
+    vipDesc:'هل قمت بتثبيت ApazPlayer؟ أدخل رمز العضو الظاهر في إعدادات التطبيق للدخول إلى مساحتك الخاصة واكتشاف مزايا الأعضاء والدعم ذي الأولوية.',
+    vipPerk1:'رمز شخصي في الإعدادات',
+    vipPerk2:'مزايا حصرية للأعضاء',
+    vipPerk3:'دخول فوري بنقرة واحدة',
+    vipInputLabel:'رمز العضو الخاص بك',
+    vipPlaceholder:'APZ-XXXXXX',
+    vipBtn:'الدخول إلى مساحة الأعضاء &larr;',
+    vipHint:'يظهر داخل التطبيق في الإعدادات &larr; الدعم',
+    supportLabel:'الدعم الفني المباشر',
+    tgFastBadge:'رد سريع',
     tgDesc:'تواصل مباشرة مع فريق الدعم على Telegram (@apazplayer) للحصول على مساعدة سريعة.',
     tgBtn:'فتح Telegram (@apazplayer)',
     waDesc:'راسلنا مباشرة على WhatsApp للمساعدة الفورية.',
@@ -255,6 +391,12 @@ const I18N = {
     mailTitle:'الدعم عبر البريد',
     mailDesc:'أرسل عنوان MAC الخاص بجهازك أو استفسارك إلى support@apazplayer.com.',
     mailBtn:'إرسال بريد إلكتروني',
+    guideKicker:'ابدأ خلال دقيقتين', guideTitle:'دليل الاستخدام السريع', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'اللغة', g1Title:'اختر لغتك', g1Desc:'عند أول تشغيل، اختر العربية أو English أو Français أو Español أو Português. تُطبق اللغة فوراً دون إعادة تشغيل.',
+    g2Tag:'رمز QR', g2Title:'امسح الرمز بهاتفك', g2Desc:'امسح رمز QR على الشاشة (أو اختر <b>رمز QR · الهاتف / الترخيص</b> من الرئيسية) لفتح بوابة العميل بلغتك مباشرة.',
+    g3Tag:'القائمة', g3Title:'أرسل M3U أو Xtream', g3Desc:'أضف رابط M3U أو حساب Xtream من هاتفك دون الكتابة بجهاز التحكم، ثم اضغط <b>△ تحديث</b> أو أعد فتح التطبيق.',
+    g4Tag:'استمتع', g4Title:'تجربة مجانية 14 يوماً', g4Desc:'جرّب جميع المزايا مجاناً لمدة 14 يوماً، ثم فعّل ترخيص سنة أو مدى الحياة بنقرة واحدة متى شئت.',
+    gkCross:'تأكيد / مشاهدة', gkCircle:'رجوع', gkTriangle:'بحث / QR وتحديث', gkSquare:'المفضلة / الإدارة', gkBumpers:'تبديل الأقسام',
     faqKicker:'إجابات سريعة', faqTitle:'الأسئلة الشائعة',
     q1:'كيف أضيف قائمة M3U أو Xtream دون الكتابة على التلفاز أو PS5؟',
     a1:'افتح panel.apazplayer.com/portal على هاتفك، أدخل عنوان MAC وDevice Key، أضف قائمتك ثم أعد تشغيل ApazPlayer.',
@@ -263,23 +405,182 @@ const I18N = {
     q3:'هل يوفر ApazPlayer قنوات أو اشتراكات؟',
     a3:'لا. ApazPlayer هو مشغل وسائط برمجي فقط ولا يستضيف أو يبيع أي قنوات أو محتوى.',
     disclaimer:'تنويه: ApazPlayer هو برنامج مشغل وسائط فقط ولا يقدم أو يبيع أي قنوات أو اشتراكات.'
+  },
+  ja: {
+    dir:'ltr', navPortal:'クライアントポータル', eyebrow:'ApazPlayer 公式メンバーエリア・サポート',
+    heroTitle:'<span class="grad-text">ApazPlayer サポート</span>へようこそ',
+    heroLead:'アプリに表示されたメンバーコードで専用エリアにアクセスするか、ワンクリックで技術サポートチームにご連絡いただけます。',
+    vipBadge:'メンバーアクセス付き',
+    vipTitle:'マイメンバーエリアを開く',
+    vipDesc:'ApazPlayerをインストール済みですか？アプリの設定に表示されているメンバーコードを入力すると、メンバー限定特典、簡単設定ツール、優先サポートをご利用いただけます。',
+    vipPerk1:'設定画面の個人コード',
+    vipPerk2:'メンバー限定特典',
+    vipPerk3:'ワンクリック即時アクセス',
+    vipInputLabel:'メンバーコード',
+    vipPlaceholder:'APZ-XXXXXX',
+    vipBtn:'メンバーエリアにアクセス &rarr;',
+    vipHint:'ApazPlayer &rarr; 設定 &rarr; メンバーエリア・サポート に表示されています',
+    supportLabel:'ダイレクト技術サポート',
+    tgFastBadge:'迅速対応',
+    tgDesc:'Telegram（@apazplayer）でサポートチームと直接チャットできます。トラブル対応やライセンスのご相談に迅速に対応します。',
+    tgBtn:'Telegram を開く (@apazplayer)',
+    waDesc:'WhatsAppで直接メッセージをお送りいただけます。',
+    waBtn:'WhatsApp でチャット',
+    portalTitle:'クライアントポータル',
+    portalDesc:'TVやPS5へM3U/Xtreamプレイリストを同期、トライアル確認、またはライセンス有効化を行えます。',
+    portalBtn:'クライアントポータルを開く',
+    mailTitle:'メールサポート',
+    mailDesc:'デバイスのMACアドレスやご質問を support@apazplayer.com までメールでお送りください。',
+    mailBtn:'support@apazplayer.com にメール',
+    guideKicker:'2分でスタート', guideTitle:'クイック利用ガイド', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'言語', g1Title:'言語を選択', g1Desc:'初回起動時またはアップデート後に日本語・English・Français・Español・Português・العربيةから選択できます。再起動不要で即座に反映されます。',
+    g2Tag:'QRコード', g2Title:'スマホでスキャン', g2Desc:'画面のQRコードをスキャン（またはホームの<b>QRコード · スマホ / ライセンス</b>を開く）すると、日本語のままクライアントポータルが開きます。',
+    g3Tag:'プレイリスト', g3Title:'M3U・Xtreamを送信', g3Desc:'リモコン入力不要でスマホからM3U URLやXtream情報を追加できます。アプリで<b>△ 更新</b>を押すか再起動すると同期されます。',
+    g4Tag:'無料体験', g4Title:'14日間無料トライアル', g4Desc:'14日間すべての機能を無料でお試しいただけます。いつでもポータルから1年または永久ライセンスをワンクリックで有効化できます。',
+    gkCross:'決定 / 再生', gkCircle:'戻る', gkTriangle:'検索 / QR・更新', gkSquare:'お気に入り / 管理', gkBumpers:'タブ切替',
+    faqKicker:'よくある質問', faqTitle:'FAQ',
+    q1:'TVやPS5で文字入力せずにM3UやXtreamプレイリストを追加するには？',
+    a1:'スマートフォンで panel.apazplayer.com/portal を開き、MACアドレスとデバイスキーを入力（または画面のQRコードをスキャン）してプレイリストを追加し、ApazPlayerを更新または再起動してください。',
+    q2:'1年ライセンスや永久ライセンスはどうやって有効化しますか？',
+    a2:'panel.apazplayer.com/portal でMACアドレスとデバイスキーを入力し、Stripe（カード）、PayPal、またはプリペイドバウチャーコードで即座に有効化できます。',
+    q3:'ApazPlayerはTVチャンネルやサブスクリプションを提供していますか？',
+    a3:'いいえ。ApazPlayerはソフトウェアメディアプレーヤー専用です。TVチャンネル、プレイリスト、メディアコンテンツの提供・ホスティング・販売は一切行っていません。',
+    disclaimer:'免責事項：ApazPlayerはソフトウェアメディアプレーヤー専用です。TVチャンネル、メディアコンテンツ、サブスクリプションの提供・ホスティング・販売は一切行いません。お客様ご自身の合法的なM3UまたはXtreamプレイリストをご利用ください。'
+  },
+  zh: {
+    dir:'ltr', navPortal:'客户门户', eyebrow:'ApazPlayer 官方会员专区与支持',
+    heroTitle:'欢迎来到 <span class="grad-text">ApazPlayer 支持中心</span>',
+    heroLead:'使用应用内显示的会员码登录您的专属会员专区，或一键联系我们的技术支持团队。',
+    vipBadge:'已包含会员权益',
+    vipTitle:'解锁您的专属会员专区',
+    vipDesc:'已在设备上安装 ApazPlayer？输入应用“设置”中显示的个人会员码，即可查看会员专属福利、快捷配置工具及优先支持服务。',
+    vipPerk1:'设置中查看个人会员码',
+    vipPerk2:'专属会员福利',
+    vipPerk3:'一键即时登录',
+    vipInputLabel:'您的会员码',
+    vipPlaceholder:'APZ-XXXXXX（选填）',
+    vipBtn:'进入我的会员专区 &rarr;',
+    vipHint:'查看路径：ApazPlayer &rarr; 设置 &rarr; 会员专区与支持',
+    supportLabel:'直接技术支持',
+    tgFastBadge:'快速回复',
+    tgDesc:'在 Telegram（@apazplayer）直接与我们的支持团队沟通，快速排查故障或咨询许可证问题。',
+    tgBtn:'打开 Telegram (@apazplayer)',
+    waDesc:'通过 WhatsApp 直接联系我们，获取设备的实时协助。',
+    waBtn:'在 WhatsApp 上联系',
+    portalTitle:'客户门户',
+    portalDesc:'将 M3U/Xtream 播放列表同步至您的电视或 PS5，查看试用状态或激活许可证。',
+    portalBtn:'打开客户门户',
+    mailTitle:'邮件支持',
+    mailDesc:'将您的设备 MAC 地址或问题发送邮件至 support@apazplayer.com。',
+    mailBtn:'发送邮件至 support@apazplayer.com',
+    guideKicker:'2 分钟快速上手', guideTitle:'快速使用指南', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'语言', g1Title:'选择您的语言', g1Desc:'首次启动时可选择简体中文、English、Français、Español、Português、العربية、日本語或 Русский，无需重启即可生效。',
+    g2Tag:'二维码', g2Title:'手机扫码连接', g2Desc:'扫描屏幕上的二维码（或在首页打开 <b>二维码 · 手机 / 许可证</b>），即可直接以中文打开客户门户。',
+    g3Tag:'播放列表', g3Title:'发送 M3U 或 Xtream', g3Desc:'在手机端直接添加 M3U 链接或 Xtream 账号，无需用遥控器或手柄打字。按下 <b>△ 刷新</b> 或重新打开应用即可同步。',
+    g4Tag:'尽情体验', g4Title:'14 天免费试用', g4Desc:'14 天内免费体验全部功能。随时可在门户中一键激活 1 年或终身许可证。',
+    gkCross:'确认 / 观看', gkCircle:'返回', gkTriangle:'搜索 / 二维码与刷新', gkSquare:'收藏 / 管理', gkBumpers:'切换标签页',
+    faqKicker:'快速解答', faqTitle:'常见问题',
+    q1:'如何在不在电视或 PS5 上打字的情况下添加 M3U 或 Xtream 播放列表？',
+    a1:'在手机上打开 panel.apazplayer.com/portal，输入设备的 MAC 地址和设备密钥（或扫描屏幕上的二维码），添加播放列表后刷新或重启 ApazPlayer 即可。',
+    q2:'如何激活 1 年或终身许可证？',
+    a2:'访问 panel.apazplayer.com/portal，输入设备的 MAC 地址和设备密钥，通过 Stripe、PayPal 或预付兑换码即可即时激活。',
+    q3:'ApazPlayer 是否提供电视频道或订阅服务？',
+    a3:'不提供。ApazPlayer 纯粹是一款媒体播放器软件，不托管、不提供也不销售任何电视频道、播放列表或媒体内容。',
+    disclaimer:'免责声明：ApazPlayer 仅是一款软件媒体播放器，不托管、不提供也不销售任何电视频道、媒体内容或订阅服务。用户需自行准备合法的 M3U 或 Xtream 播放列表。'
+  },
+  ru: {
+    dir:'ltr', navPortal:'Портал клиента', eyebrow:'Официальный личный кабинет и поддержка ApazPlayer',
+    heroTitle:'Добро пожаловать в <span class="grad-text">поддержку ApazPlayer</span>',
+    heroLead:'Откройте свой личный кабинет с помощью кода из приложения или свяжитесь с нашей службой поддержки в один клик.',
+    vipBadge:'Доступ участника включён',
+    vipTitle:'Откройте свой личный кабинет',
+    vipDesc:'Уже установили ApazPlayer? Введите персональный код участника из настроек приложения, чтобы получить доступ к бонусам, инструментам быстрой настройки и приоритетной поддержке.',
+    vipPerk1:'Личный код в Настройках',
+    vipPerk2:'Эксклюзивные бонусы',
+    vipPerk3:'Мгновенный вход в 1 клик',
+    vipInputLabel:'Ваш код участника',
+    vipPlaceholder:'APZ-XXXXXX (необязательно)',
+    vipBtn:'Открыть личный кабинет &rarr;',
+    vipHint:'Указан в ApazPlayer &rarr; Настройки &rarr; Личный кабинет и поддержка',
+    supportLabel:'Прямая техническая поддержка',
+    tgFastBadge:'Быстрый ответ',
+    tgDesc:'Напишите напрямую нашей команде в Telegram (@apazplayer) для быстрой помощи с настройкой и активацией лицензии.',
+    tgBtn:'Открыть Telegram (@apazplayer)',
+    waDesc:'Напишите нам в WhatsApp для оперативной помощи с вашим устройством.',
+    waBtn:'Чат в WhatsApp',
+    portalTitle:'Портал клиента',
+    portalDesc:'Синхронизируйте плейлисты M3U/Xtream с ТВ или PS5, проверьте пробный период или активируйте лицензию.',
+    portalBtn:'Открыть портал клиента',
+    mailTitle:'Поддержка по Email',
+    mailDesc:'Отправьте MAC-адрес вашего устройства или вопрос на support@apazplayer.com.',
+    mailBtn:'Написать на support@apazplayer.com',
+    guideKicker:'Старт за 2 минуты', guideTitle:'Краткое руководство', guideSub:'PS5 · Android TV · Windows · Smart TV',
+    g1Tag:'Язык', g1Title:'Выберите язык', g1Desc:'При первом запуске выберите Русский, English, Français, Español, Português, العربية, 日本語 или 中文. Язык применяется сразу без перезапуска.',
+    g2Tag:'QR-код', g2Title:'Отсканируйте телефоном', g2Desc:'Отсканируйте QR-код на экране (или откройте <b>QR-код · Телефон / Лицензия</b> на главной), чтобы открыть Портал клиента сразу на вашем языке.',
+    g3Tag:'Плейлист', g3Title:'Отправьте M3U или Xtream', g3Desc:'Добавьте ссылку M3U или данные Xtream с телефона — не нужно печатать с геймпада. Нажмите <b>△ Обновить</b> или перезапустите приложение.',
+    g4Tag:'Просмотр', g4Title:'14 дней бесплатно', g4Desc:'Тестируйте все функции бесплатно 14 дней. Когда будете готовы, активируйте лицензию на 1 год или навсегда в один клик на портале.',
+    gkCross:'Выбрать / Смотреть', gkCircle:'Назад', gkTriangle:'Поиск / QR и Обновить', gkSquare:'Избранное / Управление', gkBumpers:'Переключить вкладки',
+    faqKicker:'Быстрые ответы', faqTitle:'Часто задаваемые вопросы',
+    q1:'Как добавить плейлист M3U или Xtream без ввода с пульта ТВ или PS5?',
+    a1:'Откройте panel.apazplayer.com/portal на телефоне, введите MAC-адрес и Device Key устройства (или отсканируйте QR-код на экране), добавьте плейлист и обновите или перезапустите ApazPlayer.',
+    q2:'Как активировать лицензию на 1 год или навсегда?',
+    a2:'Перейдите на panel.apazplayer.com/portal, введите MAC-адрес и Device Key устройства и оплатите через Stripe, PayPal или ваучер. Активация происходит мгновенно.',
+    q3:'Предоставляет ли ApazPlayer телеканалы или подписки?',
+    a3:'Нет. ApazPlayer — это исключительно программный медиаплеер. Он не размещает, не предоставляет и не продаёт телеканалы, плейлисты или медиаконтент.',
+    disclaimer:'Отказ от ответственности: ApazPlayer является исключительно программным медиаплеером. Он не размещает, не предоставляет и не продаёт телеканалы, медиаконтент или подписки. Пользователи используют собственные легальные плейлисты M3U или Xtream.'
   }
 };
 
-function setLang(l) {
-  const d = I18N[l] || I18N.en;
-  document.documentElement.lang = l;
+let currentLang = 'en';
+const LANG_KEY = 'apaz-lang';
+
+function saveLang(l) { try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+function loadLang() { try { return localStorage.getItem(LANG_KEY) || ''; } catch (e) { return ''; } }
+function detectBrowserLang() {
+  const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  for (const item of list) {
+    const code = String(item).slice(0, 2).toLowerCase();
+    if (I18N[code]) return code;
+  }
+  return 'en';
+}
+
+function setLang(l, persist) {
+  currentLang = I18N[l] ? l : 'en';
+  if (persist) saveLang(currentLang);
+  const d = I18N[currentLang];
+  document.documentElement.lang = currentLang;
   document.documentElement.dir = d.dir;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.dataset.i18n;
     if (d[k] !== undefined) el.innerHTML = d[k];
   });
+  const inp = document.getElementById('vip-code-input');
+  if (inp && d.vipPlaceholder) inp.placeholder = d.vipPlaceholder;
+  const portalUrl = 'https://panel.apazplayer.com/portal?lang=' + encodeURIComponent(currentLang);
+  document.querySelectorAll('a[href^="https://panel.apazplayer.com/portal"]').forEach(a => { a.href = portalUrl; });
 }
 
-document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-const navLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
-setLang(I18N[navLang] ? navLang : 'en');
+document.getElementById('vip-quick-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const raw = (document.getElementById('vip-code-input').value || '').trim().toUpperCase();
+  const params = new URLSearchParams();
+  params.set('lang', currentLang);
+  if (raw) params.set('code', raw);
+  window.open('https://panel.apazplayer.com/vip?' + params.toString(), '_blank', 'noopener');
+});
+
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').slice(0, 2).toLowerCase();
+const savedLang = loadLang().slice(0, 2).toLowerCase();
+if (I18N[urlLang]) {
+  setLang(urlLang, true);
+} else if (I18N[savedLang]) {
+  setLang(savedLang, false);
+} else {
+  setLang(detectBrowserLang(), false);
+}
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
