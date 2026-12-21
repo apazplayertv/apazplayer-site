@@ -13,6 +13,8 @@ export default async function handler(request) {
     'windows-portable': latest.windows.portable,
     android: latest.android.apk,
     ps5: latest.ps5.zip,
+    mac: latest.mac.dmg,
+    'mac-zip': latest.mac.zip,
   };
 
   const destination = map[target];
@@ -24,7 +26,7 @@ export default async function handler(request) {
     status: 302,
     headers: {
       location: destination,
-      'cache-control': 'public, s-maxage=300, stale-while-revalidate=3600',
+      'cache-control': 'no-store, no-cache, must-revalidate',
     },
   });
 }

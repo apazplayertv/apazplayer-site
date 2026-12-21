@@ -5,6 +5,11 @@
   "installCommand": "",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/apk", "destination": "/api/download?target=android", "permanent": false },
+    { "source": "/ps5-dl", "destination": "/api/download?target=ps5", "permanent": false },
+    { "source": "/mac-dmg", "destination": "/api/download?target=mac", "permanent": false }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

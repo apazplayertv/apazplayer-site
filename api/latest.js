@@ -8,18 +8,17 @@ const PS5_DOWNLOAD_PREFIX = `https://github.com/${PS5_REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.9',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.9/ApazPlayer-Setup-1.0.9-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.9/ApazPlayer-Portable-1.0.9-Windows-x64.exe`,
+    version: '1.0.12',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.12/ApazPlayer-Setup-1.0.12-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.12/ApazPlayer-Portable-1.0.12-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.8',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.8/ApazPlayer-Android-TV-1.0.8.apk`,
+    version: '1.0.22',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.22/ApazPlayer-Android-TV-1.0.22.apk`,
   },
   ps5: {
-    version: '1.0.18',
-    zip: `${DOWNLOAD_PREFIX}ps5-v1.0.18/ApazPlayer-PS5-1.0.18-PPSA88127.zip`,
-    pkg: `${DOWNLOAD_PREFIX}ps5-v1.0.14/ApazPlayer-PS5-1.0.14-PPSA88127.pkg`,
+    version: '1.0.28',
+    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.28/ApazPlayer-PS5-1.0.28-PPSA88127.zip`,
   },
   mac: {
     version: '0.9.5',
@@ -120,13 +119,11 @@ export async function resolveLatest() {
       m = tag.match(/^ps5-v(\d+\.\d+\.\d+)$/);
       if (m && (!bestPs5 || isNewer(m[1], bestPs5))) {
         const zip = safeAssetUrl(assets, (n) => /^ApazPlayer-PS5-.*\.zip$/i.test(n) && !/sources/i.test(n));
-        const pkg = safeAssetUrl(assets, (n) => /\.pkg$/i.test(n));
-        if (zip || pkg) {
+        if (zip) {
           bestPs5 = m[1];
           result.ps5 = {
             version: m[1],
-            zip: zip || FALLBACK.ps5.zip,
-            pkg: pkg || FALLBACK.ps5.pkg,
+            zip,
           };
         }
         continue;
@@ -157,13 +154,11 @@ export async function resolveLatest() {
           (n) => /^ApazPlayer-PS5-.*\.zip$/i.test(n) && !/sources/i.test(n),
           PS5_DOWNLOAD_PREFIX
         );
-        const pkg = safeAssetUrl(rel.assets, (n) => /\.pkg$/i.test(n), PS5_DOWNLOAD_PREFIX);
-        if (zip || pkg) {
+        if (zip) {
           bestPs5 = m[1];
           result.ps5 = {
             version: m[1],
-            zip: zip || result.ps5.zip,
-            pkg: pkg || result.ps5.pkg,
+            zip,
           };
         }
       }
@@ -179,7 +174,7 @@ export default async function handler() {
   return new Response(JSON.stringify(data), {
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'public, s-maxage=300, stale-while-revalidate=3600',
+      'cache-control': 'public, s-maxage=30, stale-while-revalidate=30',
     },
   });
 }
