@@ -8,17 +8,17 @@ const PS5_DOWNLOAD_PREFIX = `https://github.com/${PS5_REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.12',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.12/ApazPlayer-Setup-1.0.12-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.12/ApazPlayer-Portable-1.0.12-Windows-x64.exe`,
+    version: '1.0.15',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.15/ApazPlayer-Setup-1.0.15-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.15/ApazPlayer-Portable-1.0.15-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.22',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.22/ApazPlayer-Android-TV-1.0.22.apk`,
+    version: '1.0.25',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.25/ApazPlayer-Android-TV-1.0.25.apk`,
   },
   ps5: {
-    version: '1.0.28',
-    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.28/ApazPlayer-PS5-1.0.28-PPSA88127.zip`,
+    version: '1.0.30',
+    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.30/ApazPlayer-PS5-1.0.30-PPSA88127.zip`,
   },
   mac: {
     version: '0.9.5',
