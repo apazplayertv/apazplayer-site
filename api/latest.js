@@ -8,22 +8,27 @@ const PS5_DOWNLOAD_PREFIX = `https://github.com/${PS5_REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.15',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.15/ApazPlayer-Setup-1.0.15-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.15/ApazPlayer-Portable-1.0.15-Windows-x64.exe`,
+    version: '1.0.18',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.18/ApazPlayer-Setup-1.0.18-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.18/ApazPlayer-Portable-1.0.18-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.25',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.25/ApazPlayer-Android-TV-1.0.25.apk`,
+    version: '1.0.28',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.28/ApazPlayer-Android-TV-1.0.28.apk`,
   },
   ps5: {
-    version: '1.0.30',
-    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.30/ApazPlayer-PS5-1.0.30-PPSA88127.zip`,
+    version: '1.0.34',
+    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.34/ApazPlayer-PS5-1.0.34-PPSA88127.zip`,
   },
   mac: {
     version: '0.9.5',
     dmg: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.dmg`,
     zip: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.zip`,
+  },
+  linux: {
+    version: '1.0.18',
+    deb: `${DOWNLOAD_PREFIX}linux-v1.0.18/ApazPlayer-1.0.18-Linux-x64.deb`,
+    appimage: `${DOWNLOAD_PREFIX}linux-v1.0.18/ApazPlayer-1.0.18-Linux-x64.AppImage`,
   },
 };
 
@@ -78,11 +83,13 @@ export async function resolveLatest() {
     android: { ...FALLBACK.android },
     ps5: { ...FALLBACK.ps5 },
     mac: { ...FALLBACK.mac },
+    linux: { ...FALLBACK.linux },
   };
   let bestWin = null;
   let bestAnd = null;
   let bestPs5 = null;
   let bestMac = null;
+  let bestLinux = null;
 
   try {
     const [releases, ps5Releases] = await Promise.all([
@@ -139,6 +146,21 @@ export async function resolveLatest() {
             version: m[1],
             dmg: dmg || FALLBACK.mac.dmg,
             zip: zip || FALLBACK.mac.zip,
+          };
+        }
+        continue;
+      }
+
+      m = tag.match(/^linux-v(\d+\.\d+\.\d+)$/);
+      if (m && (!bestLinux || isNewer(m[1], bestLinux))) {
+        const deb = safeAssetUrl(assets, (n) => /\.deb$/i.test(n));
+        const appimage = safeAssetUrl(assets, (n) => /\.AppImage$/i.test(n));
+        if (deb || appimage) {
+          bestLinux = m[1];
+          result.linux = {
+            version: m[1],
+            deb: deb || FALLBACK.linux.deb,
+            appimage: appimage || FALLBACK.linux.appimage,
           };
         }
       }
