@@ -8,27 +8,27 @@ const PS5_DOWNLOAD_PREFIX = `https://github.com/${PS5_REPO}/releases/download/`;
 
 const FALLBACK = {
   windows: {
-    version: '1.0.18',
-    setup: `${DOWNLOAD_PREFIX}windows-v1.0.18/ApazPlayer-Setup-1.0.18-Windows-x64.exe`,
-    portable: `${DOWNLOAD_PREFIX}windows-v1.0.18/ApazPlayer-Portable-1.0.18-Windows-x64.exe`,
+    version: '1.0.21',
+    setup: `${DOWNLOAD_PREFIX}windows-v1.0.21/ApazPlayer-Setup-1.0.21-Windows-x64.exe`,
+    portable: `${DOWNLOAD_PREFIX}windows-v1.0.21/ApazPlayer-Portable-1.0.21-Windows-x64.exe`,
   },
   android: {
-    version: '1.0.28',
-    apk: `${DOWNLOAD_PREFIX}android-v1.0.28/ApazPlayer-Android-TV-1.0.28.apk`,
+    version: '1.0.39',
+    apk: `${DOWNLOAD_PREFIX}android-v1.0.39/ApazPlayer-Android-TV-1.0.39.apk`,
   },
   ps5: {
-    version: '1.0.35',
-    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.35/ApazPlayer-PS5-1.0.35-PPSA88127.zip`,
+    version: '1.0.48',
+    zip: `${PS5_DOWNLOAD_PREFIX}v1.0.48/ApazPlayer-PS5-1.0.48-PPSA88127.zip`,
   },
   mac: {
-    version: '0.9.5',
-    dmg: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.dmg`,
-    zip: `${DOWNLOAD_PREFIX}mac-v0.9.5/ApazPlayer-0.9.5-Mac-AppleSilicon.zip`,
+    version: '1.0.25',
+    dmg: `${DOWNLOAD_PREFIX}mac-v1.0.25/ApazPlayer-1.0.25-Mac-AppleSilicon.dmg`,
+    zip: `${DOWNLOAD_PREFIX}mac-v1.0.25/ApazPlayer-1.0.25-Mac-AppleSilicon.zip`,
   },
   linux: {
-    version: '1.0.18',
-    deb: `${DOWNLOAD_PREFIX}linux-v1.0.18/ApazPlayer-1.0.18-Linux-x64.deb`,
-    appimage: `${DOWNLOAD_PREFIX}linux-v1.0.18/ApazPlayer-1.0.18-Linux-x64.AppImage`,
+    version: '1.0.21',
+    deb: `${DOWNLOAD_PREFIX}linux-v1.0.21/ApazPlayer-1.0.21-Linux-x64.deb`,
+    appimage: `${DOWNLOAD_PREFIX}linux-v1.0.21/ApazPlayer-1.0.21-Linux-x64.AppImage`,
   },
 };
 
