@@ -27,14 +27,14 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "ApazPlayer",
-  "operatingSystem": "PlayStation 5, Android TV, Google TV, Windows 10/11, Samsung Tizen, LG webOS",
+  "operatingSystem": "PlayStation 5, Android TV, Google TV, Windows 10/11, macOS, Linux, Samsung Tizen, LG webOS",
   "applicationCategory": "MultimediaApplication",
   "url": "https://apazplayer.com/",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "EUR",
-    "description": "14-day free trial included, no credit card required"
+    "description": "72-hour free trial + 14 extra free days in Member Area, no credit card required"
   }
 }
 </script>
@@ -174,7 +174,7 @@ h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.06;letter-spacing:-.04em;font-
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.tile{position:relative;overflow:hidden;border-radius:var(--radius);padding:34px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile{position:relative;overflow:hidden;border-radius:var(--radius);padding:102px 34px 34px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
 .tile:hover{transform:translateY(-4px);border-color:rgba(64,186,255,.4)}
 .tile::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;inset-inline-end:-80px;top:-100px;background:radial-gradient(circle,var(--glow,#40baff33),transparent 65%);transition:.5s}
 .tile:hover::before{transform:scale(1.3)}
@@ -182,6 +182,7 @@ h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.06;letter-spacing:-.04em;font-
 .tile .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tile h3{font-size:1.45rem;letter-spacing:-.03em;margin-bottom:8px;position:relative}
 .tile p{color:var(--muted);font-size:1rem;position:relative;max-width:34ch}
+.t-a p{max-width:52ch}
 .t-a{grid-column:span 4}.t-b{grid-column:span 2}
 .t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}
 .t-f{grid-column:span 3}.t-g{grid-column:span 3}
@@ -219,20 +220,35 @@ html[lang="ar"] .big-stat{letter-spacing:0}
 .priv h2{margin:0 auto 20px;max-width:16ch}
 .priv p{color:var(--muted);font-size:1.12rem;max-width:40rem;margin:0 auto}
 .sync-card{background:radial-gradient(90% 120% at 50% 0%,#40baff2e,transparent 62%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
-.sync-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 28px;max-width:44rem}
+.sync-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 28px;max-width:46rem}
 .sync-chips span{font-size:.82rem;font-weight:600;color:var(--ice);padding:7px 14px;border-radius:999px;border:1px solid rgba(125,237,229,.22);background:rgba(125,237,229,.07)}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:56rem;margin:28px auto 0;text-align:start}
+.sync-box{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(5,10,20,.45)}
+.sync-box strong{display:block;font-size:.98rem;color:var(--text);margin-bottom:6px;letter-spacing:-.02em}
+.sync-box small{display:block;font-size:.85rem;color:var(--muted);line-height:1.5}
+.plats-more{text-align:center;margin-top:26px;font-size:.92rem;color:var(--muted)}
+.plats-more a{color:var(--sky);font-weight:600}
+.plats-more a:hover{text-decoration:underline}
 
 /* final cta */
 .final{text-align:center;padding-bottom:90px}
 .final .bird-wrap{width:90px;height:80px;margin-bottom:24px}
 .final h2{margin:0 auto 22px;max-width:14ch;font-size:clamp(2.4rem,6.5vw,4.8rem)}
 
-footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);font-size:.85rem}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.foot .logo{font-size:1rem;margin:0 0 10px;color:var(--text)}
-.foot p{max-width:46ch;line-height:1.6}
-.foot nav{display:flex;gap:22px}
-.foot nav a:hover{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:.87rem;background:linear-gradient(180deg,transparent,rgba(5,10,20,.45))}
+.foot{display:grid;grid-template-columns:minmax(240px,1.5fr) minmax(300px,1fr);gap:40px 64px;align-items:start}
+.foot-brand .logo{font-size:1rem;margin:0 0 12px;color:var(--text)}
+.foot-brand p{max-width:44ch;line-height:1.65;font-size:.84rem}
+.foot-cols{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:28px 40px}
+.foot-col h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin:0 0 14px}
+.foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.foot-col a{color:var(--muted);white-space:nowrap;transition:color .2s}
+.foot-col a:hover{color:var(--ice)}
+.foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;font-size:.8rem}
+.foot-comp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.foot-comp a{color:var(--muted);white-space:nowrap;transition:color .2s}
+.foot-comp a:hover{color:var(--text)}
+.foot-copy{color:var(--muted);opacity:.72;white-space:nowrap}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -246,8 +262,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 @media(max-width:900px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .t-a,.t-b,.t-c,.t-d,.t-e,.t-f,.t-g{grid-column:span 2}
-  .plats,.steps{grid-template-columns:1fr}
+  .plats,.steps,.sync-grid{grid-template-columns:1fr}
   .nav-links{display:none}
+  .foot{grid-template-columns:1fr;gap:32px}
   section{padding:84px 0}
   .hero{padding-top:130px}
   .big-stat{font-size:2.4rem}
@@ -301,8 +318,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     <nav class="nav-links" aria-label="Navigation">
       <a class="l" href="#fonctions" data-i18n="nav_features">Fonctions</a>
       <a class="l" href="#plateformes" data-i18n="nav_platforms">Plateformes</a>
-      <a class="l" href="#demarrer" data-i18n="nav_start">Démarrer</a>
-      <a class="l" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="nav_portal">Activer</a>
+      <a class="l" href="https://panel.apazplayer.com/vip" target="_blank" rel="noopener" data-i18n="nav_member">Espace Membre</a>
       <a class="l" href="/support">Support</a>
     </nav>
     <div class="nav-actions">
@@ -318,6 +334,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
         <option value="de">Deutsch</option>
         <option value="it">Italiano</option>
         <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="tr">Türkçe</option>
         <option value="ar">العربية</option>
         <option value="ja">日本語</option>
         <option value="zh">中文</option>
@@ -333,7 +351,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
   <div class="hero">
     <div class="wrap">
       <div class="bird-wrap"><img src="assets/apaz-bird.svg" alt="" data-i18n-alt="hero_logo_alt"></div>
-      <span class="eyebrow" data-i18n="hero_eyebrow">PS5 · Android TV · Windows</span>
+      <span class="eyebrow" data-i18n="hero_eyebrow">PS5 · Android TV · Windows · macOS · Linux · Smart TV</span>
       <h1><span data-i18n="hero_h1a">Donnez des </span><span class="grad-text" data-i18n="hero_h1b">ailes</span><span data-i18n="hero_h1c"> à vos envies.</span></h1>
       <p class="lead" data-i18n="hero_lead"></p>
       <div class="cta">
@@ -342,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
         <a class="btn btn-ghost" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="hero_cta_portal">Portail &amp; Activation</a>
         <a class="btn btn-ghost" href="#fonctions" data-i18n="hero_cta2">Découvrir</a>
       </div>
-      <div class="platforms-mini"><span data-i18n="chip1">14 jours d'essai gratuit</span><span data-i18n="chip2">Aucun compte à créer</span><span data-i18n="chip3">Vos données restent sur votre appareil</span></div>
+      <div class="platforms-mini"><span data-i18n="chip1">72h d'essai gratuit + 14 jours offerts</span><span data-i18n="chip2">Synchronisation multi-appareils</span><span data-i18n="chip3">Chiffré AES-256</span></div>
 
       <div class="stage">
         <div class="device" id="device">
@@ -432,12 +450,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
           <p class="alt"><a id="dl-win-portable" href="/api/download?target=windows-portable" data-i18n="win_portable">Version portable (.exe, sans installation)</a></p>
         </article>
         <article class="plat rv" style="--d:.1s">
-          <span class="tag beta" data-i18n="and_tag">Version de test</span>
+          <span class="tag" data-i18n="and_tag">Version stable</span>
           <h3 data-i18n="and_name">Android &amp; TV</h3>
           <div class="ver" data-i18n="and_ver"></div>
           <ul><li data-i18n="and_li1"></li><li data-i18n="and_li2"></li><li data-i18n="and_li3"></li></ul>
           <a id="dl-android" class="btn btn-primary" href="/api/download?target=android" data-i18n="dl">Télécharger</a>
-          <p class="alt">Downloader Code : <strong style="color:var(--sky);letter-spacing:.06em">8012916</strong></p>
+          <p class="alt">Downloader : <strong style="color:var(--sky);letter-spacing:.06em">8012916</strong> · <a href="/android-tv" data-i18n="and_guide">Guide Android TV</a></p>
         </article>
         <article class="plat rv" style="--d:.2s">
           <span class="tag" data-i18n="ps_tag">Version stable</span>
@@ -448,13 +466,22 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
         </article>
         <article class="plat rv" style="--d:.3s">
           <span class="tag beta">Beta</span>
+          <h3>macOS</h3>
+          <div class="ver">macOS 14+ · Apple Silicon (M1–M4)</div>
+          <ul><li>Installateur .dmg &amp; archive .zip</li><li>Moteur MPV 4K natif ARM64</li><li>Synchro cloud &amp; activation QR Code</li></ul>
+          <a id="dl-mac" class="btn btn-primary" href="/api/download?target=mac" data-i18n="dl">Télécharger</a>
+          <p class="alt"><a href="/api/download?target=mac-zip">Archive (.zip)</a> · <a href="/mac">Guide macOS</a></p>
+        </article>
+        <article class="plat rv" style="--d:.4s">
+          <span class="tag beta">Beta</span>
           <h3>Linux</h3>
           <div class="ver">Ubuntu 22.04+ · Debian 12+ · x64</div>
-          <ul><li>Paquet .deb &amp; AppImage universel</li><li>Moteur MPV &amp; trousseau libsecret</li><li>Activation QR Code M3U &amp; Xtream</li></ul>
+          <ul><li data-i18n="linux_li1">Paquet .deb &amp; AppImage universel</li><li data-i18n="linux_li2">Moteur MPV &amp; trousseau libsecret</li><li data-i18n="linux_li3">Activation QR Code M3U &amp; Xtream</li></ul>
           <a id="dl-linux" class="btn btn-primary" href="/api/download?target=linux" data-i18n="dl">Télécharger</a>
-          <p class="alt"><a href="/api/download?target=linux-appimage">AppImage (x64)</a> · <a href="/linux">Guide Linux</a></p>
+          <p class="alt"><a href="/api/download?target=linux-appimage">AppImage (x64)</a> · <a href="/linux" data-i18n="linux_guide">Guide Linux</a></p>
         </article>
       </div>
+      <p class="plats-more"><span data-i18n="plats_more_pre">Également disponible sur </span><a href="/samsung-tizen">Samsung Tizen</a> <span data-i18n="plats_more_and">et </span><a href="/lg-webos">LG webOS</a> · <a href="/smart-tv" data-i18n="plats_more_tv">Voir Smart TV</a></p>
     </div>
   </section>
 
@@ -463,15 +490,27 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     <div class="wrap">
       <div class="priv sync-card rv">
         <div class="shield"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-        <span class="kicker" data-i18n="sync_kicker">Nouveau · Multi-appareils</span>
-        <h2><span data-i18n="sync_h2a">Une playlist. </span><span class="grad-text" data-i18n="sync_h2b">Tous vos écrans.</span></h2>
-        <p data-i18n="sync_p">Liez votre PS5, Android TV, Smart TV et Windows depuis votre téléphone sur panel.apazplayer.com. Chaque ajout ou modification de playlist est synchronisé automatiquement, chiffré en AES-256, avec interrupteur Sync ON/OFF par appareil.</p>
-        <div class="sync-chips">
-          <span data-i18n="sync_chip1">PS5 · Android TV · Windows · Smart TV</span>
-          <span data-i18n="sync_chip2">Sync ON/OFF par écran</span>
-          <span data-i18n="sync_chip3">Chiffré AES-256 · Déliaison sans perte</span>
+        <span class="kicker" data-i18n="sync_kicker">Multi-appareils</span>
+        <h2><span data-i18n="sync_h2a">Une configuration. </span><span class="grad-text" data-i18n="sync_h2b">Tous vos écrans.</span></h2>
+        <p data-i18n="sync_p">Vos playlists, vos favoris et vos reprises suivent chaque appareil lié.</p>
+        <div class="sync-grid">
+          <div class="sync-box">
+            <strong data-i18n="sync_b1_t">Liaison simple</strong>
+            <small data-i18n="sync_b1_p">Code Membre ou MAC. Sync ON/OFF par écran.</small>
+          </div>
+          <div class="sync-box">
+            <strong data-i18n="sync_b2_t">Playlists sync</strong>
+            <small data-i18n="sync_b2_p">M3U &amp; Xtream chiffrés AES-256, partout.</small>
+          </div>
+          <div class="sync-box">
+            <strong data-i18n="sync_b3_t">Reprise cloud</strong>
+            <small data-i18n="sync_b3_p">Films, séries, favoris et historique synchronisés.</small>
+          </div>
         </div>
-        <a class="btn btn-primary" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="sync_cta">Lier mes appareils</a>
+        <div class="cta" style="margin-top:28px">
+          <a class="btn btn-primary" href="https://panel.apazplayer.com/vip" target="_blank" rel="noopener" data-i18n="sync_cta">Lier mes appareils</a>
+          <a class="btn btn-ghost" href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="hero_cta_portal">Portail &amp; Activation</a>
+        </div>
       </div>
     </div>
   </section>
@@ -516,25 +555,48 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <a class="logo" href="#top"><img src="assets/apaz-bird.svg" alt=""><span class="wm"><b>apaz</b><i>player</i></span></a>
-      <p data-i18n="foot_p"></p>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><img src="assets/apaz-bird.svg" alt=""><span class="wm"><b>apaz</b><i>player</i></span></a>
+        <p data-i18n="foot_p"></p>
+      </div>
+      <div class="foot-cols">
+        <nav class="foot-col" aria-label="Platforms">
+          <h4 data-i18n="nav_platforms">Plateformes</h4>
+          <ul>
+            <li><a href="/ps5">PS5 (4.xx–14.42)</a></li>
+            <li><a href="/android-tv">Android TV</a></li>
+            <li><a href="/windows">Windows</a></li>
+            <li><a href="/mac">macOS</a></li>
+            <li><a href="/linux">Linux</a></li>
+            <li><a href="/smart-tv">Smart TV</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-label="ApazPlayer">
+          <h4>ApazPlayer</h4>
+          <ul>
+            <li><a href="/resellers" data-i18n="foot_reseller">Revendeurs</a></li>
+            <li><a href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="foot_portal">Portail Client</a></li>
+            <li><a href="/support">Support</a></li>
+            <li><a href="https://github.com/apazplayertv/apazplayer/releases" data-i18n="foot_versions">Versions</a></li>
+            <li><a href="https://github.com/apazplayertv/apazplayer" data-i18n="foot_github">GitHub</a></li>
+            <li><a href="https://www.youtube.com/@apazplayer" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="/privacy" data-i18n="foot_privacy">Confidentialité</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-    <nav>
-      <a href="/ps5">PS5 (4.xx–14.42)</a>
-      <a href="/android-tv">Android TV</a>
-      <a href="/windows">Windows</a>
-      <a href="/linux">Linux</a>
-      <a href="/smart-tv">Smart TV</a>
-      <a href="/resellers" data-i18n="foot_reseller">Revendeurs</a>
-      <a href="https://panel.apazplayer.com/portal" target="_blank" rel="noopener" data-i18n="foot_portal">Portail Client</a>
-      <a href="/support">Support</a>
-      <a href="https://github.com/apazplayertv/apazplayer/releases" data-i18n="foot_versions">Versions</a>
-      <a href="https://github.com/apazplayertv/apazplayer" data-i18n="foot_github">GitHub</a>
-      <a href="https://www.youtube.com/@apazplayer" target="_blank" rel="noopener">YouTube</a>
-      <a href="/privacy">Confidentialité</a>
-    </nav>
+    <div class="foot-bottom">
+      <nav class="foot-comp" aria-label="Comparisons">
+        <a href="/comparatifs">Comparatifs (FR)</a>
+        <a href="/compare">Compare (EN)</a>
+        <a href="/es/comparativas">Comparativas (ES)</a>
+        <a href="/pt/comparativos">Comparativos (PT)</a>
+        <a href="/ar/muqaranat">المقارنات (AR)</a>
+      </nav>
+      <span class="foot-copy">© ApazPlayer</span>
+    </div>
   </div>
 </footer>
 
@@ -546,89 +608,89 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       meta_desc:"ApazPlayer, le lecteur multimédia au design épuré pour PS5, Android TV et Windows. Une seule interface, pensée pour la télécommande et la manette.",
       og_desc:"Le lecteur multimédia au design épuré pour PS5, Android TV et Windows.",
       lang_label:"Langue",
-      nav_features:"Fonctions",nav_platforms:"Plateformes",nav_start:"Démarrer",nav_portal:"Activer",nav_download:"Télécharger",
+      nav_features:"Fonctions",nav_platforms:"Plateformes",nav_member:"Espace Membre",nav_start:"Démarrer",nav_portal:"Activer",nav_download:"Télécharger",
       hero_logo_alt:"Logo ApazPlayer : un oiseau dont le cœur est une touche lecture",
-      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_eyebrow:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",
       hero_h1a:"Donnez des ",hero_h1b:"ailes",hero_h1c:" à vos envies.",
-      hero_lead:"Un lecteur multimédia au design épuré, identique sur tous vos écrans et pensé pour la télécommande et la manette. Vos sources, votre catalogue, sans fioritures.",
+      hero_lead:"Un lecteur épuré, identique sur tous vos écrans. Vos playlists et vos reprises suivent partout.",
       hero_cta1:"Télécharger ApazPlayer",hero_cta_portal:"Portail & Activation",hero_cta2:"Découvrir",
-      chip1:"14 jours d'essai gratuit",chip2:"Aucun compte à créer",chip3:"Vos données restent sur votre appareil",
+      chip1:"72h gratuites + 14 jours offerts",chip2:"Synchro multi-appareils",chip3:"Chiffré AES-256",
       bar1:"Accueil",bar2:"TV en direct",bar3:"Films",bar4:"Séries",bar5:"Ma liste",bar6:"Sources",
       banner_small:"Reprendre la lecture",banner_h:"Là où vous vous étiez arrêté",banner_play:"▶ Regarder",
       f_kicker:"Fonctions",f_h2a:"Tout ce qu'il faut. ",f_h2b:"Rien de plus.",
       f_lead:"Une interface calme et lisible, où le contenu passe avant tout et où les commandes sont toujours au même endroit.",
-      t1_big:"1 interface",t1_h:"Accueil, TV en direct, films, séries, favoris.",t1_p:"Tout est réuni au même endroit, avec la même navigation sur PS5, Android TV et Windows.",
-      t2_h:"Reprise instantanée",t2_p:"Reprenez exactement où vous en étiez, avec un historique séparé pour les films, épisodes et chaînes.",
+      t1_big:"1 interface",t1_h:"Accueil, TV en direct, films, séries, favoris.",t1_p:"Filtres qualité, code PIN et la même navigation sur tous vos écrans.",
+      t2_h:"Reprise & synchro cloud",t2_p:"Films, épisodes, favoris et historique suivent chaque écran lié.",
       t3_h:"Épisode suivant",t3_p:"L'enchaînement automatique, activé par défaut, désactivable en un clic.",
       t4_h:"Audio & sous-titres",t4_p:"Vos langues préférées sont mémorisées sur chaque appareil.",
       t5_h:"Guide TV",t5_p:"« Maintenant » et « Ensuite » quand votre source le fournit.",
-      t6_h:"Dans votre langue",t6_p:"11 langues disponibles, dont l'arabe (lecture de droite à gauche), le japonais, le chinois et le russe.",
+      t6_h:"Dans votre langue",t6_p:"13 langues disponibles, dont le polonais, le turc, l'arabe (lecture de droite à gauche), le japonais, le chinois et le russe.",
       t7_h:"Télécommande, manette, clavier",t7_p:"Un focus bien visible et des raccourcis simples : audio, sous-titres, épisode suivant, plein écran.",
       p_kicker:"Plateformes",p_h2a:"Un seul lecteur, ",p_h2b:"tous vos écrans.",
       win_tag:"Version stable",win_ver:"Version 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Installateur (.exe)",win_li2:"Lecture native MPV",win_li3:"Raccourcis clavier complets",win_portable:"Version portable (.exe, sans installation)",
       and_tag:"Version stable",and_name:"Android & TV",and_ver:"Version 1.0.0 · Android 8+ / Google TV",and_li1:"Optimisé pour Android TV",and_li2:"Fichier .apk",and_li3:"Fonctionne aussi sur mobile",
-      ps_tag:"Version stable",ps_ver:"Version 1.0.35 · Dossier PPSA88127",ps_li1:"Interface pensée pour la manette",ps_li2:"11 langues, dont l'arabe (RTL)",ps_li3:"Archive .zip",
+      ps_tag:"Version stable",ps_ver:"Version 1.0.49 · Dossier PPSA88127",ps_li1:"Interface pensée pour la manette",ps_li2:"13 langues, dont l'arabe (RTL)",ps_li3:"Archive .zip",
       dl:"Télécharger",video_sound:"Regarder avec le son",amb_label:"Ambiance sonore des oiseaux",video_label:"Vidéo de présentation d'ApazPlayer",
       s_kicker:"Démarrer",s_h2a:"Prêt en ",s_h2b:"trois étapes.",
       s1_h:"Installez",s1_p:"Téléchargez la version de votre appareil et installez-la par-dessus la précédente pour conserver vos données.",
-      s2_h:"Ajoutez votre source",s2_p:"Sources → Ajouter une source. Collez l'URL de votre playlist M3U ou saisissez votre compte Xtream.",
-      s3_h:"Profitez",s3_p:"Votre catalogue s'organise tout seul. Lancez la lecture, ApazPlayer se souvient du reste.",
+      s2_h:"Ajoutez & synchronisez",s2_p:"Scannez le QR Code affiché à l'écran pour envoyer votre playlist M3U ou Xtream depuis votre téléphone, puis liez vos autres appareils en 1 clic dans l'Espace Membre.",
+      s3_h:"Profitez",s3_p:"Votre catalogue s'organise tout seul. Lancez la lecture, ApazPlayer se souvient du reste sur tous vos écrans liés.",
       pv_kicker:"Confidentialité",pv_h2a:"Chez vous. ",pv_h2b:"Et nulle part ailleurs.",
-      pv_p:"Vos sources, favoris et historique restent sur votre appareil. Identifiants et liens sont chiffrés localement. ApazPlayer est un lecteur : il ne fournit, n'héberge et ne vend aucun contenu.",
+      pv_p:"Vos sources, favoris et historique restent locaux par défaut, et chiffrés en AES-256 lorsque vous activez la synchronisation multi-appareils. ApazPlayer est un lecteur : il ne fournit, n'héberge et ne vend aucun contenu.",
       fin_h2a:"Prenez votre ",fin_h2b:"envol.",fin_btn1:"Télécharger ApazPlayer",fin_btn2:"Voir sur GitHub",
       foot_p:"ApazPlayer est un lecteur multimédia. Il ne fournit, n'héberge ni ne vend aucun contenu : vous êtes responsable d'avoir le droit d'utiliser vos sources. Les versions ne sont pas signées par un store.",
-      foot_portal:"Portail Client",foot_reseller:"Revendeurs",foot_versions:"Versions",foot_github:"GitHub",sync_kicker:"Nouveau · Multi-appareils",sync_h2a:"Une playlist. ",sync_h2b:"Tous vos écrans.",sync_p:"Liez votre PS5, Android TV, Smart TV et Windows depuis votre téléphone sur panel.apazplayer.com. Chaque ajout ou modification de playlist est synchronisé automatiquement, chiffré en AES-256, avec interrupteur Sync ON/OFF par appareil.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF par écran",sync_chip3:"Chiffré AES-256 · Déliaison sans perte",sync_cta:"Lier mes appareils"
+      foot_portal:"Portail Client",foot_reseller:"Revendeurs",foot_versions:"Versions",foot_github:"GitHub",sync_kicker:"Multi-appareils",sync_h2a:"Une configuration. ",sync_h2b:"Tous vos écrans.",sync_p:"Vos playlists, vos favoris et vos reprises suivent chaque appareil lié.",sync_b1_t:"Liaison simple",sync_b1_p:"Code Membre ou MAC. Sync ON/OFF par écran.",sync_b2_t:"Playlists sync",sync_b2_p:"M3U & Xtream chiffrés AES-256, partout.",sync_b3_t:"Reprise cloud",sync_b3_p:"Films, séries, favoris et historique synchronisés.",sync_chip1:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",sync_chip2:"Sync ON/OFF par écran",sync_chip3:"Chiffré AES-256 · Déliaison sans perte",sync_cta:"Lier mes appareils",linux_li1:"Paquet .deb & AppImage universel",linux_li2:"Moteur MPV & trousseau libsecret",linux_li3:"Activation QR Code M3U & Xtream",linux_guide:"Guide Linux",plats_more_pre:"Également disponible sur ",plats_more_and:"et ",plats_more_tv:"Voir Smart TV",foot_privacy:"Confidentialité",and_guide:"Guide Android TV",play_tag:"En cours de dépôt",play_ver:"Android TV · Google TV · Mobile",play_li1:"Application soumise sur Google Play",play_li2:"Validation et déploiement en cours",play_li3:"APK officiel déjà disponible ci-dessus",play_btn:"En cours de dépôt"
     },
     en:{
       meta_title:"ApazPlayer — Give your ambitions wings",
       meta_desc:"ApazPlayer, the media player with a clean design for PS5, Android TV and Windows. One interface, designed for the remote and the controller.",
       og_desc:"The media player with a clean design for PS5, Android TV and Windows.",
       lang_label:"Language",
-      nav_features:"Features",nav_platforms:"Platforms",nav_start:"Get started",nav_portal:"Activate",nav_download:"Download",
+      nav_features:"Features",nav_platforms:"Platforms",nav_member:"Member Area",nav_start:"Get started",nav_portal:"Activate",nav_download:"Download",
       hero_logo_alt:"ApazPlayer logo: a bird with a play button at its heart",
-      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_eyebrow:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",
       hero_h1a:"Give your ambitions ",hero_h1b:"wings",hero_h1c:".",
-      hero_lead:"A media player with a clean design, identical on all your screens and built for the remote and the controller. Your sources, your catalogue, nothing superfluous.",
+      hero_lead:"A clean player, identical on every screen. Your playlists and progress follow you everywhere.",
       hero_cta1:"Download ApazPlayer",hero_cta_portal:"Portal & Activation",hero_cta2:"Discover",
-      chip1:"14-day free trial",chip2:"No account needed",chip3:"Your data stays on your device",
+      chip1:"72h free + 14 extra days",chip2:"Multi-device sync",chip3:"AES-256 encrypted",
       bar1:"Home",bar2:"Live TV",bar3:"Movies",bar4:"Series",bar5:"My list",bar6:"Sources",
       banner_small:"Resume watching",banner_h:"Pick up right where you left off",banner_play:"▶ Watch",
       f_kicker:"Features",f_h2a:"Everything you need. ",f_h2b:"Nothing more.",
       f_lead:"A calm, readable interface where content comes first and the controls always stay in the same place.",
-      t1_big:"1 interface",t1_h:"Home, Live TV, movies, series, favourites.",t1_p:"Everything in one place, with the same navigation on PS5, Android TV and Windows.",
-      t2_h:"Instant resume",t2_p:"Pick up exactly where you left off, with a separate history for movies, episodes and channels.",
+      t1_big:"1 interface",t1_h:"Home, Live TV, movies, series, favourites.",t1_p:"Quality filters, PIN lock and the same navigation on every screen.",
+      t2_h:"Resume & cloud sync",t2_p:"Movies, episodes, favourites and history follow every linked screen.",
       t3_h:"Next episode",t3_p:"Automatic chaining, on by default, switch it off in one click.",
       t4_h:"Audio & subtitles",t4_p:"Your preferred languages are remembered on each device.",
       t5_h:"TV guide",t5_p:"\"Now\" and \"Next\" whenever your source provides them.",
-      t6_h:"In your language",t6_p:"French and English on Windows; French, English, Spanish, Portuguese and Arabic (right-to-left) on PS5.",
+      t6_h:"In your language",t6_p:"13 languages available, including Polish, Turkish, Arabic (right-to-left), Japanese, Chinese and Russian.",
       t7_h:"Remote, controller, keyboard",t7_p:"A clearly visible focus and simple shortcuts: audio, subtitles, next episode, fullscreen.",
       p_kicker:"Platforms",p_h2a:"One player, ",p_h2b:"all your screens.",
       win_tag:"Stable version",win_ver:"Version 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Installer (.exe)",win_li2:"Native MPV playback",win_li3:"Full keyboard shortcuts",win_portable:"Portable version (.exe, no installation)",
       and_tag:"Stable version",and_name:"Android & TV",and_ver:"Version 1.0.0 · Android 8+ / Google TV",and_li1:"Optimised for Android TV",and_li2:".apk file",and_li3:"Also works on mobile",
-      ps_tag:"Stable version",ps_ver:"Version 1.0.0 · PPSA88127 folder",ps_li1:"Interface designed for the controller",ps_li2:"5 languages, including Arabic",ps_li3:".zip archive",
+      ps_tag:"Stable version",ps_ver:"Version 1.0.49 · PPSA88127 folder",ps_li1:"Interface designed for the controller",ps_li2:"13 languages, including Polish, Turkish & Arabic",ps_li3:".zip archive",
       dl:"Download",video_sound:"Watch with sound",amb_label:"Bird ambience sound",video_label:"ApazPlayer presentation video",
       s_kicker:"Get started",s_h2a:"Ready in ",s_h2b:"three steps.",
       s1_h:"Install",s1_p:"Download the version for your device and install it over the previous one to keep your data.",
-      s2_h:"Add your source",s2_p:"Sources → Add a source. Paste your M3U playlist URL or enter your Xtream account.",
-      s3_h:"Enjoy",s3_p:"Your catalogue organises itself. Start playback and ApazPlayer remembers the rest.",
+      s2_h:"Add & sync",s2_p:"Scan the QR Code on screen to send your M3U or Xtream playlist from your phone, then link your other devices in one click inside the Member Area.",
+      s3_h:"Enjoy",s3_p:"Your catalogue organises itself. Start playback and ApazPlayer remembers the rest across every linked screen.",
       pv_kicker:"Privacy",pv_h2a:"At home. ",pv_h2b:"And nowhere else.",
-      pv_p:"Your sources, favourites and history stay on your device. Credentials and links are encrypted locally. ApazPlayer is a player: it provides, hosts and sells no content.",
+      pv_p:"Your sources, favourites and history stay local by default, and AES-256 encrypted when you enable multi-device sync. ApazPlayer is a player: it provides, hosts and sells no content.",
       fin_h2a:"Take your ",fin_h2b:"flight.",fin_btn1:"Download ApazPlayer",fin_btn2:"View on GitHub",
       foot_p:"ApazPlayer is a media player. It provides, hosts and sells no content: you are responsible for having the right to use your sources. Versions are not signed by a store.",
-      foot_portal:"Client Portal",foot_reseller:"Resellers",foot_versions:"Releases",foot_github:"GitHub",sync_kicker:"New · Multi-device",sync_h2a:"One playlist. ",sync_h2b:"Every screen.",sync_p:"Link your PS5, Android TV, Smart TV, and Windows from your phone at panel.apazplayer.com. Every playlist update syncs automatically with AES-256 encryption and a per-device Sync ON/OFF toggle.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Per-device Sync ON/OFF",sync_chip3:"AES-256 encrypted · Safe unlink",sync_cta:"Link my devices"
+      foot_portal:"Client Portal",foot_reseller:"Resellers",foot_versions:"Releases",foot_github:"GitHub",sync_kicker:"Multi-device",sync_h2a:"One setup. ",sync_h2b:"Every screen.",sync_p:"Your playlists, favourites and progress follow every linked device.",sync_b1_t:"Easy linking",sync_b1_p:"Member Code or MAC. Sync ON/OFF per screen.",sync_b2_t:"Synced playlists",sync_b2_p:"AES-256 M3U & Xtream everywhere.",sync_b3_t:"Cloud resume",sync_b3_p:"Movies, series, favourites and history synced.",sync_chip1:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",sync_chip2:"Per-device Sync ON/OFF",sync_chip3:"AES-256 encrypted · Safe unlink",sync_cta:"Link my devices",linux_li1:".deb package & universal AppImage",linux_li2:"MPV engine & libsecret keyring",linux_li3:"QR Code activation (M3U & Xtream)",linux_guide:"Linux guide",plats_more_pre:"Also available on ",plats_more_and:"and ",plats_more_tv:"View Smart TV",foot_privacy:"Privacy",and_guide:"Android TV guide",play_tag:"Submission in progress",play_ver:"Android TV · Google TV · Mobile",play_li1:"App submitted to Google Play",play_li2:"Review and rollout in progress",play_li3:"Official APK already available above",play_btn:"Coming soon"
     },
     es:{
       meta_title:"ApazPlayer — Dale alas a tus ganas",
       meta_desc:"ApazPlayer, el reproductor multimedia de diseño limpio para PS5, Android TV y Windows. Una sola interfaz, pensada para el mando a distancia y el mando de juego.",
       og_desc:"El reproductor multimedia de diseño limpio para PS5, Android TV y Windows.",
       lang_label:"Idioma",
-      nav_features:"Funciones",nav_platforms:"Plataformas",nav_start:"Empezar",nav_portal:"Activar",nav_download:"Descargar",
+      nav_features:"Funciones",nav_platforms:"Plataformas",nav_member:"Área Miembros",nav_start:"Empezar",nav_portal:"Activar",nav_download:"Descargar",
       hero_logo_alt:"Logo de ApazPlayer: un pájaro con un botón de reproducción en el corazón",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Dale ",hero_h1b:"alas",hero_h1c:" a tus ganas.",
       hero_lead:"Un reproductor multimedia de diseño limpio, idéntico en todas tus pantallas y pensado para el mando a distancia y el mando de juego. Tus fuentes, tu catálogo, sin adornos.",
       hero_cta1:"Descargar ApazPlayer",hero_cta_portal:"Portal y Activación",hero_cta2:"Descubrir",
-      chip1:"14 días de prueba gratis",chip2:"Sin crear cuenta",chip3:"Tus datos se quedan en tu dispositivo",
+      chip1:"72h gratis + 14 días extra",chip2:"Sincronización multidispositivo",chip3:"Cifrado AES-256",
       bar1:"Inicio",bar2:"TV en directo",bar3:"Películas",bar4:"Series",bar5:"Mi lista",bar6:"Fuentes",
       banner_small:"Seguir viendo",banner_h:"Retoma justo donde lo dejaste",banner_play:"▶ Ver",
       f_kicker:"Funciones",f_h2a:"Todo lo necesario. ",f_h2b:"Nada más.",
@@ -653,20 +715,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Tus fuentes, favoritos e historial se quedan en tu dispositivo. Credenciales y enlaces se cifran localmente. ApazPlayer es un reproductor: no proporciona, aloja ni vende contenido.",
       fin_h2a:"Emprende tu ",fin_h2b:"vuelo.",fin_btn1:"Descargar ApazPlayer",fin_btn2:"Ver en GitHub",
       foot_p:"ApazPlayer es un reproductor multimedia. No proporciona, no aloja ni vende contenido: eres responsable de tener derecho a usar tus fuentes. Las versiones no están firmadas por una tienda.",
-      foot_portal:"Portal Cliente",foot_reseller:"Revendedores",foot_versions:"Versiones",foot_github:"GitHub",sync_kicker:"Nuevo · Multidispositivo",sync_h2a:"Una lista. ",sync_h2b:"Todas tus pantallas.",sync_p:"Vincula tu PS5, Android TV, Smart TV y Windows desde tu móvil en panel.apazplayer.com. Cada cambio se sincroniza automáticamente con cifrado AES-256 y control Sync ON/OFF por pantalla.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF por dispositivo",sync_chip3:"Cifrado AES-256 · Desvinculación segura",sync_cta:"Vincular mis dispositivos"
+      foot_portal:"Portal Cliente",foot_reseller:"Revendedores",foot_versions:"Versiones",foot_github:"GitHub",sync_kicker:"Multidispositivo",sync_h2a:"Una configuración. ",sync_h2b:"Todas tus pantallas.",sync_p:"Tus listas, favoritos y progreso siguen cada dispositivo vinculado.",sync_b1_t:"Vinculación simple",sync_b1_p:"Código Miembro o MAC. Sync ON/OFF por pantalla.",sync_b2_t:"Listas sync",sync_b2_p:"M3U y Xtream cifrados AES-256, en todas partes.",sync_b3_t:"Reanudación cloud",sync_b3_p:"Películas, series, favoritos e historial sincronizados.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF por dispositivo",sync_chip3:"Cifrado AES-256 · Desvinculación segura",sync_cta:"Vincular mis dispositivos",linux_li1:"Paquete .deb y AppImage universal",linux_li2:"Motor MPV y llavero libsecret",linux_li3:"Activación QR M3U y Xtream",linux_guide:"Guía Linux",plats_more_pre:"También disponible en ",plats_more_and:"y ",plats_more_tv:"Ver Smart TV",foot_privacy:"Privacidad",and_guide:"Guía Android TV",play_tag:"En proceso de envío",play_ver:"Android TV · Google TV · Móvil",play_li1:"Aplicación enviada a Google Play",play_li2:"Validación y despliegue en curso",play_li3:"APK oficial ya disponible arriba",play_btn:"Próximamente"
     },
     pt:{
       meta_title:"ApazPlayer — Dê asas às suas vontades",
       meta_desc:"ApazPlayer, o leitor multimídia de design limpo para PS5, Android TV e Windows. Uma só interface, pensada para o controle remoto e o controle de jogo.",
       og_desc:"O leitor multimídia de design limpo para PS5, Android TV e Windows.",
       lang_label:"Idioma",
-      nav_features:"Recursos",nav_platforms:"Plataformas",nav_start:"Começar",nav_portal:"Ativar",nav_download:"Baixar",
+      nav_features:"Recursos",nav_platforms:"Plataformas",nav_member:"Área Membros",nav_start:"Começar",nav_portal:"Ativar",nav_download:"Baixar",
       hero_logo_alt:"Logotipo do ApazPlayer: um pássaro com um botão de play no centro",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Dê ",hero_h1b:"asas",hero_h1c:" às suas vontades.",
       hero_lead:"Um leitor multimídia de design limpo, idêntico em todas as suas telas e pensado para o controle remoto e o controle de jogo. Suas fontes, seu catálogo, sem excessos.",
       hero_cta1:"Baixar ApazPlayer",hero_cta_portal:"Portal e Ativação",hero_cta2:"Descobrir",
-      chip1:"14 dias de teste grátis",chip2:"Sem criar conta",chip3:"Seus dados ficam no seu dispositivo",
+      chip1:"72h grátis + 14 dias extra",chip2:"Sincronização multidispositivo",chip3:"Criptografado AES-256",
       bar1:"Início",bar2:"TV ao vivo",bar3:"Filmes",bar4:"Séries",bar5:"Minha lista",bar6:"Fontes",
       banner_small:"Continuar assistindo",banner_h:"Retome exatamente de onde parou",banner_play:"▶ Assistir",
       f_kicker:"Recursos",f_h2a:"Tudo o que é preciso. ",f_h2b:"Nada além disso.",
@@ -691,20 +753,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Suas fontes, favoritos e histórico ficam no seu dispositivo. Credenciais e links são criptografados localmente. O ApazPlayer é um leitor: não fornece, não hospeda e não vende conteúdo.",
       fin_h2a:"Alce o seu ",fin_h2b:"voo.",fin_btn1:"Baixar ApazPlayer",fin_btn2:"Ver no GitHub",
       foot_p:"O ApazPlayer é um leitor multimídia. Não fornece, não hospeda nem vende conteúdo: você é responsável por ter o direito de usar suas fontes. As versões não são assinadas por uma loja.",
-      foot_portal:"Portal do Cliente",foot_reseller:"Revendedores",foot_versions:"Versões",foot_github:"GitHub",sync_kicker:"Novo · Multi-dispositivo",sync_h2a:"Uma playlist. ",sync_h2b:"Todas as telas.",sync_p:"Vincule seu PS5, Android TV, Smart TV e Windows pelo celular em panel.apazplayer.com. Cada atualização é sincronizada automaticamente com criptografia AES-256 e opção Sync ON/OFF por aparelho.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF por aparelho",sync_chip3:"Criptografia AES-256 · Desvínculo seguro",sync_cta:"Vincular meus aparelhos"
+      foot_portal:"Portal do Cliente",foot_reseller:"Revendedores",foot_versions:"Versões",foot_github:"GitHub",sync_kicker:"Multi-dispositivo",sync_h2a:"Uma configuração. ",sync_h2b:"Todas as telas.",sync_p:"Suas playlists, favoritos e progresso acompanham cada tela vinculada.",sync_b1_t:"Vinculação simples",sync_b1_p:"Código Membro ou MAC. Sync ON/OFF por tela.",sync_b2_t:"Playlists sync",sync_b2_p:"M3U e Xtream criptografados AES-256, em tudo.",sync_b3_t:"Retomada cloud",sync_b3_p:"Filmes, séries, favoritos e histórico sincronizados.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF por aparelho",sync_chip3:"Criptografia AES-256 · Desvínculo seguro",sync_cta:"Vincular meus aparelhos",linux_li1:"Pacote .deb e AppImage universal",linux_li2:"Motor MPV e chaveiro libsecret",linux_li3:"Ativação QR M3U e Xtream",linux_guide:"Guia Linux",plats_more_pre:"Também disponível em ",plats_more_and:"e ",plats_more_tv:"Ver Smart TV",foot_privacy:"Privacidade",and_guide:"Guia Android TV",play_tag:"Envio em andamento",play_ver:"Android TV · Google TV · Celular",play_li1:"Aplicativo enviado ao Google Play",play_li2:"Validação e lançamento em andamento",play_li3:"APK oficial já disponível acima",play_btn:"Em breve"
     },
     ar:{
       meta_title:"ApazPlayer — امنح طموحاتك أجنحة",
       meta_desc:"ApazPlayer مشغّل وسائط بتصميم أنيق لأجهزة PS5 وAndroid TV وWindows. واجهة واحدة مصممة للتحكم عن بُعد وذراع التحكم.",
       og_desc:"مشغّل وسائط بتصميم أنيق لأجهزة PS5 وAndroid TV وWindows.",
       lang_label:"اللغة",
-      nav_features:"المميزات",nav_platforms:"المنصات",nav_start:"ابدأ",nav_portal:"تفعيل",nav_download:"تحميل",
+      nav_features:"المميزات",nav_platforms:"المنصات",nav_member:"منطقة الأعضاء",nav_start:"ابدأ",nav_portal:"تفعيل",nav_download:"تحميل",
       hero_logo_alt:"شعار ApazPlayer: طائر يحمل زر تشغيل في قلبه",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"امنح طموحاتك ",hero_h1b:"أجنحة",hero_h1c:".",
       hero_lead:"مشغّل وسائط بتصميم أنيق، متطابق على جميع شاشاتك، ومصمم للتحكم عن بُعد وذراع الألعاب. مصادرك، ومكتبتك، دون تعقيد.",
       hero_cta1:"تحميل ApazPlayer",hero_cta_portal:"البوابة والتفعيل",hero_cta2:"اكتشف",
-      chip1:"تجربة مجانية 14 يوماً",chip2:"بدون إنشاء حساب",chip3:"بياناتك تبقى على جهازك",
+      chip1:"72 ساعة مجاناً + 14 يوماً إضافياً",chip2:"مزامنة متعددة الأجهزة",chip3:"تشفير AES-256",
       bar1:"الرئيسية",bar2:"البث المباشر",bar3:"الأفلام",bar4:"المسلسلات",bar5:"قائمتي",bar6:"المصادر",
       banner_small:"متابعة المشاهدة",banner_h:"تابع من حيث توقفت",banner_play:"▶ شاهد",
       f_kicker:"المميزات",f_h2a:"كل ما تحتاجه. ",f_h2b:"ولا شيء زائد.",
@@ -729,20 +791,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"تبقى مصادرك ومفضلاتك وسجلك على جهازك. تُشفَّر بيانات الدخول والروابط محلياً. ApazPlayer مشغّل فقط: لا يوفّر محتوى ولا يستضيفه ولا يبيعه.",
       fin_h2a:"حلّق ",fin_h2b:"بعيداً.",fin_btn1:"تحميل ApazPlayer",fin_btn2:"عرض على GitHub",
       foot_p:"ApazPlayer مشغّل وسائط. لا يوفّر أي محتوى ولا يستضيفه ولا يبيعه: أنت مسؤول عن امتلاك حق استخدام مصادرك. الإصدارات غير موقّعة من متجر.",
-      foot_portal:"بوابة العميل",foot_reseller:"الموزعون",foot_versions:"الإصدارات",foot_github:"GitHub",sync_kicker:"جديد · مزامنة الأجهزة",sync_h2a:"قائمة واحدة. ",sync_h2b:"على جميع شاشاتك.",sync_p:"اربط PS5 وAndroid TV وSmart TV وWindows من هاتفك عبر panel.apazplayer.com. تتم مزامنة كل تحديث تلقائياً بتشفير AES-256 مع زر تشغيل/إيقاف المزامنة لكل جهاز.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"مزامنة لكل جهاز ON/OFF",sync_chip3:"تشفير AES-256 · فصل آمن بدون فقدان",sync_cta:"ربط أجهزتي"
+      foot_portal:"بوابة العميل",foot_reseller:"الموزعون",foot_versions:"الإصدارات",foot_github:"GitHub",sync_kicker:"مزامنة الأجهزة",sync_h2a:"إعداد واحد. ",sync_h2b:"على جميع شاشاتك.",sync_p:"قوائمك ومفضلاتك ومواضع الاستئناف تتبع كل جهاز مرتبط.",sync_b1_t:"ربط سهل",sync_b1_p:"رمز العضو أو MAC مع Sync ON/OFF لكل شاشة.",sync_b2_t:"مزامنة القوائم",sync_b2_p:"M3U و Xtream بتشفير AES-256 في كل مكان.",sync_b3_t:"استئناف سحابي",sync_b3_p:"الأفلام والمسلسلات والمفضلات والسجل متزامنة.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"مزامنة لكل جهاز ON/OFF",sync_chip3:"تشفير AES-256 · فصل آمن بدون فقدان",sync_cta:"ربط أجهزتي",linux_li1:"حزمة .deb و AppImage شامل",linux_li2:"محرك MPV وحافظة مفاتيح libsecret",linux_li3:"تفعيل QR لـ M3U و Xtream",linux_guide:"دليل Linux",plats_more_pre:"متوفر أيضاً على ",plats_more_and:"و ",plats_more_tv:"عرض Smart TV",foot_privacy:"الخصوصية",and_guide:"دليل Android TV",play_tag:"قيد المراجعة",play_ver:"Android TV · Google TV · الهاتف",play_li1:"تم تقديم التطبيق على Google Play",play_li2:"التحقق والنشر قيد التنفيذ",play_li3:"ملف APK الرسمي متاح بالفعل أعلاه",play_btn:"قريباً"
     },
     ja:{
       meta_title:"ApazPlayer — エンタメに翼を",
       meta_desc:"PS5、Android TV、Windows向けの洗練されたメディアプレーヤー ApazPlayer。リモコンやコントローラー操作に最適化された統一インターフェース。",
       og_desc:"PS5、Android TV、Windows向けの洗練されたメディアプレーヤー。",
       lang_label:"言語",
-      nav_features:"機能",nav_platforms:"対応機種",nav_start:"はじめ方",nav_portal:"有効化",nav_download:"ダウンロード",
+      nav_features:"機能",nav_platforms:"対応機種",nav_member:"メンバーエリア",nav_start:"はじめ方",nav_portal:"有効化",nav_download:"ダウンロード",
       hero_logo_alt:"ApazPlayerロゴ：中心に再生ボタンをあしらった鳥のマーク",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"あなたの視聴体験に",hero_h1b:"翼",hero_h1c:"を。",
       hero_lead:"すべての画面で統一された洗練デザイン。テレビリモコンやコントローラー操作に最適化され、あなたのソースとカタログを快適に楽しめます。",
       hero_cta1:"ApazPlayerをダウンロード",hero_cta_portal:"ポータル・有効化",hero_cta2:"詳しく見る",
-      chip1:"14日間無料トライアル",chip2:"アカウント登録不要",chip3:"データは端末内に安全保存",
+      chip1:"72時間無料 + 14日間延長",chip2:"マルチデバイス同期",chip3:"AES-256暗号化",
       bar1:"ホーム",bar2:"ライブTV",bar3:"映画",bar4:"シリーズ",bar5:"マイリスト",bar6:"ソース",
       banner_small:"視聴を続ける",banner_h:"前回の続きからすぐに再生",banner_play:"▶ 再生",
       f_kicker:"機能",f_h2a:"必要なすべてを。",f_h2b:"無駄は一切なし。",
@@ -767,20 +829,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"ソース、お気に入り、履歴はお使いの端末に保存され、認証情報はローカルで暗号化されます。ApazPlayerはプレーヤー専用であり、コンテンツの提供・販売は一切行いません。",
       fin_h2a:"今すぐ",fin_h2b:"体験しよう。",fin_btn1:"ApazPlayerをダウンロード",fin_btn2:"GitHubで見る",
       foot_p:"ApazPlayerはメディアプレーヤーソフトウェアです。コンテンツの提供・ホスティング・販売は一切行いません。利用するソースの権利はお客様ご自身の責任となります。",
-      foot_portal:"クライアントポータル",foot_reseller:"販売代理店",foot_versions:"バージョン一覧",foot_github:"GitHub",sync_kicker:"新機能 · マルチデバイス",sync_h2a:"1つのリスト。",sync_h2b:"すべての画面へ。",sync_p:"panel.apazplayer.comからPS5・Android TV・Smart TV・Windowsを連携。プレイリストの変更はAES-256暗号化で自動同期され、端末ごとにON/OFFを切り替えられます。",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"端末ごとに同期 ON/OFF",sync_chip3:"AES-256暗号化 · 安全な解除",sync_cta:"デバイスを連携する"
+      foot_portal:"クライアントポータル",foot_reseller:"販売代理店",foot_versions:"バージョン一覧",foot_github:"GitHub",sync_kicker:"マルチデバイス",sync_h2a:"1つの設定。",sync_h2b:"すべての画面へ。",sync_p:"プレイリスト・お気に入り・再生位置が全連携端末に同期。",sync_b1_t:"簡単連携",sync_b1_p:"メンバーコードまたはMAC。画面ごとに同期ON/OFF。",sync_b2_t:"リスト同期",sync_b2_p:"AES-256暗号化M3U・Xtreamを全画面で。",sync_b3_t:"クラウド再開",sync_b3_p:"映画・ドラマ・お気に入り・履歴を自動同期。",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"端末ごとに同期 ON/OFF",sync_chip3:"AES-256暗号化 · 安全な解除",sync_cta:"デバイスを連携する",linux_li1:".debパッケージ＆汎用AppImage",linux_li2:"MPVエンジン＆libsecretキーリング",linux_li3:"QRコード有効化（M3U・Xtream）",linux_guide:"Linuxガイド",plats_more_pre:"他の対応端末：",plats_more_and:"・",plats_more_tv:"Smart TVを見る",foot_privacy:"プライバシー",and_guide:"Android TVガイド",play_tag:"申請中",play_ver:"Android TV · Google TV · モバイル",play_li1:"Google Playへ申請済み",play_li2:"審査および公開準備中",play_li3:"公式APKは上で今すぐ利用可能",play_btn:"公開準備中"
     },
     zh:{
       meta_title:"ApazPlayer — 让精彩自由翱翔",
       meta_desc:"ApazPlayer，专为 PS5、Android TV 和 Windows 打造的极简设计媒体播放器。统一界面，专为遥控器和游戏手柄优化。",
       og_desc:"专为 PS5、Android TV 和 Windows 打造的极简设计媒体播放器。",
       lang_label:"语言",
-      nav_features:"功能",nav_platforms:"平台",nav_start:"快速开始",nav_portal:"激活",nav_download:"下载",
+      nav_features:"功能",nav_platforms:"平台",nav_member:"会员中心",nav_start:"快速开始",nav_portal:"激活",nav_download:"下载",
       hero_logo_alt:"ApazPlayer 标志：中心带有播放图标的飞鸟",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"让精彩自由",hero_h1b:"翱翔",hero_h1c:"。",
       hero_lead:"极简设计的媒体播放器，所有屏幕体验一致，专为遥控器和手柄打造。您的片源，您的片库，纯粹无冗余。",
       hero_cta1:"下载 ApazPlayer",hero_cta_portal:"门户与激活",hero_cta2:"探索功能",
-      chip1:"14 天免费试用",chip2:"无需注册账号",chip3:"数据仅保存在本地设备",
+      chip1:"72 小时免费 + 赠送 14 天",chip2:"多设备同步",chip3:"AES-256 加密",
       bar1:"首页",bar2:"电视直播",bar3:"电影",bar4:"剧集",bar5:"我的列表",bar6:"播放源",
       banner_small:"继续观看",banner_h:"从上次暂停处无缝续播",banner_play:"▶ 播放",
       f_kicker:"功能",f_h2a:"应有尽有，",f_h2b:"恰到好处。",
@@ -805,20 +867,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"您的播放源、收藏和观看历史均保存在本地设备，凭据与链接采用本地加密。ApazPlayer 仅作为媒体播放器，不提供、不托管也不销售任何内容。",
       fin_h2a:"即刻",fin_h2b:"启程。",fin_btn1:"下载 ApazPlayer",fin_btn2:"在 GitHub 查看",
       foot_p:"ApazPlayer 是一款媒体播放器软件，不提供、不托管也不销售任何内容：您需自行确保有权使用所添加的播放源。安装包未经应用商店签名。",
-      foot_portal:"客户门户",foot_reseller:"经销商",foot_versions:"版本发布",foot_github:"GitHub",sync_kicker:"新功能 · 多设备同步",sync_h2a:"一份片单，",sync_h2b:"全屏同步。",sync_p:"通过手机在 panel.apazplayer.com 绑定 PS5、Android TV、智能电视与 Windows。每次修改均通过 AES-256 加密自动同步，并支持按设备开关同步。",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"按设备开启/关闭同步",sync_chip3:"AES-256 加密 · 安全解绑无损",sync_cta:"绑定我的设备"
+      foot_portal:"客户门户",foot_reseller:"经销商",foot_versions:"版本发布",foot_github:"GitHub",sync_kicker:"多设备同步",sync_h2a:"一次设置，",sync_h2b:"全屏同步。",sync_p:"播放列表、收藏和观看进度自动同步到每台绑定设备。",sync_b1_t:"轻松绑定",sync_b1_p:"会员码或 MAC，支持每台屏幕独立开关同步。",sync_b2_t:"列表同步",sync_b2_p:"AES-256 加密的 M3U 与 Xtream 全端更新。",sync_b3_t:"云端续播",sync_b3_p:"电影、剧集、收藏与历史记录实时同步。",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"按设备开启/关闭同步",sync_chip3:"AES-256 加密 · 安全解绑无损",sync_cta:"绑定我的设备",linux_li1:".deb 安装包与通用 AppImage",linux_li2:"MPV 引擎与 libsecret 密钥环",linux_li3:"二维码激活（M3U 与 Xtream）",linux_guide:"Linux 指南",plats_more_pre:"同时支持 ",plats_more_and:"与 ",plats_more_tv:"查看智能电视",foot_privacy:"隐私政策",and_guide:"Android TV 指南",play_tag:"审核中",play_ver:"Android TV · Google TV · 手机",play_li1:"已提交至 Google Play",play_li2:"正在审核与发布中",play_li3:"上方已提供官方 APK 下载",play_btn:"即将上线"
     },
     ru:{
       meta_title:"ApazPlayer — Окрылите свои желания",
       meta_desc:"ApazPlayer — минималистичный медиаплеер для PS5, Android TV и Windows. Единый интерфейс, созданный для пульта и геймпада.",
       og_desc:"Минималистичный медиаплеер для PS5, Android TV и Windows.",
       lang_label:"Язык",
-      nav_features:"Функции",nav_platforms:"Платформы",nav_start:"Начать",nav_portal:"Активация",nav_download:"Скачать",
+      nav_features:"Функции",nav_platforms:"Платформы",nav_member:"Личный кабинет",nav_start:"Начать",nav_portal:"Активация",nav_download:"Скачать",
       hero_logo_alt:"Логотип ApazPlayer: птица с кнопкой воспроизведения в центре",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Дайте ",hero_h1b:"крылья",hero_h1c:" своим желаниям.",
       hero_lead:"Медиаплеер с чистым дизайном, одинаковый на всех экранах и созданный для пульта и геймпада. Ваши источники, ваш каталог — ничего лишнего.",
       hero_cta1:"Скачать ApazPlayer",hero_cta_portal:"Портал и активация",hero_cta2:"Подробнее",
-      chip1:"14 дней бесплатно",chip2:"Без регистрации",chip3:"Данные хранятся на вашем устройстве",
+      chip1:"72 ч бесплатно + 14 дней",chip2:"Синхронизация устройств",chip3:"Шифрование AES-256",
       bar1:"Главная",bar2:"ТВ онлайн",bar3:"Фильмы",bar4:"Сериалы",bar5:"Мой список",bar6:"Источники",
       banner_small:"Продолжить просмотр",banner_h:"С того момента, где вы остановились",banner_play:"▶ Смотреть",
       f_kicker:"Функции",f_h2a:"Всё необходимое. ",f_h2b:"Ничего лишнего.",
@@ -843,20 +905,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Ваши источники, избранное и история хранятся только на вашем устройстве. Учётные данные и ссылки шифруются локально. ApazPlayer — это плеер: он не предоставляет, не размещает и не продаёт контент.",
       fin_h2a:"Готовы к ",fin_h2b:"взлёту?",fin_btn1:"Скачать ApazPlayer",fin_btn2:"Открыть на GitHub",
       foot_p:"ApazPlayer — программный медиаплеер. Он не предоставляет, не размещает и не продаёт контент: вы сами несёте ответственность за права на использование ваших источников. Сборки не подписаны магазинами приложений.",
-      foot_portal:"Портал клиента",foot_reseller:"Реселлеры",foot_versions:"Релизы",foot_github:"GitHub",sync_kicker:"Новое · Мультиустройства",sync_h2a:"Один плейлист. ",sync_h2b:"Все ваши экраны.",sync_p:"Свяжите PS5, Android TV, Smart TV и Windows с телефона на panel.apazplayer.com. Все изменения автоматически синхронизируются с шифрованием AES-256 и переключателем Sync ON/OFF для каждого устройства.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF на каждом экране",sync_chip3:"Шифрование AES-256 · Безопасная отвязка",sync_cta:"Связать устройства"
+      foot_portal:"Портал клиента",foot_reseller:"Реселлеры",foot_versions:"Релизы",foot_github:"GitHub",sync_kicker:"Мультиустройства",sync_h2a:"Одна настройка. ",sync_h2b:"Все ваши экраны.",sync_p:"Плейлисты, избранное и прогресс на каждом связанном экране.",sync_b1_t:"Простая связка",sync_b1_p:"Код участника или MAC. Sync ON/OFF на экран.",sync_b2_t:"Синхр. плейлистов",sync_b2_p:"M3U и Xtream с AES-256 везде.",sync_b3_t:"Облачное продолжение",sync_b3_p:"Фильмы, сериалы, избранное и история.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF на каждом экране",sync_chip3:"Шифрование AES-256 · Безопасная отвязка",sync_cta:"Связать устройства",linux_li1:"Пакет .deb и универсальный AppImage",linux_li2:"Движок MPV и связка ключей libsecret",linux_li3:"Активация по QR (M3U и Xtream)",linux_guide:"Инструкция Linux",plats_more_pre:"Также доступно на ",plats_more_and:"и ",plats_more_tv:"Смотреть Smart TV",foot_privacy:"Конфиденциальность",and_guide:"Гид Android TV",play_tag:"На проверке",play_ver:"Android TV · Google TV · Телефон",play_li1:"Приложение отправлено в Google Play",play_li2:"Идёт проверка и публикация",play_li3:"Официальный APK уже доступен выше",play_btn:"Скоро"
     },
     de:{
       meta_title:"ApazPlayer — Gib deinen Wünschen Flügel",
       meta_desc:"ApazPlayer, der schlichte Mediaplayer für PS5, Android TV und Windows. Eine einzige Oberfläche für Fernbedienung und Controller.",
       og_desc:"Der schlichte Mediaplayer für PS5, Android TV und Windows.",
       lang_label:"Sprache",
-      nav_features:"Funktionen",nav_platforms:"Plattformen",nav_start:"Starten",nav_portal:"Aktivieren",nav_download:"Herunterladen",
+      nav_features:"Funktionen",nav_platforms:"Plattformen",nav_member:"Mitgliederbereich",nav_start:"Starten",nav_portal:"Aktivieren",nav_download:"Herunterladen",
       hero_logo_alt:"ApazPlayer-Logo: ein Vogel mit Play-Symbol im Herzen",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Gib deinen Wünschen ",hero_h1b:"Flügel",hero_h1c:".",
       hero_lead:"Ein Mediaplayer mit klarem Design, identisch auf all deinen Bildschirmen und gemacht für Fernbedienung und Controller. Deine Quellen, dein Katalog, ohne Ballast.",
       hero_cta1:"ApazPlayer laden",hero_cta_portal:"Portal & Aktivierung",hero_cta2:"Entdecken",
-      chip1:"14 Tage kostenlos testen",chip2:"Kein Konto nötig",chip3:"Deine Daten bleiben auf deinem Gerät",
+      chip1:"72 Std. gratis + 14 Tage",chip2:"Multi-Geräte-Sync",chip3:"AES-256 verschlüsselt",
       bar1:"Start",bar2:"Live-TV",bar3:"Filme",bar4:"Serien",bar5:"Meine Liste",bar6:"Quellen",
       banner_small:"Weiterschauen",banner_h:"Genau dort weitermachen, wo du aufgehört hast",banner_play:"▶ Abspielen",
       f_kicker:"Funktionen",f_h2a:"Alles, was du brauchst. ",f_h2b:"Nicht mehr.",
@@ -866,12 +928,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t3_h:"Nächste Folge",t3_p:"Automatische Fortsetzung, standardmäßig aktiv und mit einem Klick deaktivierbar.",
       t4_h:"Audio & Untertitel",t4_p:"Deine bevorzugten Sprachen werden auf jedem Gerät gespeichert.",
       t5_h:"TV-Guide",t5_p:"„Jetzt“ und „Danach“, sofern deine Quelle es liefert.",
-      t6_h:"In deiner Sprache",t6_p:"11 Sprachen verfügbar, darunter Deutsch, Französisch, Englisch, Arabisch (RTL), Japanisch, Chinesisch und Russisch.",
+      t6_h:"In deiner Sprache",t6_p:"13 Sprachen verfügbar, darunter Deutsch, Polnisch, Türkisch, Französisch, Englisch, Arabisch (RTL), Japanisch, Chinesisch und Russisch.",
       t7_h:"Fernbedienung, Controller, Tastatur",t7_p:"Gut sichtbarer Fokus und einfache Kürzel: Audio, Untertitel, nächste Folge, Vollbild.",
       p_kicker:"Plattformen",p_h2a:"Ein Player, ",p_h2b:"alle deine Bildschirme.",
       win_tag:"Stabile Version",win_ver:"Version 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Installer (.exe)",win_li2:"Native MPV-Wiedergabe",win_li3:"Volle Tastaturkürzel",win_portable:"Portable Version (.exe, ohne Installation)",
       and_tag:"Stabile Version",and_name:"Android & TV",and_ver:"Version 1.0.0 · Android 8+ / Google TV",and_li1:"Optimiert für Android TV",and_li2:".apk-Datei",and_li3:"Läuft auch auf Smartphone",
-      ps_tag:"Stabile Version",ps_ver:"Version 1.0.35 · Ordner PPSA88127",ps_li1:"Für Controller optimierte Oberfläche",ps_li2:"11 Sprachen, inkl. Deutsch & Arabisch",ps_li3:".zip-Archiv",
+      ps_tag:"Stabile Version",ps_ver:"Version 1.0.49 · Ordner PPSA88127",ps_li1:"Für Controller optimierte Oberfläche",ps_li2:"13 Sprachen, inkl. Deutsch & Arabisch",ps_li3:".zip-Archiv",
       dl:"Herunterladen",video_sound:"Mit Ton ansehen",amb_label:"Ambient-Vogelgeräusche",video_label:"Vorstellungsvideo von ApazPlayer",
       s_kicker:"Starten",s_h2a:"Bereit in ",s_h2b:"drei Schritten.",
       s1_h:"Installieren",s1_p:"Lade die Version für dein Gerät herunter und installiere sie über die vorherige, um deine Daten zu behalten.",
@@ -881,20 +943,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Deine Quellen, Favoriten und dein Verlauf bleiben auf deinem Gerät. Zugangsdaten und Links werden lokal verschlüsselt. ApazPlayer ist ein reiner Player ohne eigene Inhalte.",
       fin_h2a:"Heb ",fin_h2b:"ab.",fin_btn1:"ApazPlayer laden",fin_btn2:"Auf GitHub ansehen",
       foot_p:"ApazPlayer ist ein Mediaplayer. Er stellt keine Inhalte bereit, hostet oder verkauft nichts: Du bist selbst für die Rechte an deinen Quellen verantwortlich.",
-      foot_portal:"Kundenportal",foot_reseller:"Reseller",foot_versions:"Versionen",foot_github:"GitHub",sync_kicker:"Neu · Multi-Gerät",sync_h2a:"Eine Playlist. ",sync_h2b:"Alle deine Bildschirme.",sync_p:"Verknüpfe PS5, Android TV, Smart TV und Windows per Smartphone auf panel.apazplayer.com. Jede Änderung wird automatisch mit AES-256 verschlüsselt synchronisiert.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF pro Gerät",sync_chip3:"AES-256-verschlüsselt · Sicheres Trennen",sync_cta:"Geräte verknüpfen"
+      foot_portal:"Kundenportal",foot_reseller:"Reseller",foot_versions:"Versionen",foot_github:"GitHub",sync_kicker:"Multi-Gerät",sync_h2a:"Ein Setup. ",sync_h2b:"Alle deine Bildschirme.",sync_p:"Playlists, Favoriten und Fortschritt folgen jedem verknüpften Gerät.",sync_b1_t:"Einfache Verknüpfung",sync_b1_p:"Mitgliedercode oder MAC. Sync ON/OFF pro Gerät.",sync_b2_t:"Sync-Playlists",sync_b2_p:"AES-256 M3U & Xtream überall aktuell.",sync_b3_t:"Cloud-Wiedergabe",sync_b3_p:"Filme, Serien, Favoriten & Verlauf synchron.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF pro Gerät",sync_chip3:"AES-256-verschlüsselt · Sicheres Trennen",sync_cta:"Geräte verknüpfen",linux_li1:".deb-Paket & universelles AppImage",linux_li2:"MPV-Engine & libsecret-Schlüsselbund",linux_li3:"QR-Code-Aktivierung (M3U & Xtream)",linux_guide:"Linux-Anleitung",plats_more_pre:"Auch verfügbar für ",plats_more_and:"und ",plats_more_tv:"Smart TV ansehen",foot_privacy:"Datenschutz",and_guide:"Android TV-Leitfaden",play_tag:"Einreichung läuft",play_ver:"Android TV · Google TV · Mobil",play_li1:"App bei Google Play eingereicht",play_li2:"Prüfung und Veröffentlichung laufen",play_li3:"Offizielle APK bereits oben verfügbar",play_btn:"In Kürze"
     },
     it:{
       meta_title:"ApazPlayer — Dai le ali ai tuoi desideri",
       meta_desc:"ApazPlayer, il lettore multimediale dal design pulito per PS5, Android TV e Windows. Un'unica interfaccia pensata per telecomando e controller.",
       og_desc:"Il lettore multimediale dal design pulito per PS5, Android TV e Windows.",
       lang_label:"Lingua",
-      nav_features:"Funzioni",nav_platforms:"Piattaforme",nav_start:"Inizia",nav_portal:"Attiva",nav_download:"Scarica",
+      nav_features:"Funzioni",nav_platforms:"Piattaforme",nav_member:"Area Membri",nav_start:"Inizia",nav_portal:"Attiva",nav_download:"Scarica",
       hero_logo_alt:"Logo ApazPlayer: un uccello con un pulsante play al centro",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Dai le ",hero_h1b:"ali",hero_h1c:" ai tuoi desideri.",
       hero_lead:"Un lettore multimediale dal design essenziale, identico su tutti i tuoi schermi e pensato per telecomando e controller. Le tue sorgenti, il tuo catalogo, senza superfluo.",
       hero_cta1:"Scarica ApazPlayer",hero_cta_portal:"Portale & Attivazione",hero_cta2:"Scopri",
-      chip1:"14 giorni di prova gratuita",chip2:"Nessun account richiesto",chip3:"I tuoi dati restano sul dispositivo",
+      chip1:"72h gratis + 14 giorni extra",chip2:"Sync multi-dispositivo",chip3:"Crittografia AES-256",
       bar1:"Home",bar2:"TV dal vivo",bar3:"Film",bar4:"Serie",bar5:"La mia lista",bar6:"Sorgenti",
       banner_small:"Riprendi la visione",banner_h:"Riprendi esattamente da dove avevi lasciato",banner_play:"▶ Guarda",
       f_kicker:"Funzioni",f_h2a:"Tutto ciò che serve. ",f_h2b:"Niente di più.",
@@ -904,12 +966,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t3_h:"Prossimo episodio",t3_p:"Passaggio automatico attivo di default, disattivabile con un clic.",
       t4_h:"Audio e sottotitoli",t4_p:"Le tue lingue preferite vengono ricordate su ogni dispositivo.",
       t5_h:"Guida TV",t5_p:"«Ora» e «Dopo» quando la tua sorgente lo fornisce.",
-      t6_h:"Nella tua lingua",t6_p:"11 lingue disponibili, inclusi italiano, francese, inglese, arabo (RTL), giapponese, cinese e russo.",
+      t6_h:"Nella tua lingua",t6_p:"13 lingue disponibili, inclusi italiano, polacco, turco, francese, inglese, arabo (RTL), giapponese, cinese e russo.",
       t7_h:"Telecomando, controller, tastiera",t7_p:"Focus sempre ben visibile e scorciatoie semplici: audio, sottotitoli, episodio successivo, schermo intero.",
       p_kicker:"Piattaforme",p_h2a:"Un solo lettore, ",p_h2b:"tutti i tuoi schermi.",
       win_tag:"Versione stabile",win_ver:"Versione 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Programma di installazione (.exe)",win_li2:"Riproduzione nativa MPV",win_li3:"Scorciatoie da tastiera complete",win_portable:"Versione portatile (.exe, senza installazione)",
       and_tag:"Versione stabile",and_name:"Android & TV",and_ver:"Versione 1.0.0 · Android 8+ / Google TV",and_li1:"Ottimizzato per Android TV",and_li2:"File .apk",and_li3:"Funziona anche su smartphone",
-      ps_tag:"Versione stabile",ps_ver:"Versione 1.0.35 · Cartella PPSA88127",ps_li1:"Interfaccia pensata per il controller",ps_li2:"11 lingue, inclusi italiano e arabo",ps_li3:"Archivio .zip",
+      ps_tag:"Versione stabile",ps_ver:"Versione 1.0.49 · Cartella PPSA88127",ps_li1:"Interfaccia pensata per il controller",ps_li2:"13 lingue, inclusi italiano e arabo",ps_li3:"Archivio .zip",
       dl:"Scarica",video_sound:"Guarda con audio",amb_label:"Suoni ambientali di uccelli",video_label:"Video di presentazione di ApazPlayer",
       s_kicker:"Inizia",s_h2a:"Pronto in ",s_h2b:"tre passaggi.",
       s1_h:"Installa",s1_p:"Scarica la versione per il tuo dispositivo e installala sopra la precedente per mantenere i tuoi dati.",
@@ -919,20 +981,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Le tue sorgenti, i preferiti e la cronologia restano sul tuo dispositivo. Credenziali e link sono crittografati localmente. ApazPlayer non fornisce, ospita né vende contenuti.",
       fin_h2a:"Spicca il ",fin_h2b:"volo.",fin_btn1:"Scarica ApazPlayer",fin_btn2:"Vedi su GitHub",
       foot_p:"ApazPlayer è un lettore multimediale. Non fornisce, ospita né vende contenuti: sei responsabile dei diritti d'uso delle tue sorgenti.",
-      foot_portal:"Portale Clienti",foot_reseller:"Rivenditori",foot_versions:"Versioni",foot_github:"GitHub",sync_kicker:"Novità · Multi-dispositivo",sync_h2a:"Una playlist. ",sync_h2b:"Tutti i tuoi schermi.",sync_p:"Collega PS5, Android TV, Smart TV e Windows dal telefono su panel.apazplayer.com. Ogni modifica si sincronizza automaticamente con crittografia AES-256 e interruttore Sync ON/OFF per schermo.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF per dispositivo",sync_chip3:"Crittografia AES-256 · Scollegamento sicuro",sync_cta:"Collega i miei dispositivi"
+      foot_portal:"Portale Clienti",foot_reseller:"Rivenditori",foot_versions:"Versioni",foot_github:"GitHub",sync_kicker:"Multi-dispositivo",sync_h2a:"Una configurazione. ",sync_h2b:"Tutti i tuoi schermi.",sync_p:"Playlist, preferiti e progressi seguono ogni schermo collegato.",sync_b1_t:"Collegamento semplice",sync_b1_p:"Codice Membro o MAC. Sync ON/OFF per schermo.",sync_b2_t:"Playlist sync",sync_b2_p:"M3U e Xtream AES-256 ovunque.",sync_b3_t:"Ripresa cloud",sync_b3_p:"Film, serie, preferiti e cronologia sincronizzati.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF per dispositivo",sync_chip3:"Crittografia AES-256 · Scollegamento sicuro",sync_cta:"Collega i miei dispositivi",linux_li1:"Pacchetto .deb e AppImage universale",linux_li2:"Motore MPV e portachiavi libsecret",linux_li3:"Attivazione QR M3U e Xtream",linux_guide:"Guida Linux",plats_more_pre:"Disponibile anche su ",plats_more_and:"e ",plats_more_tv:"Vedi Smart TV",foot_privacy:"Privacy",and_guide:"Guida Android TV",play_tag:"Invio in corso",play_ver:"Android TV · Google TV · Mobile",play_li1:"App inviata su Google Play",play_li2:"Verifica e pubblicazione in corso",play_li3:"APK ufficiale già disponibile sopra",play_btn:"In arrivo"
     },
     nl:{
       meta_title:"ApazPlayer — Geef je wensen vleugels",
       meta_desc:"ApazPlayer, de strak vormgegeven mediaspeler voor PS5, Android TV en Windows. Eén interface voor afstandsbediening en controller.",
       og_desc:"De strak vormgegeven mediaspeler voor PS5, Android TV en Windows.",
       lang_label:"Taal",
-      nav_features:"Functies",nav_platforms:"Platformen",nav_start:"Starten",nav_portal:"Activeren",nav_download:"Downloaden",
+      nav_features:"Functies",nav_platforms:"Platformen",nav_member:"Ledengedeelte",nav_start:"Starten",nav_portal:"Activeren",nav_download:"Downloaden",
       hero_logo_alt:"ApazPlayer-logo: een vogel met een play-knop in het hart",
       hero_eyebrow:"PS5 · Android TV · Windows",
       hero_h1a:"Geef je wensen ",hero_h1b:"vleugels",hero_h1c:".",
       hero_lead:"Een strak vormgegeven mediaspeler, identiek op al je schermen en gebouwd voor afstandsbediening en controller. Jouw bronnen, jouw catalogus, zonder overbodige ballast.",
       hero_cta1:"ApazPlayer downloaden",hero_cta_portal:"Portaal & Activatie",hero_cta2:"Ontdekken",
-      chip1:"14 dagen gratis proberen",chip2:"Geen account nodig",chip3:"Je gegevens blijven op je apparaat",
+      chip1:"72u gratis + 14 dagen extra",chip2:"Multi-apparaat sync",chip3:"AES-256 versleuteld",
       bar1:"Home",bar2:"Live-tv",bar3:"Films",bar4:"Series",bar5:"Mijn lijst",bar6:"Bronnen",
       banner_small:"Verder kijken",banner_h:"Ga precies verder waar je gebleven was",banner_play:"▶ Afspelen",
       f_kicker:"Functies",f_h2a:"Alles wat je nodig hebt. ",f_h2b:"Niets meer.",
@@ -942,12 +1004,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       t3_h:"Volgende aflevering",t3_p:"Automatisch doorspelen, standaard aan en met één klik uit te schakelen.",
       t4_h:"Audio & ondertiteling",t4_p:"Je voorkeurstalen worden op elk apparaat onthouden.",
       t5_h:"TV-gids",t5_p:"„Nu“ en „Straks“ wanneer je bron dit levert.",
-      t6_h:"In jouw taal",t6_p:"11 talen beschikbaar, waaronder Nederlands, Frans, Engels, Arabisch (RTL), Japans, Chinees en Russisch.",
+      t6_h:"In jouw taal",t6_p:"13 talen beschikbaar, waaronder Nederlands, Pools, Turks, Frans, Engels, Arabisch (RTL), Japans, Chinees en Russisch.",
       t7_h:"Afstandsbediening, controller, toetsenbord",t7_p:"Duidelijk zichtbare focus en simpele sneltoetsen: audio, ondertiteling, volgende aflevering, volledig scherm.",
       p_kicker:"Platformen",p_h2a:"Eén speler, ",p_h2b:"al je schermen.",
       win_tag:"Stabiele versie",win_ver:"Versie 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Installatiebestand (.exe)",win_li2:"Native MPV-weergave",win_li3:"Volledige sneltoetsen",win_portable:"Draagbare versie (.exe, zonder installatie)",
       and_tag:"Stabiele versie",and_name:"Android & TV",and_ver:"Versie 1.0.0 · Android 8+ / Google TV",and_li1:"Geoptimaliseerd voor Android TV",and_li2:".apk-bestand",and_li3:"Werkt ook op mobiel",
-      ps_tag:"Stabiele versie",ps_ver:"Versie 1.0.35 · Map PPSA88127",ps_li1:"Interface ontworpen voor controller",ps_li2:"11 talen, incl. Nederlands & Arabisch",ps_li3:".zip-archief",
+      ps_tag:"Stabiele versie",ps_ver:"Versie 1.0.49 · Map PPSA88127",ps_li1:"Interface ontworpen voor controller",ps_li2:"13 talen, incl. Nederlands, Pools & Turks",ps_li3:".zip-archief",
       dl:"Downloaden",video_sound:"Met geluid bekijken",amb_label:"Omgevingsgeluid van vogels",video_label:"Presentatievideo van ApazPlayer",
       s_kicker:"Starten",s_h2a:"Klaar in ",s_h2b:"drie stappen.",
       s1_h:"Installeren",s1_p:"Download de versie voor jouw apparaat en installeer deze over de vorige om je gegevens te behouden.",
@@ -957,11 +1019,83 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
       pv_p:"Je bronnen, favorieten en geschiedenis blijven op je apparaat. Inloggegevens en links worden lokaal versleuteld. ApazPlayer biedt geen inhoud aan.",
       fin_h2a:"Sla je ",fin_h2b:"vleugels uit.",fin_btn1:"ApazPlayer downloaden",fin_btn2:"Bekijk op GitHub",
       foot_p:"ApazPlayer is een mediaspeler. Er wordt geen inhoud geleverd, gehost of verkocht: je bent zelf verantwoordelijk voor de rechten van je bronnen.",
-      foot_portal:"Klantportaal",foot_reseller:"Resellers",foot_versions:"Versies",foot_github:"GitHub",sync_kicker:"Nieuw · Multi-apparaat",sync_h2a:"Eén afspeellijst. ",sync_h2b:"Al je schermen.",sync_p:"Koppel je PS5, Android TV, Smart TV en Windows vanaf je telefoon op panel.apazplayer.com. Elke wijziging wordt automatisch met AES-256 versleuteld gesynchroniseerd.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF per apparaat",sync_chip3:"AES-256 versleuteld · Veilig ontkoppelen",sync_cta:"Apparaten koppelen"
+      foot_portal:"Klantportaal",foot_reseller:"Resellers",foot_versions:"Versies",foot_github:"GitHub",sync_kicker:"Multi-apparaat",sync_h2a:"Eén instelling. ",sync_h2b:"Al je schermen.",sync_p:"Afspeellijsten, favorieten en voortgang volgen elk gekoppeld scherm.",sync_b1_t:"Eenvoudig koppelen",sync_b1_p:"Liddencode of MAC. Sync ON/OFF per scherm.",sync_b2_t:"Sync afspeellijsten",sync_b2_p:"AES-256 M3U & Xtream overal actueel.",sync_b3_t:"Cloud hervatten",sync_b3_p:"Films, series, favorieten en geschiedenis gesynchroniseerd.",sync_chip1:"PS5 · Android TV · Windows · Smart TV",sync_chip2:"Sync ON/OFF per apparaat",sync_chip3:"AES-256 versleuteld · Veilig ontkoppelen",sync_cta:"Apparaten koppelen",linux_li1:".deb-pakket & universele AppImage",linux_li2:"MPV-engine & libsecret-sleutelbos",linux_li3:"QR-code activatie (M3U & Xtream)",linux_guide:"Linux-gids",plats_more_pre:"Ook beschikbaar op ",plats_more_and:"en ",plats_more_tv:"Bekijk Smart TV",foot_privacy:"Privacy",and_guide:"Android TV-gids",play_tag:"Indiening bezig",play_ver:"Android TV · Google TV · Mobiel",play_li1:"App ingediend bij Google Play",play_li2:"Beoordeling en uitrol bezig",play_li3:"Officiële APK hierboven al beschikbaar",play_btn:"Binnenkort"
+    },
+    pl:{
+      meta_title:"ApazPlayer — Dodaj skrzydeł swojej rozrywce",
+      meta_desc:"ApazPlayer to nowoczesny odtwarzacz multimedialny dla PS5, Android TV i Windows. Jeden interfejs stworzony pod pilota i kontroler.",
+      og_desc:"Nowoczesny odtwarzacz multimedialny dla PS5, Android TV i Windows.",
+      lang_label:"Język",
+      nav_features:"Funkcje",nav_platforms:"Platformy",nav_member:"Strefa VIP",nav_start:"Start",nav_portal:"Aktywuj",nav_download:"Pobierz",
+      hero_logo_alt:"Logo ApazPlayer: ptak z ikoną odtwarzania",
+      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_h1a:"Dodaj ",hero_h1b:"skrzydeł",hero_h1c:" swojej rozrywce.",
+      hero_lead:"Czysty, spójny odtwarzacz multimedialny na każdym ekranie — zaprojektowany dla pilota i kontrolera DualSense. Twoje źródła, Twój katalog.",
+      hero_cta1:"Pobierz ApazPlayer",hero_cta_portal:"Portal i aktywacja",hero_cta2:"Odkryj",
+      banner_small:"Wznów oglądanie",banner_h:"Wróć dokładnie tam, gdzie skończyłeś",banner_play:"▶ Oglądaj",
+      f_kicker:"Funkcje",f_h2a:"Wszystko, czego potrzebujesz. ",f_h2b:"Nic zbędnego.",
+      f_lead:"Spokojny, czytelny interfejs, w którym liczy się treść, a sterowanie zawsze jest na swoim miejscu.",
+      t1_big:"1 interfejs",t1_h:"Start, TV na żywo, filmy, seriale, ulubione.",t1_p:"Filtry jakości, blokada PIN i identyczna nawigacja na każdym ekranie.",
+      t2_h:"Wznawianie i chmura",t2_p:"Filmy, odcinki, ulubione i historia podążają za każdym powiązanym ekranem.",
+      t3_h:"Następny odcinek",t3_p:"Automatyczne przejście do kolejnego odcinka — wyłączysz jednym kliknięciem.",
+      t4_h:"Audio i napisy",t4_p:"Twoje preferowane języki są zapamiętywane na każdym urządzeniu.",
+      t5_h:"Przewodnik TV",t5_p:"„Teraz” i „Następnie”, gdy Twoje źródło je udostępnia.",
+      t6_h:"W Twoim języku",t6_p:"13 języków, w tym polski, turecki, arabski (RTL), japoński, chiński i rosyjski.",
+      t7_h:"Pilot, kontroler, klawiatura",t7_p:"Wyraźny fokus i proste skróty: audio, napisy, następny odcinek, pełny ekran.",
+      p_kicker:"Platformy",p_h2a:"Jeden odtwarzacz, ",p_h2b:"wszystkie ekrany.",
+      win_tag:"Wersja stabilna",win_ver:"Wersja 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Instalator (.exe)",win_li2:"Natywne odtwarzanie MPV",win_li3:"Pełne skróty klawiszowe",win_portable:"Wersja przenośna (.exe, bez instalacji)",
+      and_tag:"Wersja stabilna",and_name:"Android i TV",and_ver:"Wersja 1.0.0 · Android 8+ / Google TV",and_li1:"Zoptymalizowany pod Android TV",and_li2:"Plik .apk",and_li3:"Działa też na telefonie",
+      ps_tag:"Wersja stabilna",ps_ver:"Wersja 1.0.49 · Folder PPSA88127",ps_li1:"Interfejs zaprojektowany pod kontroler",ps_li2:"13 języków, w tym polski, turecki i arabski",ps_li3:"Archiwum .zip",
+      dl:"Pobierz",video_sound:"Oglądaj z dźwiękiem",amb_label:"Odgłosy ptaków w tle",video_label:"Wideo prezentujące ApazPlayer",
+      s_kicker:"Jak zacząć",s_h2a:"Gotowe w ",s_h2b:"trzech krokach.",
+      s1_h:"Zainstaluj",s1_p:"Pobierz wersję dla swojego urządzenia i zainstaluj ją, aby zachować swoje dane.",
+      s2_h:"Dodaj i zsynchronizuj",s2_p:"Zeskanuj kod QR na ekranie, aby wysłać listę M3U lub Xtream z telefonu.",
+      s3_h:"Oglądaj",s3_p:"Twój katalog układa się sam. Uruchom odtwarzanie, a ApazPlayer zapamięta resztę.",
+      pv_kicker:"Prywatność",pv_h2a:"U Ciebie. ",pv_h2b:"I nigdzie indziej.",
+      pv_p:"Twoje źródła, ulubione i historia pozostają lokalne (szyfrowane AES-256 przy synchronizacji). ApazPlayer nie dostarcza żadnych treści.",
+      fin_h2a:"Rozwiń ",fin_h2b:"skrzydła.",fin_btn1:"Pobierz ApazPlayer",fin_btn2:"Zobacz na GitHub",
+      foot_p:"ApazPlayer jest odtwarzaczem multimedialnym. Nie dostarcza, nie hostuje ani nie sprzedaje żadnych treści.",
+      foot_portal:"Portal Klienta",foot_reseller:"Partnerzy",foot_versions:"Wydania",foot_github:"GitHub",sync_kicker:"Multi-ekran",sync_h2a:"Jedna konfiguracja. ",sync_h2b:"Każdy ekran.",sync_p:"Twoje listy, ulubione i postępy podążają za każdym powiązanym urządzeniem.",sync_b1_t:"Łatwe łączenie",sync_b1_p:"Kod członkowski lub MAC. Sync ON/OFF.",sync_b2_t:"Synchronizacja list",sync_b2_p:"Szyfrowanie AES-256 M3U i Xtream.",sync_b3_t:"Wznawianie w chmurze",sync_b3_p:"Filmy, seriale i historia w synchronizacji.",sync_chip1:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",sync_chip2:"Sync ON/OFF na urządzenie",sync_chip3:"Szyfrowanie AES-256 · Bezpieczne odłączenie",sync_cta:"Połącz moje urządzenia",linux_li1:"Pakiet .deb i uniwersalny AppImage",linux_li2:"Silnik MPV i libsecret",linux_li3:"Aktywacja kodem QR (M3U i Xtream)",linux_guide:"Poradnik Linux",plats_more_pre:"Dostępne także na ",plats_more_and:"i ",plats_more_tv:"Zobacz Smart TV",foot_privacy:"Prywatność",and_guide:"Poradnik Android TV",play_tag:"Zgłoszenie w toku",play_ver:"Android TV · Google TV · Telefon",play_li1:"Aplikacja zgłoszona do Google Play",play_li2:"Weryfikacja w toku",play_li3:"Oficjalny APK dostępny powyżej",play_btn:"Wkrótce"
+    },
+    tr:{
+      meta_title:"ApazPlayer — Eğlencenize kanat verin",
+      meta_desc:"ApazPlayer; PS5, Android TV ve Windows için sade ve modern medya oynatıcı. Kumanda ve DualSense için tasarlanmış tek arayüz.",
+      og_desc:"PS5, Android TV ve Windows için modern medya oynatıcı.",
+      lang_label:"Dil",
+      nav_features:"Özellikler",nav_platforms:"Platformlar",nav_member:"Üye Alanı",nav_start:"Başla",nav_portal:"Etkinleştir",nav_download:"İndir",
+      hero_logo_alt:"ApazPlayer logosu: oynatma simgeli kuş",
+      hero_eyebrow:"PS5 · Android TV · Windows",
+      hero_h1a:"Eğlencenize ",hero_h1b:"kanat",hero_h1c:" verin.",
+      hero_lead:"Tüm ekranlarınızda aynı sade deneyim. Kumanda ve oyun kolu için tasarlandı. Kendi kaynaklarınız, kendi kataloğunuz.",
+      hero_cta1:"ApazPlayer'ı İndir",hero_cta_portal:"Portal ve Aktivasyon",hero_cta2:"Keşfet",
+      banner_small:"İzlemeye devam et",banner_h:"Kaldığınız yerden hemen devam edin",banner_play:"▶ İzle",
+      f_kicker:"Özellikler",f_h2a:"İhtiyacınız olan her şey. ",f_h2b:"Fazlası yok.",
+      f_lead:"İçeriğin ön planda olduğu, kontrollerin her zaman aynı yerde durduğu sade ve okunabilir bir arayüz.",
+      t1_big:"1 arayüz",t1_h:"Ana Sayfa, Canlı TV, filmler, diziler, favoriler.",t1_p:"Kalite filtreleri, PIN kilidi ve her ekranda aynı gezinme.",
+      t2_h:"Devam et ve bulut eşitleme",t2_p:"Filmler, bölümler, favoriler ve geçmiş bağlı her ekrana eşlik eder.",
+      t3_h:"Sonraki bölüm",t3_p:"Otomatik geçiş varsayılan olarak açık, tek tıkla kapatılabilir.",
+      t4_h:"Ses ve altyazı",t4_p:"Tercih ettiğiniz diller her cihazda hatırlanır.",
+      t5_h:"TV rehberi",t5_p:"Kaynağınız sağladığında “Şimdi” ve “Sonra” bilgisi.",
+      t6_h:"Kendi dilinizde",t6_p:"Türkçe, Lehçe, Arapça (RTL), Japonca, Çince ve Rusça dahil 13 dil.",
+      t7_h:"Kumanda, oyun kolu, klavye",t7_p:"Net odaklama ve basit kısayollar: ses, altyazı, sonraki bölüm, tam ekran.",
+      p_kicker:"Platformlar",p_h2a:"Tek oynatıcı, ",p_h2b:"tüm ekranlarınız.",
+      win_tag:"Kararlı sürüm",win_ver:"Sürüm 1.0.0 · Windows 10 / 11 (x64)",win_li1:"Kurulum dosyası (.exe)",win_li2:"Yerel MPV oynatma",win_li3:"Tam klavye kısayolları",win_portable:"Taşınabilir sürüm (.exe, kurulumsuz)",
+      and_tag:"Kararlı sürüm",and_name:"Android ve TV",and_ver:"Sürüm 1.0.0 · Android 8+ / Google TV",and_li1:"Android TV için optimize",and_li2:".apk dosyası",and_li3:"Mobilde de çalışır",
+      ps_tag:"Kararlı sürüm",ps_ver:"Sürüm 1.0.49 · PPSA88127 klasörü",ps_li1:"Oyun kolu için tasarlanmış arayüz",ps_li2:"Türkçe, Lehçe ve Arapça dahil 13 dil",ps_li3:".zip arşivi",
+      dl:"İndir",video_sound:"Sesli izle",amb_label:"Kuş sesleri ortamı",video_label:"ApazPlayer tanıtım videosu",
+      s_kicker:"Başlangıç",s_h2a:"Üç adımda ",s_h2b:"hazır.",
+      s1_h:"Kurun",s1_p:"Cihazınıza uygun sürümü indirip kurun, verileriniz korunur.",
+      s2_h:"Ekleyin ve eşitleyin",s2_p:"Telefonunuzdan M3U veya Xtream listenizi göndermek için QR kodu tarayın.",
+      s3_h:"Keyfini çıkarın",s3_p:"Kataloğunuz otomatik düzenlenir. İzlemeye başlayın, gerisini ApazPlayer hatırlar.",
+      pv_kicker:"Gizlilik",pv_h2a:"Sizin evinizde. ",pv_h2b:"Başka yerde değil.",
+      pv_p:"Kaynaklarınız, favorileriniz ve geçmişiniz cihazınızda kalır (eşitlemede AES-256 şifreli). ApazPlayer içerik sağlamaz.",
+      fin_h2a:"Kanatlarınızı ",fin_h2b:"açın.",fin_btn1:"ApazPlayer'ı İndir",fin_btn2:"GitHub'da Gör",
+      foot_p:"ApazPlayer bir medya oynatıcıdır. Hiçbir içerik sağlamaz, barındırmaz veya satmaz.",
+      foot_portal:"Müşteri Portalı",foot_reseller:"Bayiler",foot_versions:"Sürümler",foot_github:"GitHub",sync_kicker:"Çoklu cihaz",sync_h2a:"Tek kurulum. ",sync_h2b:"Her ekran.",sync_p:"Listeleriniz, favorileriniz ve ilerlemeniz bağlı her cihazda sizinle.",sync_b1_t:"Kolay eşleştirme",sync_b1_p:"Üye Kodu veya MAC. Cihaz başına Sync ON/OFF.",sync_b2_t:"Eşitlenen listeler",sync_b2_p:"Her yerde AES-256 M3U ve Xtream.",sync_b3_t:"Bulut devam",sync_b3_p:"Filmler, diziler ve geçmiş eşitlenir.",sync_chip1:"PS5 · Android TV · Windows · macOS · Linux · Smart TV",sync_chip2:"Cihaz başına Sync ON/OFF",sync_chip3:"AES-256 şifreli · Güvenli ayırma",sync_cta:"Cihazlarımı bağla",linux_li1:".deb paketi ve evrensel AppImage",linux_li2:"MPV motoru ve libsecret",linux_li3:"QR kod ile aktivasyon (M3U ve Xtream)",linux_guide:"Linux rehberi",plats_more_pre:"Şurada da mevcut: ",plats_more_and:"ve ",plats_more_tv:"Smart TV'yi gör",foot_privacy:"Gizlilik",and_guide:"Android TV rehberi",play_tag:"İncelemede",play_ver:"Android TV · Google TV · Mobil",play_li1:"Google Play'e gönderildi",play_li2:"İnceleme devam ediyor",play_li3:"Resmi APK yukarıda mevcut",play_btn:"Yakında"
     }
   };
 
-  var SUPPORTED=['fr','en','es','pt','de','it','nl','ar','ja','zh','ru'];
+  var SUPPORTED=['fr','en','es','pt','de','it','nl','pl','tr','ar','ja','zh','ru'];
   var KEY='apaz-lang';
   var sel=document.getElementById('lang');
 
@@ -998,8 +1132,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
     setMeta('meta[property="og:title"]',d.meta_title);
     setMeta('meta[property="og:description"]',d.og_desc);
     if(sel) sel.value=l;
-    document.querySelectorAll('a[href^="https://panel.apazplayer.com/portal"]').forEach(function(a){
-      a.href='https://panel.apazplayer.com/portal?lang='+encodeURIComponent(l);
+    document.querySelectorAll('a[href^="https://panel.apazplayer.com/"]').forEach(function(a){
+      var u=a.getAttribute('href').split('?')[0];
+      a.href=u+'?lang='+encodeURIComponent(l);
     });
     document.querySelectorAll('a[href^="/support"]').forEach(function(a){
       a.href='/support?lang='+encodeURIComponent(l);
@@ -1300,8 +1435,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
 <script>
 (function(){
   var COPY={
-    fr:{title:'Assistant ApazPlayer',online:'En ligne · Réponse instantanée',tip:'Une question ?',ph:'Posez votre question…',welcome:'Bonjour ! Je suis l’assistant ApazPlayer. Comment puis-je vous aider ?',fallback:'Notre équipe vous répond rapidement à support@apazplayer.com.',chips:['Essai gratuit 14j','Tarifs 1 An / À Vie','Activer (MAC & QR)','Ajouter playlist M3U','Chaînes incluses ?','Devenir Revendeur']},
-    en:{title:'ApazPlayer Assistant',online:'Online · Instant reply',tip:'Need help?',ph:'Ask your question…',welcome:'Hi! I’m the ApazPlayer assistant. How can I help you today?',fallback:'Our team replies quickly at support@apazplayer.com.',chips:['14-day free trial','Pricing (1Y / Lifetime)','Activate (MAC & QR)','Add M3U / Xtream','Channels included?','Become a Reseller']},
+    fr:{title:'Assistant ApazPlayer',online:'En ligne · Réponse instantanée',tip:'Une question ?',ph:'Posez votre question…',welcome:'Bonjour ! Je suis l’assistant ApazPlayer. Comment puis-je vous aider ?',fallback:'Notre équipe vous répond rapidement à support@apazplayer.com.',chips:['Essai gratuit 72h + 14j','Synchro multi-appareils','Tarifs 1 An / À Vie','Activer (MAC & QR)','Ajouter playlist M3U','Devenir Revendeur']},
+    en:{title:'ApazPlayer Assistant',online:'Online · Instant reply',tip:'Need help?',ph:'Ask your question…',welcome:'Hi! I’m the ApazPlayer assistant. How can I help you today?',fallback:'Our team replies quickly at support@apazplayer.com.',chips:['72h trial + 14 free days','Multi-device sync','Pricing (1Y / Lifetime)','Activate (MAC & QR)','Add M3U / Xtream','Become a Reseller']},
     es:{title:'Asistente ApazPlayer',online:'En línea · Respuesta instantánea',tip:'¿Necesitas ayuda?',ph:'Escribe tu pregunta…',welcome:'¡Hola! Soy el asistente de ApazPlayer. ¿En qué puedo ayudarte?',fallback:'Nuestro equipo responde rápido en support@apazplayer.com.',chips:['Prueba gratis 14d','Precios 1 Año / Vitalicio','Activar (MAC y QR)','Añadir lista M3U','¿Incluye canales?','Ser Revendedor']},
     pt:{title:'Assistente ApazPlayer',online:'Online · Resposta instantânea',tip:'Precisa de ajuda?',ph:'Digite sua pergunta…',welcome:'Olá! Sou o assistente do ApazPlayer. Como posso ajudar?',fallback:'Nossa equipe responde rápido em support@apazplayer.com.',chips:['Teste grátis 14d','Preços 1 Ano / Vitalício','Ativar (MAC e QR)','Adicionar playlist M3U','Inclui canais?','Ser Revendedor']},
     ar:{title:'مساعد ApazPlayer',online:'متصل · رد فوري',tip:'هل تحتاج مساعدة؟',ph:'اكتب سؤالك هنا…',welcome:'مرحباً! أنا مساعد ApazPlayer. كيف يمكنني مساعدتك اليوم؟',fallback:'يرد فريقنا بسرعة عبر support@apazplayer.com.',chips:['تجربة 14 يوماً','الأسعار والدفع','تفعيل MAC و QR','إضافة قائمة M3U','هل توجد قنوات؟','برنامج الموزعين']},
@@ -1311,7 +1446,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 56px;color:var(--muted);f
   };
   var QA=[
     {k:['chaine','contenu','channel','canal','canales','canais','قنوات','محتوى','チャンネル','频道','内容','канал','контент'],r:{fr:'ApazPlayer est exclusivement un lecteur multimédia logiciel : aucune chaîne TV ni aucun abonnement n’est fourni. Vous ajoutez librement vos propres playlists M3U ou comptes Xtream.',en:'ApazPlayer is strictly a software media player: no TV channels or subscriptions are included. You freely add your own M3U playlists or Xtream accounts.',es:'ApazPlayer es solo un reproductor multimedia: no incluye canales ni suscripciones. Añades tus propias listas M3U o cuentas Xtream.',pt:'O ApazPlayer é apenas um reprodutor multimídia: não fornece canais nem assinaturas. Você adiciona suas próprias playlists M3U ou contas Xtream.',ar:'ApazPlayer هو مشغل وسائط برمجي فقط بدون قنوات أو اشتراكات. يمكنك إضافة قوائم M3U أو حسابات Xtream الخاصة بك.',ja:'ApazPlayerはソフトウェアメディアプレーヤー専用です。TVチャンネルやサブスクリプションは含まれておらず、ご自身のM3UプレイリストやXtreamアカウントを自由に追加できます。',zh:'ApazPlayer 纯粹是一款媒体播放器软件，不包含任何电视频道或订阅。您可以自由添加自己的 M3U 播放列表或 Xtream 账号。',ru:'ApazPlayer — это исключительно программный медиаплеер: телеканалы и подписки не включены. Вы свободно добавляете собственные плейлисты M3U или аккаунты Xtream.'}},
-    {k:['essai','gratuit','14','30','trial','free','prueba','teste','تجربة','無料','トライアル','试用','免费','бесплатно','пробн'],r:{fr:'Vous profitez de 14 jours d’essai gratuit dès le premier lancement, sans carte bancaire. Vous pouvez activer votre licence quand vous le souhaitez.',en:'You get a 14-day free trial from first launch, with no credit card required. Activate anytime.',es:'Tienes 14 días de prueba gratis desde el primer uso, sin tarjeta. Activa cuando quieras.',pt:'Você tem 14 dias de teste grátis desde o primeiro uso, sem cartão. Ative quando quiser.',ar:'تحصل على تجربة مجانية لمدة 14 يوماً منذ أول تشغيل بدون بطاقة بنكية.',ja:'初回起動からクレジットカード不要で14日間無料でお試しいただけます。いつでもお好きなタイミングで有効化できます。',zh:'首次启动即可享受 14 天免费试用，无需绑定银行卡。您可随时激活许可证。',ru:'Вы получаете 14 дней бесплатного пробного периода с первого запуска без банковской карты. Активировать лицензию можно в любой момент.'}},
+    {k:['sync','synchro','lier','appareil','cloud','reprise','favori','device','link','multi'],r:{fr:'Dans votre Espace Membre (/vip), liez vos écrans via votre Code Membre (APZ-XXXXXX) ou MAC + Device Key. Vos playlists (AES-256), reprises de lecture, favoris, progression des séries et historique se synchronisent alors automatiquement, avec interrupteur Sync ON/OFF par appareil.',en:'In your Member Area (/vip), link your screens via Member Code (APZ-XXXXXX) or MAC + Device Key. Your playlists (AES-256), resume positions, favourites, series progress and watch history sync automatically, with a per-device Sync ON/OFF toggle.',es:'En tu Área de Miembros (/vip), vincula tus pantallas con el Código de Miembro (APZ-XXXXXX) o MAC + Device Key para sincronizar listas, favoritos y progreso.',pt:'Na Área de Membros (/vip), vincule suas telas com o Código de Membro (APZ-XXXXXX) ou MAC + Device Key para sincronizar playlists, favoritos e progresso.',ar:'في منطقة الأعضاء (/vip)، اربط أجهزتك عبر رمز العضو (APZ-XXXXXX) أو MAC + Device Key لمزامنة القوائم والمفضلات واستئناف المشاهدة.',ja:'メンバーエリア（/vip）でメンバーコード（APZ-XXXXXX）またはMAC+デバイスキーを使って端末を連携すると、プレイリスト・お気に入り・再生位置が自動同期されます。',zh:'在会员中心（/vip）通过会员码（APZ-XXXXXX）或 MAC + 设备密钥绑定设备，即可自动同步播放列表、收藏和观看进度。',ru:'В личном кабинете (/vip) свяжите устройства по коду участника (APZ-XXXXXX) или MAC + Device Key для автоматической синхронизации плейлистов, избранного и прогресса.'},href:'https://panel.apazplayer.com/vip'},
+    {k:['essai','gratuit','72','14','30','trial','free','prueba','teste','تجربة','無料','トライアル','试用','免费','бесплатно','пробн'],r:{fr:'Vous profitez de 72 heures d’essai gratuit dès le premier lancement (sans carte bancaire), puis +14 jours offerts à débloquer gratuitement en 1 clic dans votre Espace Membre (/vip).',en:'You get a 72-hour free trial from first launch (no credit card required), plus +14 extra free days unlocked in 1 click inside your Member Area (/vip).',es:'Tienes 72 horas de prueba gratis desde el primer uso (sin tarjeta), más +14 días gratis adicionales desde tu Área de Miembros (/vip).',pt:'Você tem 72 horas de teste grátis desde o primeiro uso (sem cartão), mais +14 dias grátis adicionais na Área de Membros (/vip).',ar:'تحصل على تجربة مجانية لمدة 72 ساعة منذ أول تشغيل بدون بطاقة، بالإضافة إلى 14 يوماً مجانياً إضافياً في منطقة الأعضاء (/vip).',ja:'初回起動から72時間無料でお試しいただけ、さらにメンバーエリア（/vip）で14日間の無料延長を1クリックで解除できます。',zh:'首次启动即可享受 72 小时免费试用（无需银行卡），并可在会员中心（/vip）一键领取额外 14 天免费时长。',ru:'Вы получаете 72 часа бесплатного доступа с первого запуска (без карты) и ещё +14 дней бесплатно в личном кабинете (/vip).'}},
     {k:['prix','tarif','paiement','stripe','paypal','vie','price','pay','lifetime','precio','preco','سعر','دفع','料金','永久','价格','终身','付费','цен','тариф','навсегда','оплат'],r:{fr:'Paiement unique sécurisé par Carte (Stripe) ou PayPal (sans renouvellement caché) :\n• Licence 1 An : 5,99 €\n• Licence À Vie : 9,99 € (recommandée)',en:'Secure one-time payment via Card (Stripe) or PayPal (no hidden renewals):\n• 1-Year License: €5.99\n• Lifetime License: €9.99 (recommended)',es:'Pago único seguro con tarjeta (Stripe) o PayPal:\n• Licencia 1 Año: 5,99 €\n• Licencia De Por Vida: 9,99 €',pt:'Pagamento único seguro via cartão (Stripe) ou PayPal:\n• Licença 1 Ano: 5,99 €\n• Licença Vitalícia: 9,99 €',ar:'دفعة واحدة آمنة عبر Stripe أو PayPal:\n• سنة واحدة: 5.99 €\n• مدى الحياة: 9.99 €',ja:'カード（Stripe）またはPayPalによる安全な買い切り決済（自動更新なし）：\n• 1年ライセンス：5.99 €\n• 永久ライセンス：9.99 €（おすすめ）',zh:'通过银行卡（Stripe）或 PayPal 安全一次性付款（无隐形续费）：\n• 1 年许可证：€5.99\n• 终身许可证：€9.99（推荐）',ru:'Безопасный разовый платёж картой (Stripe) или через PayPal (без скрытых продлений):\n• Лицензия на 1 год: 5,99 €\n• Пожизненная лицензия: 9,99 € (рекомендуется)'},href:'https://panel.apazplayer.com/portal'},
     {k:['activer','activation','mac','key','qr','voucher','activate','activar','ativar','تفعيل','有効化','激活','二维码','актив'],r:{fr:'Ouvrez ApazPlayer, scannez le QR Code affiché à l’écran avec votre téléphone (ou entrez MAC + Device Key sur le Portail Client), choisissez votre licence puis cliquez sur « Actualiser ».',en:'Open ApazPlayer, scan the QR Code on screen with your phone (or enter MAC + Device Key in the Client Portal), pick your license and click Refresh.',es:'Abre ApazPlayer, escanea el código QR con tu teléfono (o introduce MAC + Device Key en el Portal) y pulsa Actualizar.',pt:'Abra o ApazPlayer, escaneie o QR Code com seu celular (ou digite MAC + Device Key no Portal) e clique em Atualizar.',ar:'افتح ApazPlayer وامسح رمز QR بهاتفك (أو أدخل MAC و Device Key في البوابة) ثم اضغط تحديث.',ja:'ApazPlayerを開き、画面のQRコードをスマホでスキャン（またはクライアントポータルでMACとデバイスキーを入力）してライセンスを選択後、アプリで「更新」を押してください。',zh:'打开 ApazPlayer，用手机扫描屏幕上的二维码（或在客户门户中输入 MAC 与设备密钥），选择许可证后点击“刷新”即可。',ru:'Откройте ApazPlayer, отсканируйте QR-код на экране с телефона (или введите MAC + Device Key на портале клиента), выберите лицензию и нажмите «Обновить».'},href:'https://panel.apazplayer.com/portal'},
     {k:['playlist','m3u','xtream','source','lista','قائمة','プレイリスト','播放列表','片源','плейлист','источник'],r:{fr:'Envoyez vos liens M3U ou comptes Xtream directement depuis votre téléphone via le Portail Client (chiffré AES-256), sans rien taper à la télécommande !',en:'Send your M3U links or Xtream accounts straight from your phone via the Client Portal (AES-256 encrypted) — no remote typing!',es:'Envía tus enlaces M3U o cuentas Xtream desde tu teléfono en el Portal Cliente (cifrado AES-256).',pt:'Envie seus links M3U ou contas Xtream pelo celular no Portal Cliente (criptografado AES-256).',ar:'أرسل روابط M3U أو حسابات Xtream من هاتفك عبر بوابة العميل بتشفير AES-256.',ja:'クライアントポータルからスマホでM3UリンクやXtreamアカウントを直接送信できます（AES-256暗号化）。リモコンでの文字入力は不要です！',zh:'通过客户门户（AES-256 加密）直接从手机发送 M3U 链接或 Xtream 账号，无需使用遥控器打字！',ru:'Отправляйте ссылки M3U или аккаунты Xtream прямо с телефона через Портал клиента (шифрование AES-256) — без ввода с пульта!'},href:'https://panel.apazplayer.com/portal'},

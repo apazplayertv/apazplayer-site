@@ -1,69 +1,676 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://apazplayer.com/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://apazplayer.com/ps5</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://apazplayer.com/android-tv</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://apazplayer.com/windows</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/mac</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/linux</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://apazplayer.com/smart-tv</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/samsung-tizen</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/lg-webos</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/resellers</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://apazplayer.com/support</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://apazplayer.com/privacy</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.30</priority></url>
   <url>
-    <loc>https://apazplayer.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://apazplayer.com/comparatifs</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare"/>
   </url>
   <url>
-    <loc>https://apazplayer.com/ps5</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://apazplayer.com/compare</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare"/>
   </url>
   <url>
-    <loc>https://apazplayer.com/android-tv</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://apazplayer.com/es/comparativas</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-ibo-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-ibo-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-ibo-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-stz-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-tivimate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-tivimate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-tivimate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-tivimate"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-bob-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-bob-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-bob-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-bob-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-flix-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-flix-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-flix-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-smartone-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-smartone-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-smartone-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-iptv-smarters</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-iptv-smarters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-iptv-smarters"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-set-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-set-iptv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-set-iptv"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/compare/apazplayer-vs-nanomid-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/apazplayer-vs-nanomid-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/apazplayer-vs-nanomid-player"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
   </url>
   <url>
-    <loc>https://apazplayer.com/windows</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://apazplayer.com/mac</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://apazplayer.com/smart-tv</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://apazplayer.com/samsung-tizen</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://apazplayer.com/lg-webos</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://apazplayer.com/resellers</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
   </url>
   <url>
-    <loc>https://apazplayer.com/support</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
   </url>
   <url>
-    <loc>https://apazplayer.com/privacy</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.30</priority>
+    <loc>https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+  </url>
+  <url>
+    <loc>https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives"/>
   </url>
 </urlset>

@@ -162,3 +162,6 @@ html[dir="rtl"] .prose ul{padding-left:0;padding-right:20px}
 html[dir="rtl"] .logo{direction:ltr}
 html[dir="rtl"] .nav-in{padding:8px 18px 8px 10px}
 html[dir="rtl"] h1,html[dir="rtl"] h2{letter-spacing:0}
+.lang-sub{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;font-family:inherit;cursor:pointer;outline:none;transition:.2s}
+.lang-sub:hover,.lang-sub:focus{background:rgba(139,92,246,.22);border-color:rgba(177,140,255,.55)}
+.lang-sub option{background:#0b1120;color:#f5f8ff}

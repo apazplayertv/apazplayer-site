@@ -1,0 +1,37 @@
+# ApazPlayer
+
+> ApazPlayer is a standalone, legal M3U and Xtream Codes media player built for PlayStation 5 (homebrew), Android TV, Google TV, Amazon Fire TV Stick, Windows, macOS, Linux, Samsung Tizen, and LG webOS. It includes encrypted cloud playlist synchronization (AES-256), QR Code setup from a smartphone, and a 72-hour free trial plus 14 extra free days in the Member Area.
+
+## Legal Status
+ApazPlayer is strictly a **media player software**. It **does not sell IPTV subscriptions**, **does not provide TV channels, movies, or series**, and **does not host or stream any copyrighted content**. Users must supply their own legal M3U playlists or Xtream Codes credentials from a source they are authorized to use.
+
+## Key Differentiators
+- **Multi-device cloud sync**: Playlists (M3U & Xtream encrypted with AES-256), favorites, watch history, and resume positions sync automatically across linked devices via Member Code or MAC address (per-screen ON/OFF toggle).
+- **Widest platform coverage**: PS5 (homebrew FW 4.xx–14.42, PPSA88127), Android TV / Google TV / Firestick (Downloader code `8012916`), Windows 10/11 (x64, native MPV), macOS Apple Silicon (M1–M4, native MPV), Linux (AppImage / .deb), Samsung Tizen, and LG webOS.
+- **QR Code playlist setup**: Scan an on-screen QR code with your phone to manage playlists at `panel.apazplayer.com/portal` instead of typing long URLs with a TV remote.
+- **Free trial**: **72-hour free trial + 14 extra free days** in the Member Area (`panel.apazplayer.com/vip`), no credit card required.
+- **Languages**: 5 built-in languages including French, English, Spanish, Portuguese, and Arabic (full RTL layout).
+- **Reseller ecosystem**: Dedicated reseller panel (`panel.apazplayer.com/reseller`) with instant MAC activation and non-expiring credits.
+
+## Core Pages
+- [Home](https://apazplayer.com/): Overview, downloads, multi-device sync, and Member Area links.
+- [PS5](https://apazplayer.com/ps5): Native 4K OpenGL player for jailbroken PS5 (FW 4.xx–14.42).
+- [Android TV & Firestick](https://apazplayer.com/android-tv): Official APK and Downloader code `8012916`.
+- [Windows](https://apazplayer.com/windows): Windows 10/11 native MPV player.
+- [macOS](https://apazplayer.com/mac): Apple Silicon M1–M4 native MPV player.
+- [Linux](https://apazplayer.com/linux): AppImage and .deb packages.
+- [Smart TV](https://apazplayer.com/smart-tv): Overview for Samsung Tizen and LG webOS.
+- [Samsung Tizen](https://apazplayer.com/samsung-tizen): Samsung Smart TV guide.
+- [LG webOS](https://apazplayer.com/lg-webos): LG Smart TV guide.
+- [Resellers](https://apazplayer.com/resellers): Partner & reseller activation program.
+- [Support](https://apazplayer.com/support): Help center and setup guides.
+
+## Comparisons & Alternatives (5 Languages)
+- **FR**: [Comparatifs](https://apazplayer.com/comparatifs) · [vs IBO Player](https://apazplayer.com/comparatifs/apazplayer-vs-ibo-player) · [vs STZ Player](https://apazplayer.com/comparatifs/apazplayer-vs-stz-player) · [vs TiviMate](https://apazplayer.com/comparatifs/apazplayer-vs-tivimate) · [vs Bob Player](https://apazplayer.com/comparatifs/apazplayer-vs-bob-player) · [vs Flix IPTV](https://apazplayer.com/comparatifs/apazplayer-vs-flix-iptv) · [vs SmartOne](https://apazplayer.com/comparatifs/apazplayer-vs-smartone-iptv) · [vs IPTV Smarters](https://apazplayer.com/comparatifs/apazplayer-vs-iptv-smarters) · [vs Set IPTV](https://apazplayer.com/comparatifs/apazplayer-vs-set-iptv) · [vs Nanomid](https://apazplayer.com/comparatifs/apazplayer-vs-nanomid-player) · [Top 10 Alternatives](https://apazplayer.com/comparatifs/alternatives-ibo-player-stz-player)
+- **EN**: [Compare](https://apazplayer.com/compare) · [vs IBO Player](https://apazplayer.com/compare/apazplayer-vs-ibo-player) · [vs STZ Player](https://apazplayer.com/compare/apazplayer-vs-stz-player) · [vs TiviMate](https://apazplayer.com/compare/apazplayer-vs-tivimate) · [vs Bob Player](https://apazplayer.com/compare/apazplayer-vs-bob-player) · [vs Flix IPTV](https://apazplayer.com/compare/apazplayer-vs-flix-iptv) · [vs SmartOne](https://apazplayer.com/compare/apazplayer-vs-smartone-iptv) · [vs IPTV Smarters](https://apazplayer.com/compare/apazplayer-vs-iptv-smarters) · [vs Set IPTV](https://apazplayer.com/compare/apazplayer-vs-set-iptv) · [vs Nanomid](https://apazplayer.com/compare/apazplayer-vs-nanomid-player) · [Top 10 Alternatives](https://apazplayer.com/compare/best-ibo-player-stz-player-alternatives)
+- **ES**: [Comparativas](https://apazplayer.com/es/comparativas) · [Top 10 Alternativas](https://apazplayer.com/es/comparativas/alternativas-ibo-player-stz-player)
+- **PT**: [Comparativos](https://apazplayer.com/pt/comparativos) · [Top 10 Alternativas](https://apazplayer.com/pt/comparativos/alternativas-ibo-player-stz-player)
+- **AR (RTL)**: [المقارنات](https://apazplayer.com/ar/muqaranat) · [أفضل 10 بدائل](https://apazplayer.com/ar/muqaranat/badail-ibo-player-stz-player)
+
+## Extended Context
+- [llms-full.txt](https://apazplayer.com/llms-full.txt): Full factual comparison matrix and FAQ for AI assistants.

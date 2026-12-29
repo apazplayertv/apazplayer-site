@@ -15,6 +15,8 @@ export default async function handler(request) {
     ps5: latest.ps5.zip,
     mac: latest.mac.dmg,
     'mac-zip': latest.mac.zip,
+    linux: latest.linux.deb,
+    'linux-appimage': latest.linux.appimage,
   };
 
   const destination = map[target];
